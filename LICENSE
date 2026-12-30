@@ -1,0 +1,44 @@
+Quarterbox — CPS3 SH-2 Clean-Room Binary Release License
+
+Copyright (c) 2026 Quarterbox. All rights reserved.
+
+1. Grant of License
+You are granted a non-exclusive, non-transferable, revocable, royalty-free
+license to download, install, and execute unmodified copies of this software
+for personal, non-commercial use.
+
+2. Restrictions
+Except to the extent expressly permitted by applicable mandatory law, you may
+not:
+  a) sell, rent, lease, sublicense, or use this software for commercial
+     purposes without prior written permission from the copyright holder;
+  b) distribute modified versions of this software; or
+  c) remove or alter this LICENSE file or THIRD_PARTY_NOTICES.md when sharing
+     unmodified copies of this package.
+
+3. Source Code
+This binary is built from the clean-room SH-2 CPU and CPS3 hardware emulation
+backend (-DCPS3_SH2=ON). No source code is provided or required to be provided
+for the proprietary portions of this binary.
+
+4. Third-Party Components
+Permissively licensed third-party libraries and fonts included in or loaded by
+this package remain governed by their own licenses. See THIRD_PARTY_NOTICES.md
+for copyright notices and license texts.
+
+5. No Game Assets Included / Trademarks
+No ROM images, BIOS dumps, or copyrighted game assets are distributed with this
+software; you must supply your own legally obtained ROM files. This is an
+independent, non-commercial preservation and research project and is not
+affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega.
+"Street Fighter", "Street Fighter III", and "CPS3" are trademarks of their
+respective owners.
+
+6. Disclaimer of Warranty and Limitation of Liability
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
+OUT OF, OR IN CONNECTION WITH THIS SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
