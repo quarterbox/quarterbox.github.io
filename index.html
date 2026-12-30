@@ -3,101 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Quarterbox: play Street Fighter III: 3rd Strike on Windows, macOS, and Linux with cabinet 59.6 Hz timing, built-in training lab, CRT shaders, dynamic lighting, and peer-to-peer rollback netplay.">
-  <title>Quarterbox | Clean-Room CPS3 Arcade Player</title>
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      var s = localStorage.getItem('qb-theme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+        document.documentElement.dataset.theme = s;
+      } else {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <meta name="description" content="Quarterbox runs Street Fighter III: 3rd Strike at 59.60 Hz across desktop, TV, and handhelds with built-in training lab, dynamic lighting, CRT shaders, and P2P rollback netplay.">
+  <title>Quarterbox | CPS3 Arcade Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Saira:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-canvas-light: #f4f1ea;
-      --bg-canvas-dark: #0a0c12;
-      --bg-surface-light: #ffffff;
-      --bg-surface-dark: #121621;
-      --bg-elevated-light: #ebe6dc;
-      --bg-elevated-dark: #191f2e;
-      --text-primary-light: #141720;
-      --text-primary-dark: #edf0f7;
-      --text-secondary-light: #4a5268;
-      --text-secondary-dark: #9ba6c2;
-      --border-subtle-light: #d5cfc2;
-      --border-subtle-dark: #263047;
-      --brand-gold-light: #b86e00;
-      --brand-gold-dark: #f5b942;
-      --brand-red-light: #c4282b;
-      --brand-red-dark: #ff5666;
-      --brand-cyan-light: #006b8f;
-      --brand-cyan-dark: #38d9f5;
-      --brand-green-light: #0d7a43;
-      --brand-green-dark: #3ce68a;
-      --scrollbar-thumb-light: #8d8678;
-      --scrollbar-thumb-dark: #495678;
-      --scrollbar-track-light: #e6e0d4;
-      --scrollbar-track-dark: #121621;
-
-      --bg-canvas: var(--bg-canvas-light);
-      --bg-surface: var(--bg-surface-light);
-      --bg-elevated: var(--bg-elevated-light);
-      --text-primary: var(--text-primary-light);
-      --text-secondary: var(--text-secondary-light);
-      --border-subtle: var(--border-subtle-light);
-      --brand-gold: var(--brand-gold-light);
-      --brand-red: var(--brand-red-light);
-      --brand-cyan: var(--brand-cyan-light);
-      --brand-green: var(--brand-green-light);
-      --scrollbar-thumb: var(--scrollbar-thumb-light);
-      --scrollbar-track: var(--scrollbar-track-light);
-
-      @media (prefers-color-scheme: dark) {
-        --bg-canvas: var(--bg-canvas-dark);
-        --bg-surface: var(--bg-surface-dark);
-        --bg-elevated: var(--bg-elevated-dark);
-        --text-primary: var(--text-primary-dark);
-        --text-secondary: var(--text-secondary-dark);
-        --border-subtle: var(--border-subtle-dark);
-        --brand-gold: var(--brand-gold-dark);
-        --brand-red: var(--brand-red-dark);
-        --brand-cyan: var(--brand-cyan-dark);
-        --brand-green: var(--brand-green-dark);
-        --scrollbar-thumb: var(--scrollbar-thumb-dark);
-        --scrollbar-track: var(--scrollbar-track-dark);
-      }
-
-      @supports (color: light-dark(white, black)) {
-        --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
-        --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
-        --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
-        --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
-        --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
-        --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
-        --brand-gold: light-dark(var(--brand-gold-light), var(--brand-gold-dark));
-        --brand-red: light-dark(var(--brand-red-light), var(--brand-red-dark));
-        --brand-cyan: light-dark(var(--brand-cyan-light), var(--brand-cyan-dark));
-        --brand-green: light-dark(var(--brand-green-light), var(--brand-green-dark));
-        --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
-        --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
-      }
-
-      color-scheme: light dark;
-      accent-color: var(--brand-gold);
-      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-      scrollbar-width: thin;
+      color-scheme: dark;
+      --bg: #090c12;
+      --bg-alt: #0e131d;
+      --surface: #131926;
+      --surface-2: #1a2233;
+      --surface-hover: #202a3f;
+      --border: #243047;
+      --border-strong: #334361;
+      --text: #eef2fa;
+      --text-muted: #98a5c0;
+      --text-dim: #7382a0;
+      --gold: #f5b942;
+      --gold-hover: #ffc95c;
+      --gold-ink: #12151d;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --cyan: #38d9f5;
+      --cyan-soft: rgba(56, 217, 245, 0.12);
+      --green: #3ce68a;
+      --green-soft: rgba(60, 230, 138, 0.12);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.28);
+      --kbd-bg: #1e273a;
+      --kbd-border: #364563;
+      --kbd-text: #eef2fa;
+      --code-bg: rgba(56, 217, 245, 0.1);
+      --code-text: #8be8fa;
+      --header-bg: rgba(9, 12, 18, 0.86);
+      --font-display: 'Saira', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 12px;
+      --radius-sm: 8px;
+      accent-color: var(--gold);
     }
 
-    @supports not (scrollbar-color: auto) {
-      ::-webkit-scrollbar {
-        width: 10px;
-        height: 10px;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--scrollbar-thumb);
-      }
-      ::-webkit-scrollbar-track {
-        background: var(--scrollbar-track);
-      }
+    :root:has(> head > meta[name="color-scheme"][content="light"]),
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f3ee;
+      --bg-alt: #ece8df;
+      --surface: #ffffff;
+      --surface-2: #f1ede4;
+      --surface-hover: #e7e1d5;
+      --border: #d9d2c4;
+      --border-strong: #bfb5a3;
+      --text: #141923;
+      --text-muted: #4b556b;
+      --text-dim: #68738a;
+      --gold: #d98a00;
+      --gold-hover: #c07800;
+      --gold-ink: #ffffff;
+      --gold-soft: rgba(217, 138, 0, 0.12);
+      --cyan: #007499;
+      --cyan-soft: rgba(0, 116, 153, 0.1);
+      --green: #0f7a43;
+      --green-soft: rgba(15, 122, 67, 0.1);
+      --shadow: 0 18px 40px rgba(20, 25, 35, 0.1);
+      --shadow-sm: 0 4px 14px rgba(20, 25, 35, 0.06);
+      --kbd-bg: #f6f3ec;
+      --kbd-border: #c5bca9;
+      --kbd-text: #141923;
+      --code-bg: rgba(0, 116, 153, 0.09);
+      --code-text: #005b78;
+      --header-bg: rgba(245, 243, 238, 0.88);
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -105,816 +98,994 @@
 
     html {
       scroll-behavior: smooth;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.6;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      background-color: var(--bg);
+      color: var(--text);
+      scrollbar-color: var(--border-strong) var(--bg);
+      scrollbar-width: thin;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
 
     body {
       min-block-size: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: clip;
+      background:
+        radial-gradient(ellipse 75% 45% at 72% 0%, rgba(56, 217, 245, 0.09), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 15% 5%, rgba(245, 185, 66, 0.08), transparent 60%),
+        var(--bg);
     }
 
-    h1, h2, h3, h4 {
-      text-wrap: balance;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-    }
-
-    p, li, dd {
-      text-wrap: pretty;
+    img {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
     }
 
     a {
-      color: var(--brand-cyan);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.2em;
-    }
-
-    a:hover {
-      color: var(--brand-gold);
+      color: inherit;
     }
 
     :focus-visible {
-      outline: 2px solid var(--brand-gold);
-      outline-offset: 3px;
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
     }
 
-    code, kbd, pre {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
-    code {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 4px;
-      padding-inline: 0.35em;
-      padding-block: 0.1em;
-      font-size: 0.88em;
-    }
-
-    kbd {
-      display: inline-block;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-block-end-width: 2px;
-      border-radius: 4px;
-      padding-inline: 0.45em;
-      padding-block: 0.1em;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--brand-cyan);
-      line-height: 1.3;
-    }
-
-    pre {
-      color-scheme: dark;
-      accent-color: var(--brand-gold);
-      background-color: #0b0e16;
-      color: #e6edf8;
-      border: 1px solid #28324b;
-      border-radius: 8px;
-      padding-inline: 1rem;
-      padding-block: 0.85rem;
-      overflow-x: auto;
-      font-size: 0.86rem;
-      line-height: 1.55;
-    }
-
-    pre code {
-      background: transparent;
-      border: 0;
-      padding: 0;
-      color: inherit;
-      font-size: inherit;
-    }
-
-    .container {
-      inline-size: min(1140px, 100% - 2rem);
-      margin-inline: auto;
-    }
-
-    /* Skip Link */
     .skip-link {
       position: absolute;
       inset-block-start: -100px;
       inset-inline-start: 1rem;
-      background: var(--brand-gold);
-      color: #0a0c12;
-      font-weight: 700;
-      padding-inline: 1rem;
-      padding-block: 0.5rem;
-      border-radius: 6px;
       z-index: 100;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-weight: 700;
       text-decoration: none;
     }
+    .skip-link:focus { inset-block-start: 0.75rem; }
 
-    .skip-link:focus {
-      inset-block-start: 0.75rem;
+    .container {
+      inline-size: min(1180px, 100% - 2.5rem);
+      margin-inline: auto;
     }
 
-    /* Top Header */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      padding: 0.1em 0.38em;
+      border-radius: 5px;
+      background: var(--code-bg);
+      color: var(--code-text);
+    }
+
+    kbd {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78em;
+      font-weight: 600;
+      line-height: 1.25;
+      padding: 0.15em 0.48em;
+      border-radius: 5px;
+      background: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      border-block-end-width: 2px;
+      color: var(--kbd-text);
+      white-space: nowrap;
+    }
+
+    /* ---- Header ---- */
     .site-header {
       position: sticky;
       inset-block-start: 0;
-      z-index: 20;
-      background-color: var(--bg-surface);
-      border-block-end: 1px solid var(--border-subtle);
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-block-end: 1px solid var(--border);
     }
 
     .header-inner {
       display: flex;
-      flex-wrap: wrap;
-      align-items: safe center;
+      align-items: center;
       justify-content: space-between;
-      gap: 0.75rem 1.5rem;
-      padding-block: 0.85rem;
+      gap: 1rem;
+      min-block-size: 58px;
     }
 
     .brand {
       display: inline-flex;
-      align-items: safe center;
-      gap: 0.65rem;
+      align-items: center;
+      gap: 0.6rem;
       text-decoration: none;
-      color: var(--text-primary);
+      font-family: var(--font-display);
       font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.01em;
+      font-style: italic;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
-    .brand-badge {
-      background: linear-gradient(135deg, #d9383a, #f5b942);
-      color: #090b10;
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 7px;
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-style: italic;
       font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-style: normal;
+      font-weight: 500;
       font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      padding-inline: 0.5rem;
-      padding-block: 0.2rem;
-      border-radius: 4px;
-      text-transform: uppercase;
+      color: var(--text-dim);
+      padding-inline-start: 0.45rem;
+      border-inline-start: 1px solid var(--border-strong);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
     }
 
     .nav-list {
       list-style: none;
       display: flex;
-      flex-wrap: wrap;
-      flex-wrap: balance;
-      align-items: safe center;
-      gap: 0.4rem 1.1rem;
+      align-items: center;
+      gap: 0.15rem;
     }
 
     .nav-list a {
+      display: inline-block;
+      padding: 0.42rem 0.7rem;
+      border-radius: var(--radius-sm);
       text-decoration: none;
-      color: var(--text-secondary);
-      font-weight: 600;
       font-size: 0.9rem;
-      padding-block: 0.25rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.15s, background 0.15s;
     }
 
     .nav-list a:hover {
-      color: var(--text-primary);
+      color: var(--text);
+      background: var(--surface);
     }
 
-    .nav-cta {
-      background-color: var(--brand-gold);
-      color: #090b10 !important;
-      padding-inline: 0.8rem;
-      padding-block: 0.35rem !important;
-      border-radius: 6px;
-      font-weight: 700 !important;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
     }
 
-    /* Hero Section */
+    .theme-btn {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .theme-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    .theme-btn .icon-sun { display: none; }
+    .theme-btn .icon-moon { display: block; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .icon-sun,
+    :root[data-theme="light"] .theme-btn .icon-sun { display: block; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .icon-moon,
+    :root[data-theme="light"] .theme-btn .icon-moon { display: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--gold-ink);
+    }
+    .btn-primary:hover { background: var(--gold-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      border-color: var(--gold);
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      padding-block: clamp(3rem, 5vw, 4.5rem);
+      scroll-margin-block-start: 64px;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+      border-block: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      margin-block-end: 1.75rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-block-end: 0.35rem;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+      line-height: 1.12;
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 3.8vw, 3.15rem);
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-inline-size: 56ch;
+      margin-block-start: 0.35rem;
+    }
+
+    /* ---- Hero ---- */
     .hero {
-      padding-block: clamp(2.5rem, 6vw, 4.5rem);
-      border-block-end: 1px solid var(--border-subtle);
-      background:
-        radial-gradient(circle at 85% 15%, rgba(245, 185, 66, 0.12), transparent 45%),
-        radial-gradient(circle at 15% 80%, rgba(56, 217, 245, 0.09), transparent 45%);
+      padding-block: clamp(2.25rem, 4.5vw, 3.75rem) clamp(2.5rem, 4.5vw, 3.75rem);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-      gap: 2.5rem;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: clamp(1.75rem, 3.5vw, 3rem);
       align-items: center;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: safe center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--brand-gold);
-      margin-block-end: 0.75rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
-      font-weight: 900;
-      margin-block-end: 1rem;
-    }
-
-    .hero-lead {
-      font-size: clamp(1.02rem, 1.4vw, 1.15rem);
-      color: var(--text-secondary);
-      margin-block-end: 1.5rem;
-      max-inline-size: 60ch;
+    .hero-copy p.lead {
+      margin-block: 0.95rem 1.45rem;
+      color: var(--text-muted);
+      font-size: 1.04rem;
+      max-inline-size: 46ch;
     }
 
     .cta-row {
       display: flex;
-      flex-wrap: wrap;
-      align-items: safe center;
-      gap: 0.75rem;
-      margin-block-end: 1.25rem;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.7rem;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: safe center;
-      gap: 0.5rem;
-      padding-inline: 1.2rem;
-      padding-block: 0.75rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #f5b942, #e59616);
-      color: #090b10;
-    }
-
-    .btn-primary:hover {
-      color: #090b10;
-      filter: brightness(1.06);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-      border-color: var(--border-subtle);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--brand-cyan);
-      color: var(--text-primary);
-    }
-
-    .hero-specs {
+    .spec-strip {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      flex-wrap: balance;
-      gap: 0.5rem;
+      gap: 0.45rem 0.65rem;
+      margin-block-start: 1.35rem;
     }
 
-    .spec-pill {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding-inline: 0.65rem;
-      padding-block: 0.25rem;
-      border-radius: 999px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    /* Interactive In-Game Menu Preview */
-    .cabinet-card {
-      background-color: #0b0e17;
-      color: #e8ecf5;
-      border: 2px solid #2b3550;
-      border-radius: 12px;
-      padding: 1rem;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .cabinet-top {
-      display: flex;
-      align-items: safe center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.75rem;
-      color: #939eb8;
-      padding-block-end: 0.65rem;
-      margin-block-end: 0.75rem;
-      border-block-end: 1px solid #222b42;
-    }
-
-    .cabinet-dot {
-      display: inline-block;
-      inline-size: 8px;
-      block-size: 8px;
-      border-radius: 50%;
-      background-color: #3ce68a;
-      margin-inline-end: 0.35rem;
-    }
-
-    .menu-preview-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-block-end: 0.75rem;
-    }
-
-    .menu-tab-btn {
-      background-color: #151b2b;
-      color: #a6b2cf;
-      border: 1px solid #28334e;
-      border-radius: 5px;
-      padding-inline: 0.65rem;
-      padding-block: 0.35rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    .spec-strip li {
+      font-family: var(--font-mono);
       font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    /* ---- Hero Media Switcher ---- */
+    .hero-stage {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-tabs {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.55rem 0.65rem;
+      background: var(--surface-2);
+      border-block-end: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .stage-tabs::-webkit-scrollbar { display: none; }
+
+    .stage-tab {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
       font-weight: 600;
+      padding: 0.34rem 0.72rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
       cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .stage-tab:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .stage-tab[aria-selected="true"] {
+      background: var(--gold);
+      color: var(--gold-ink);
     }
 
-    .menu-tab-btn[aria-selected="true"] {
-      background-color: #f5b942;
-      color: #090b10;
-      border-color: #f5b942;
+    .stage-viewport {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #05070c;
+      overflow: hidden;
     }
 
-    .menu-screen-box {
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(255, 255, 255, 0.02) 0px,
-          rgba(255, 255, 255, 0.02) 1px,
-          transparent 1px,
-          transparent 3px
-        ),
-        #070910;
-      border: 1px solid #25304a;
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
+    .stage-panel {
+      position: absolute;
+      inset: 0;
+    }
+    .stage-panel[hidden] { display: none; }
+    .stage-panel img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
     }
 
-    .menu-screen-header {
+    .stage-caption {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      color: #f5b942;
-      font-weight: 700;
-      padding-block-end: 0.45rem;
-      margin-block-end: 0.55rem;
-      border-block-end: 1px solid #1e273d;
+      gap: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border-block-start: 1px solid var(--border);
+      background: var(--surface);
     }
 
-    .menu-rows {
-      list-style: none;
-      display: grid;
-      gap: 0.32rem;
-    }
-
-    .menu-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-inline: 0.45rem;
-      padding-block: 0.2rem;
-      border-radius: 4px;
-    }
-
-    .menu-row.active {
-      background-color: rgba(56, 217, 245, 0.14);
-      color: #ffffff;
-    }
-
-    .menu-val {
-      color: #38d9f5;
+    .stage-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 600;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      white-space: nowrap;
     }
 
-    .menu-caption {
-      margin-block-start: 0.65rem;
-      font-size: 0.78rem;
-      color: #9ba6c2;
+    /* ---- Before/After Comparison Slider ---- */
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-block-end: 1.5rem;
     }
 
-    /* Section Scaffolding */
-    .section {
-      padding-block: clamp(2.5rem, 5vw, 4rem);
-      border-block-end: 1px solid var(--border-subtle);
+    .compare-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      padding: 0.85rem 1.15rem;
+      border-block-end: 1px solid var(--border);
     }
 
-    .section-header {
-      margin-block-end: 2rem;
-      max-inline-size: 68ch;
+    .compare-bar p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-block-start: 0.15rem;
     }
 
-    .section-header h2 {
-      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-      margin-block-end: 0.5rem;
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .section-header p {
-      color: var(--text-secondary);
-      font-size: 1rem;
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-muted { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .compare-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #05070c;
+      overflow: hidden;
+      --split: 50%;
+      user-select: none;
     }
 
-    /* 3-Step Quick Start */
-    .steps-grid {
-      list-style: none;
+    .compare-wrap img {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .compare-after {
+      clip-path: inset(0 0 0 var(--split));
+    }
+
+    .compare-divider {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: var(--split);
+      inline-size: 2px;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+    }
+
+    .compare-knob {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      transform: translate(-50%, -50%);
+      inline-size: 38px;
+      block-size: 38px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--gold-ink);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      grid-template-rows: auto auto 1fr;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    .compare-label {
+      position: absolute;
+      inset-block-end: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(9, 12, 18, 0.82);
+      color: #eef2fa;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+    }
+    .compare-label.left { inset-inline-start: 0.75rem; }
+    .compare-label.right { inset-inline-end: 0.75rem; color: var(--gold); border-color: rgba(245, 185, 66, 0.45); }
+
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+    }
+
+    /* ---- 2x2 Showcase Gallery ---- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
     }
 
-    .step-card {
-      grid-row: span 3;
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s;
+    }
+    .shot-card:hover { border-color: var(--border-strong); }
+
+    .shot-media {
+      aspect-ratio: 16 / 9;
+      background: #05070c;
+      overflow: hidden;
+    }
+    .shot-media img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .shot-body {
+      padding: 0.95rem 1.1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .shot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .shot-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ---- Downloads & Platforms ---- */
+    .download-grid {
       display: grid;
-      grid-template-rows: auto auto 1fr;
-      grid-template-rows: subgrid;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 1.35rem;
-      gap: 0.6rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .dl-card.recommended {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold-soft), var(--shadow-sm);
+    }
+
+    .dl-card-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .dl-card .btn {
+      inline-size: 100%;
+      font-size: 0.88rem;
+      padding: 0.55rem 0.75rem;
+    }
+
+    .device-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block: 2rem 0.85rem;
+    }
+
+    .device-heading h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .device-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .device-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .roadmap-bar {
+      margin-block-start: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .roadmap-bar strong { color: var(--text); }
+
+    .rom-notice {
+      margin-block-start: 1.15rem;
+      padding: 0.9rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 3px solid var(--gold);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .rom-notice strong { color: var(--text); }
+
+    /* ---- Features 2x3 Grid ---- */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .feature-icon {
+      inline-size: 34px;
+      block-size: 34px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      margin-block-end: 0.15rem;
+    }
+
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ---- Quick Start Strip ---- */
+    .steps-strip {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-block-end: 2rem;
+    }
+
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
     }
 
     .step-num {
-      display: inline-flex;
-      align-items: safe center;
-      justify-content: center;
-      inline-size: 2rem;
-      block-size: 2rem;
-      border-radius: 6px;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--brand-gold);
+      flex: none;
+      display: grid;
+      place-items: center;
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 7px;
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-family: var(--font-display);
       font-weight: 800;
       font-size: 0.9rem;
     }
 
-    .step-card h3 {
-      font-size: 1.15rem;
+    .step-item p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-block-start: 0.25rem;
     }
 
-    .step-card p {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
-
-    /* Download Cards */
-    .download-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
-      grid-template-rows: auto 1fr auto;
-      gap: 1rem;
-      margin-block-end: 1.25rem;
-    }
-
-    .download-card {
-      grid-row: span 3;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      grid-template-rows: subgrid;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 1.25rem;
-      gap: 0.65rem;
-    }
-
-    .download-card.recommended {
-      border-color: var(--brand-gold);
-      box-shadow: 0 0 0 1px var(--brand-gold);
-    }
-
-    .download-card-head {
-      display: flex;
-      align-items: safe center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .download-card h3 {
-      font-size: 1.08rem;
-    }
-
-    .os-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding-inline: 0.5rem;
-      padding-block: 0.15rem;
-      border-radius: 999px;
-      background-color: var(--bg-elevated);
-      color: var(--brand-gold);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .download-meta {
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-    }
-
-    .download-link {
-      display: inline-flex;
-      align-items: safe center;
-      justify-content: center;
-      inline-size: 100%;
-      padding-inline: 0.9rem;
-      padding-block: 0.6rem;
-      border-radius: 6px;
-      background-color: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-decoration: none;
-    }
-
-    .download-card.recommended .download-link,
-    .download-link:hover {
-      background-color: var(--brand-gold);
-      color: #090b10;
-      border-color: var(--brand-gold);
-    }
-
-    .notice-box {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-inline-start: 4px solid var(--brand-cyan);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-    }
-
-    .notice-box strong {
-      color: var(--text-primary);
-    }
-
-    /* Feature Grid with Subgrid */
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-      grid-template-rows: auto 1fr auto;
-      gap: 1.25rem;
-    }
-
-    .feature-card {
-      grid-row: span 3;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      grid-template-rows: subgrid;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 1.35rem;
-      gap: 0.65rem;
-    }
-
-    .feature-card h3 {
-      font-size: 1.12rem;
-      color: var(--text-primary);
-    }
-
-    .feature-card p {
-      color: var(--text-secondary);
-      font-size: 0.93rem;
-    }
-
-    .feature-shortcut {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      padding-block-start: 0.5rem;
-      border-block-start: 1px solid var(--border-subtle);
-    }
-
-    /* Responsive Tables (Sticky Headers + Container Queries) */
-    .tables-stack {
-      display: grid;
-      gap: 2rem;
-    }
-
+    /* ---- Responsive Table ---- */
     .table-wrapper {
-      overflow: auto;
-      max-inline-size: 100%;
+      inline-size: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
       container-type: inline-size;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      scrollbar-gutter: stable;
+      margin-block-end: 1.5rem;
     }
 
-    table {
+    .data-table {
       inline-size: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
-    caption {
+    .data-table caption {
       text-align: start;
-      padding: 1rem 1.25rem;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--text-primary);
-      border-block-end: 1px solid var(--border-subtle);
-      background-color: var(--bg-elevated);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 0.8rem 1rem;
+      background: var(--surface-2);
+      border-block-end: 1px solid var(--border);
     }
 
-    thead {
+    .data-table thead th {
       position: sticky;
       inset-block-start: 0;
-      z-index: 1;
-    }
-
-    th, td {
       text-align: start;
-      padding: 0.75rem 1.1rem;
-      border-block-end: 1px solid var(--border-subtle);
-      vertical-align: top;
-    }
-
-    thead th {
-      background-color: var(--bg-elevated);
-      color: var(--text-secondary);
-      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      padding: 0.65rem 1rem;
+      border-block-end: 1px solid var(--border);
     }
 
-    tbody th {
-      position: sticky;
-      inset-inline-start: 0;
-      background-color: var(--bg-surface);
-      font-weight: 700;
-      color: var(--text-primary);
+    .data-table tbody th,
+    .data-table tbody td {
+      text-align: start;
+      padding: 0.62rem 1rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: middle;
     }
 
-    tbody tr:last-child th,
-    tbody tr:last-child td {
+    .data-table tbody tr:last-child th,
+    .data-table tbody tr:last-child td {
       border-block-end: 0;
     }
 
-    @container (width < 600px) {
-      table, thead, tbody, tr, th, td {
+    .data-table tbody th {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .data-table tbody td {
+      color: var(--text-muted);
+    }
+
+    @container (width < 640px) {
+      .data-table, .data-table thead, .data-table tbody, .data-table tr, .data-table th, .data-table td {
         display: block;
       }
-
-      thead {
-        display: none;
+      .data-table thead { display: none; }
+      .data-table tbody tr {
+        padding: 0.75rem 1rem;
+        border-block-end: 1px solid var(--border);
       }
-
-      tbody tr {
-        border-block-end: 2px solid var(--border-subtle);
-        padding-block: 0.35rem;
+      .data-table tbody tr:last-child { border-block-end: 0; }
+      .data-table tbody th,
+      .data-table tbody td {
+        padding: 0.2rem 0;
+        border: 0;
       }
-
-      tbody th {
-        position: sticky;
-        inset-block-start: 0;
-        z-index: 2;
-        background-color: var(--bg-elevated);
-        padding-block: 0.55rem;
+      .data-table tbody th {
+        margin-block-end: 0.25rem;
+        color: var(--gold);
       }
-
-      td {
-        padding-block: 0.45rem;
-      }
-
-      td:nth-child(2)::before {
-        content: var(--label-2) ": ";
-        font-weight: 700;
-        color: var(--text-secondary);
-      }
-
-      td:nth-child(3)::before {
-        content: var(--label-3) ": ";
-        font-weight: 700;
-        color: var(--text-secondary);
-      }
-
-      td:nth-child(4)::before {
-        content: var(--label-4) ": ";
-        font-weight: 700;
-        color: var(--text-secondary);
+      .data-table tbody td::before {
+        content: attr(data-label) ": ";
+        font-weight: 600;
+        color: var(--text);
       }
     }
 
-    .controls-table {
-      --label-1: "Action";
-      --label-2: "Player 1 Keyboard";
-      --label-3: "Player 2 Keyboard";
-      --label-4: "Gamepad / Stick";
-    }
-
-    .hotkeys-table {
-      --label-1: "Shortcut";
-      --label-2: "What It Does";
-    }
-
-    /* Native Accordions (<details>) */
-    .faq-list {
+    /* ---- 3-Column Grouped Hotkeys ---- */
+    .hotkey-groups {
       display: grid;
-      gap: 0.75rem;
-    }
-
-    details.faq-item {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      overflow: clip;
-    }
-
-    details.faq-item summary {
-      cursor: pointer;
-      padding: 1rem 1.25rem;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text-primary);
-      list-style: none;
-      display: flex;
-      align-items: safe center;
-      justify-content: space-between;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
     }
 
-    details.faq-item summary::-webkit-details-marker {
-      display: none;
+    .hotkey-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
     }
 
-    details.faq-item summary::after {
-      content: "+";
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--brand-gold);
-      line-height: 1;
+    .hotkey-card h3 {
+      font-size: 0.94rem;
+      color: var(--gold);
+      margin-block-end: 0.75rem;
     }
 
-    details.faq-item[open] summary {
-      border-block-end: 1px solid var(--border-subtle);
-      background-color: var(--bg-elevated);
+    .hotkey-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
     }
 
-    details.faq-item[open] summary::after {
-      content: "−";
+    .hotkey-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+    .hotkey-list li:last-child {
+      padding-block-end: 0;
+      border-block-end: 0;
     }
 
-    .faq-body {
-      padding: 1.15rem 1.25rem;
-      color: var(--text-secondary);
+    /* ---- FAQ ---- */
+    .faq-grid {
       display: grid;
       gap: 0.75rem;
-      font-size: 0.95rem;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1.15rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--gold);
+      flex: none;
+    }
+    .faq-item[open] summary::after { content: "-"; }
+
+    .faq-body {
+      padding: 0 1.15rem 1.05rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-inline-size: 68ch;
+      display: grid;
+      gap: 0.55rem;
     }
 
     .faq-body ul {
-      padding-inline-start: 1.25rem;
+      padding-inline-start: 1.15rem;
       display: grid;
       gap: 0.35rem;
     }
 
-    /* Footer */
+    /* ---- Footer ---- */
     .site-footer {
-      margin-block-start: auto;
+      border-block-start: 1px solid var(--border);
+      background: var(--bg-alt);
       padding-block: 2rem;
-      background-color: var(--bg-surface);
-      color: var(--text-secondary);
-      font-size: 0.88rem;
     }
 
-    .footer-inner {
+    .footer-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: safe center;
+      align-items: center;
       justify-content: space-between;
       gap: 1rem;
+      padding-block-end: 1.25rem;
+      border-block-end: 1px solid var(--border);
     }
 
     .footer-links {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.88rem;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-legal {
+      margin-block-start: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      max-inline-size: 86ch;
+    }
+
+    /* ---- Responsive Breakpoints ---- */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .download-grid, .device-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feature-grid, .hotkey-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .nav-list, .brand-sub { display: none; }
+      .cta-row { flex-wrap: wrap; }
+      .gallery-grid, .download-grid, .device-grid, .feature-grid, .steps-strip, .hotkey-groups {
+        grid-template-columns: 1fr;
+      }
+      .stage-caption { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -924,538 +1095,502 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#" class="brand">
-        <span class="brand-badge">QB</span>
-        <span>Quarterbox &middot; CPS3 Arcade Player</span>
+        <span class="brand-mark" aria-hidden="true">QB</span>
+        <span>QUARTERBOX</span>
+        <span class="brand-sub">CPS3 SH-2</span>
       </a>
-      <nav aria-label="Primary">
+
+      <nav class="header-nav" aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="#quick-start">Quick Start</a></li>
+          <li><a href="#showcase">Showcase</a></li>
+          <li><a href="#downloads">Platforms</a></li>
           <li><a href="#features">Features</a></li>
-          <li><a href="#controls">Controls &amp; Keys</a></li>
-          <li><a href="#guides">Guides &amp; FAQ</a></li>
-          <li><a href="#downloads" class="nav-cta">Download</a></li>
+          <li><a href="#controls">Controls</a></li>
+          <li><a href="#guides">FAQ</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme" title="Switch light or dark theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <a href="#downloads" class="btn btn-primary btn-sm">Download</a>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
+    <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Clean-Room SH-2 Desktop Arcade Player</p>
-          <h1>Play 3rd Strike on your PC at cabinet speed.</h1>
-          <p class="hero-lead">
-            Run <em>Street Fighter III: 3rd Strike</em> on Windows, macOS, and Linux at the arcade board's exact 59.6 Hz refresh rate. Open the pause menu by holding Coin + Start for hitboxes, frame data, dummy recordings, classic stages, dynamic lighting, and direct peer-to-peer rollback netplay.
+        <div class="hero-copy">
+          <p class="eyebrow">Clean-Room SH-2 Arcade Player</p>
+          <h1>3rd Strike at cabinet speed.</h1>
+          <p class="lead">
+            Play <em>Street Fighter III: 3rd Strike</em> at 59.60 Hz across desktop, TV, and handhelds. Built-in training lab, dynamic lighting, CRT shaders, and P2P rollback netplay.
           </p>
           <div class="cta-row">
             <a id="primary-download-btn" href="#downloads" class="btn btn-primary">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
               <span id="primary-download-label">Download Quarterbox</span>
             </a>
-            <a href="#quick-start" class="btn btn-secondary">3-Step Setup</a>
             <a href="https://github.com/quarterbox/quarterbox.github.io/releases" class="btn btn-secondary">All Releases</a>
           </div>
-          <ul class="hero-specs" aria-label="Highlights">
-            <li class="spec-pill">59.6 Hz Cabinet Timing</li>
-            <li class="spec-pill">Built-In Training Mode</li>
-            <li class="spec-pill">P2P Rollback Netplay</li>
-            <li class="spec-pill">1-Frame Run-Ahead</li>
-            <li class="spec-pill">Bring Your Own ROM</li>
+          <ul class="spec-strip" aria-label="Key specs">
+            <li>59.60 Hz Pacing</li>
+            <li>1f Run-Ahead</li>
+            <li>P2P Rollback</li>
+            <li>Bring Your Own ROM</li>
           </ul>
         </div>
 
-        <div class="cabinet-card" aria-label="Interactive In-Game Menu Preview">
-          <div class="cabinet-top">
-            <span><span class="cabinet-dot" aria-hidden="true"></span>HOLD COIN / SELECT (5)</span>
-            <span>384×224 @ 59.60 Hz</span>
-          </div>
-          <div class="menu-preview-tabs" role="tablist" aria-label="In-game menu screens">
-            <button type="button" class="menu-tab-btn" role="tab" aria-selected="true" aria-controls="menu-panel-training" id="tab-training" data-screen="training">Training</button>
-            <button type="button" class="menu-tab-btn" role="tab" aria-selected="false" aria-controls="menu-panel-versus" id="tab-versus" data-screen="versus">Versus</button>
-            <button type="button" class="menu-tab-btn" role="tab" aria-selected="false" aria-controls="menu-panel-video" id="tab-video" data-screen="video">Video &amp; Input</button>
-            <button type="button" class="menu-tab-btn" role="tab" aria-selected="false" aria-controls="menu-panel-online" id="tab-online" data-screen="online">Online &amp; Saves</button>
+        <div class="hero-stage" aria-label="Live Quarterbox screenshot preview">
+          <div class="stage-tabs" role="tablist" aria-label="Preview modes">
+            <button type="button" class="stage-tab" role="tab" aria-selected="true" aria-controls="hero-panel-lighting" id="hero-tab-lighting" data-hero="lighting">Dynamic Lighting</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="hero-panel-lab" id="hero-tab-lab" data-hero="lab">Training Lab</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="hero-panel-crt" id="hero-tab-crt" data-hero="crt">Arcade CRT</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="hero-panel-classic" id="hero-tab-classic" data-hero="classic">Classic Stages</button>
           </div>
 
-          <div class="menu-screen" id="menu-panel-training" role="tabpanel" aria-labelledby="tab-training">
-            <div class="menu-screen-box">
-              <div class="menu-screen-header">
-                <span>TRAINING</span>
-                <span>F6 / HOLD COIN</span>
-              </div>
-              <ul class="menu-rows">
-                <li class="menu-row active"><span>Training mode</span><span class="menu-val">&lt; On &gt;</span></li>
-                <li class="menu-row"><span>Dummy action</span><span class="menu-val">&lt; Parry / Playback &gt;</span></li>
-                <li class="menu-row"><span>Health &amp; Super meter</span><span class="menu-val">&lt; Refill / Full &gt;</span></li>
-                <li class="menu-row"><span>Stun &amp; Timer</span><span class="menu-val">&lt; Off / Frozen &gt;</span></li>
-                <li class="menu-row"><span>Hitboxes &amp; Frame data</span><span class="menu-val">&lt; Boxes + Data &gt;</span></li>
-                <li class="menu-row"><span>Reset positions</span><span class="menu-val">&lt; Center / Left / Right &gt;</span></li>
-              </ul>
+          <div class="stage-viewport">
+            <div class="stage-panel" id="hero-panel-lighting" role="tabpanel" aria-labelledby="hero-tab-lighting">
+              <img src="assets/shots/lighting-on.webp" alt="Ryu firing a glowing Hadouken on Yun's Hong Kong stage with built-in dynamic lighting, bloom, and 16:9 widescreen" width="1280" height="720" fetchpriority="high">
+            </div>
+            <div class="stage-panel" id="hero-panel-lab" role="tabpanel" aria-labelledby="hero-tab-lab" hidden>
+              <img src="assets/shots/training-lab.webp" alt="Evo Moment 37 parry trial running in 16:9 Lab Sidebar with input history, parry counter, and 60-frame meter" width="1280" height="720" fetchpriority="low" loading="lazy">
+            </div>
+            <div class="stage-panel" id="hero-panel-crt" role="tabpanel" aria-labelledby="hero-tab-crt" hidden>
+              <img src="assets/shots/crt-ambient.webp" alt="Chun-Li versus Remy on Remy's neon Paris stage with Arcade CRT curvature, scanlines, and Ambilight 2.0 borders" width="1280" height="720" fetchpriority="low" loading="lazy">
+            </div>
+            <div class="stage-panel" id="hero-panel-classic" role="tabpanel" aria-labelledby="hero-tab-classic" hidden>
+              <img src="assets/shots/classic-stage.webp" alt="Chun-Li versus Dudley fighting on 2nd Impact's London Bridge classic stage inside 3rd Strike in 16:9 widescreen" width="1280" height="720" fetchpriority="low" loading="lazy">
             </div>
           </div>
 
-          <div class="menu-screen" id="menu-panel-versus" role="tabpanel" aria-labelledby="tab-versus" hidden="until-found">
-            <div class="menu-screen-box">
-              <div class="menu-screen-header">
-                <span>VERSUS &amp; STAGES</span>
-                <span>OFFLINE MATCH SETUP</span>
-              </div>
-              <ul class="menu-rows">
-                <li class="menu-row active"><span>P1 / P2 Character</span><span class="menu-val">&lt; All 21 Fighters &gt;</span></li>
-                <li class="menu-row"><span>P1 / P2 Super Art</span><span class="menu-val">&lt; I / II / III &gt;</span></li>
-                <li class="menu-row"><span>Stage</span><span class="menu-val">&lt; 3S / Grid / NG / 2I &gt;</span></li>
-                <li class="menu-row"><span>CPU Level &amp; Defense</span><span class="menu-val">&lt; 1..8 / Master 2 &gt;</span></li>
-                <li class="menu-row"><span>Mid-Ladder Break-In</span><span class="menu-val">&lt; Rival / Q &gt;</span></li>
-                <li class="menu-row"><span>Fair CPU Damage</span><span class="menu-val">&lt; On &gt;</span></li>
-              </ul>
-            </div>
+          <div class="stage-caption">
+            <span id="hero-caption-text">Built-in combat point lights, bloom, and 16:9 widescreen on original 1× arcade art.</span>
+            <span id="hero-caption-tag" class="stage-tag">NO PACKS NEEDED</span>
           </div>
-
-          <div class="menu-screen" id="menu-panel-video" role="tabpanel" aria-labelledby="tab-video" hidden="until-found">
-            <div class="menu-screen-box">
-              <div class="menu-screen-header">
-                <span>SETTINGS &gt; VIDEO &amp; CONTROLS</span>
-                <span>SAVED IN SETTINGS.INI</span>
-              </div>
-              <ul class="menu-rows">
-                <li class="menu-row active"><span>Scanlines (F4)</span><span class="menu-val">&lt; Grille / Arcade CRT &gt;</span></li>
-                <li class="menu-row"><span>16:9 View &amp; Sidebars</span><span class="menu-val">&lt; Ambient / Lab / Wide &gt;</span></li>
-                <li class="menu-row"><span>Renderer (F1)</span><span class="menu-val">&lt; GPU / Software &gt;</span></li>
-                <li class="menu-row"><span>VSync &amp; Fullscreen</span><span class="menu-val">&lt; On / Exclusive &gt;</span></li>
-                <li class="menu-row"><span>Offline Run-Ahead</span><span class="menu-val">&lt; 1 Frame &gt;</span></li>
-                <li class="menu-row"><span>Gamepad Buttons</span><span class="menu-val">&lt; Remap On Screen &gt;</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="menu-screen" id="menu-panel-online" role="tabpanel" aria-labelledby="tab-online" hidden="until-found">
-            <div class="menu-screen-box">
-              <div class="menu-screen-header">
-                <span>ONLINE &amp; STATES</span>
-                <span>ROLLBACK &amp; REPLAYS</span>
-              </div>
-              <ul class="menu-rows">
-                <li class="menu-row active"><span>Online Rooms</span><span class="menu-val">&lt; Queue / Challenge &gt;</span></li>
-                <li class="menu-row"><span>Online &gt; LAN</span><span class="menu-val">&lt; Local Network Play &gt;</span></li>
-                <li class="menu-row"><span>Netplay Stats HUD</span><span class="menu-val">&lt; Shift+F5 &gt;</span></li>
-                <li class="menu-row"><span>Quick-Save / Load</span><span class="menu-val">&lt; F5 / F8 &gt;</span></li>
-                <li class="menu-row"><span>Restart Round</span><span class="menu-val">&lt; Full Health &amp; 99s &gt;</span></li>
-                <li class="menu-row"><span>Return to Character Select</span><span class="menu-val">&lt; Instant Re-Pick &gt;</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <p class="menu-caption">
-            Click a tab above to preview the in-game menu. Hold <kbd>5</kbd> + <kbd>1</kbd> (or <kbd>Back</kbd> + <kbd>Start</kbd> on a controller) for one second while playing to open it. Online rooms and LAN appear in builds made with the lobby client, which today's downloads aren't.
-          </p>
         </div>
       </div>
     </section>
 
-    <section id="quick-start" class="section">
+    <!-- VISUAL SHOWCASE -->
+    <section id="showcase" class="section section-alt">
       <div class="container">
-        <div class="section-header">
-          <h2>Play in 3 Steps</h2>
-          <p>You only need the player binary, SDL3, and your own copy of the arcade ROM set.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Real Captures</p>
+            <h2>See what ships out of the box</h2>
+            <p class="section-sub">Every screenshot below comes from Quarterbox's GL renderer. Drag the slider to compare plain 1× against built-in lighting and bloom.</p>
+          </div>
         </div>
-        <ol class="steps-grid">
-          <li class="step-card">
-            <span class="step-num">1</span>
-            <h3>Unpack the Player</h3>
-            <p>
-              Download the archive for your operating system below and extract <code>cps3_sdl</code> (<code>cps3_sdl.exe</code> on Windows, where <code>SDL3.dll</code> is already bundled; on macOS and Linux, install system <strong>SDL3</strong>).
-            </p>
-          </li>
-          <li class="step-card">
-            <span class="step-num">2</span>
-            <h3>Use Steam or Your ROM Set</h3>
-            <p>
-              If <strong>Steam&rsquo;s <em>Street Fighter 30th Anniversary Collection</em></strong> is installed, the player finds it automatically&mdash;including all 37 classic <em>New Generation</em> and <em>2nd Impact</em> stages. Otherwise drop your MAME <strong><code>sfiii3nr1.zip</code></strong> (plus optional <code>sfiiin.zip</code> &amp; <code>sfiii2n.zip</code>) into <code>assets/</code> or onto the window.
-            </p>
-          </li>
-          <li class="step-card">
-            <span class="step-num">3</span>
-            <h3>Press Start</h3>
-            <p>
-              Run <code>cps3_sdl</code>. The cabinet starts in <strong>Free Play</strong>: press <kbd>1</kbd> or <kbd>Enter</kbd> on your keyboard, or <kbd>Start</kbd> on any plugged-in controller. Hold <kbd>Coin</kbd> + <kbd>Start</kbd> for a second to open the menu.
-            </p>
-          </li>
-        </ol>
+
+        <article class="compare-card">
+          <div class="compare-bar">
+            <div>
+              <h3>Built-In Dynamic Lighting &amp; Selective Bloom</h3>
+              <p>Stage presets, combat fireball glow, floor bounce, and live procedural fighter normals run with zero external packs.</p>
+            </div>
+            <span class="badge badge-cyan">Built-In · Alt+L</span>
+          </div>
+          <div class="compare-wrap" id="lighting-compare">
+            <img src="assets/shots/lighting-plain.webp" alt="Plain 1x arcade rendering without lighting or bloom" width="1280" height="720" loading="lazy">
+            <img class="compare-after" src="assets/shots/lighting-on.webp" alt="Same frame with built-in dynamic lighting and selective bloom enabled" width="1280" height="720" loading="lazy">
+            <div class="compare-divider" aria-hidden="true">
+              <div class="compare-knob">&lt;&gt;</div>
+            </div>
+            <span class="compare-label left">Plain 1×</span>
+            <span class="compare-label right">Dynamic Lighting + Bloom</span>
+            <input type="range" class="compare-range" id="compare-slider" min="5" max="95" value="50" aria-label="Compare plain 1x versus built-in dynamic lighting and bloom">
+          </div>
+        </article>
+
+        <div class="gallery-grid">
+          <article class="shot-card">
+            <div class="shot-media">
+              <img src="assets/shots/training-lab.webp" alt="Evo Moment 37 trial in 16:9 Lab Sidebar with input history and 60-frame meter" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="shot-body">
+              <div class="shot-top">
+                <h3>Training Lab &amp; 136 Trials</h3>
+                <span class="badge badge-gold">Built-In</span>
+              </div>
+              <p>Parry, combo, and defense drills with live input history, 60-frame meter, hitboxes, link diagnostics, and 8 recording slots.</p>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-media">
+              <img src="assets/shots/crt-ambient.webp" alt="Arcade CRT curvature shader with scanlines and Ambilight 2.0 borders" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="shot-body">
+              <div class="shot-top">
+                <h3>Arcade CRT &amp; Ambilight 2.0</h3>
+                <span class="badge badge-gold">Built-In</span>
+              </div>
+              <p>Tube curvature, phosphor scanlines, and reactive 16:9 borders via <kbd>F4</kbd>. Also loads RetroArch <code>.slangp</code> shaders with <code>librashader</code>.</p>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-media">
+              <img src="assets/shots/classic-stage.webp" alt="2nd Impact London Bridge classic stage running in 3rd Strike 16:9 widescreen" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="shot-body">
+              <div class="shot-top">
+                <h3>37 Classic Stages in 16:9</h3>
+                <span class="badge badge-cyan">Dual-ROM</span>
+              </div>
+              <p>Drop <code>sfiiin.zip</code> and <code>sfiii2n.zip</code> (or Steam SF30AC) in <code>assets/</code> to fight on all 20 New Generation and 17 2nd Impact stages.</p>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-media">
+              <img src="assets/shots/hd-pack-split.webp" alt="Split screen comparison showing 1x pixel art on the left and optional user-supplied HD pack with normal maps on the right" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="shot-body">
+              <div class="shot-top">
+                <h3>Optional HD &amp; Normal Pack Support</h3>
+                <span class="badge badge-muted">User-Supplied Packs</span>
+              </div>
+              <p>Place your own <code>.hdpack</code>, <code>.hdn1</code>, <code>.hdpz</code>, or <code>.audiopack</code> beside the binary. Toggle live 1× / HD split with <kbd>Alt</kbd>+<kbd>H</kbd>.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
+    <!-- PLATFORMS & DOWNLOADS -->
     <section id="downloads" class="section">
       <div class="container">
-        <div class="section-header">
-          <h2>Downloads</h2>
-          <p id="release-status">Pre-built clean-room SH-2 releases from GitHub Releases. Every archive includes its SHA-256 digest and Ed25519 signature in <code>manifest.json</code>.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Platforms &amp; Devices</p>
+            <h2>Download Quarterbox</h2>
+            <p id="release-status" class="section-sub">SH-2 desktop builds ship on GitHub Releases with SHA-256 checksums and Ed25519 signatures in <code>manifest.json</code>.</p>
+          </div>
+          <span class="badge badge-green">Wave 1 · Desktop Ready</span>
         </div>
 
         <div class="download-grid">
-          <article class="download-card" data-os="windows" data-platform="windows-x86_64">
-            <div class="download-card-head">
-              <h3>Windows</h3>
-              <span class="os-badge" data-badge>64-bit x86_64</span>
-            </div>
-            <p class="download-meta">
-              Portable <code>cps3_sdl.exe</code> for Windows 10 and 11 with <code>SDL3.dll</code> bundled. Supports Steam auto-discovery, exclusive fullscreen, G-Sync/FreeSync, and XInput/SDL3 controllers.
-            </p>
-            <a class="download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
-              Download .zip (Windows)
-            </a>
+          <article class="dl-card" data-os="windows" data-platform="windows-x86_64">
+            <span class="badge badge-muted" data-badge>x86_64 · ZIP</span>
+            <h3>Windows</h3>
+            <p class="dl-card-meta">Windows 10/11 with <code>SDL3.dll</code> bundled. Steam auto-detect, VRR fullscreen, and Spout2.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Windows)</a>
           </article>
 
-          <article class="download-card" data-os="macos" data-platform="macos-universal">
-            <div class="download-card-head">
-              <h3>macOS</h3>
-              <span class="os-badge" data-badge>Universal</span>
-            </div>
-            <p class="download-meta">
-              Universal binary for Apple Silicon (M1–M4) and Intel Macs. Install SDL3 via Homebrew (<code>brew install sdl3</code>).
-            </p>
-            <a class="download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
-              Download .zip (macOS)
-            </a>
+          <article class="dl-card" data-os="macos" data-platform="macos-universal">
+            <span class="badge badge-muted" data-badge>Universal · ZIP</span>
+            <h3>macOS</h3>
+            <p class="dl-card-meta">Apple Silicon and Intel universal build with Syphon feed. Run <code>brew install sdl3</code>.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (macOS)</a>
           </article>
 
-          <article class="download-card" data-os="linux-x64" data-platform="linux-x86_64">
-            <div class="download-card-head">
-              <h3>Linux (PC / Steam Deck)</h3>
-              <span class="os-badge" data-badge>64-bit x86_64</span>
-            </div>
-            <p class="download-meta">
-              Portable <code>cps3_sdl</code> binary for x86_64 Linux desktops and handhelds with system SDL3 installed.
-            </p>
-            <a class="download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
-              Download .zip (Linux x64)
-            </a>
+          <article class="dl-card" data-os="linux-x64" data-platform="linux-x86_64">
+            <span class="badge badge-muted" data-badge>x86_64 · ZIP</span>
+            <h3>Linux / Steam Deck</h3>
+            <p class="dl-card-meta">Desktop and handheld build with KMSDRM, PipeWire feed, and system SDL3.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Linux x64)</a>
           </article>
 
-          <article class="download-card" data-os="linux-arm64" data-platform="linux-arm64">
-            <div class="download-card-head">
-              <h3>Linux (ARM64)</h3>
-              <span class="os-badge" data-badge>64-bit ARM</span>
-            </div>
-            <p class="download-meta">
-              Native ARM64 build for single-board computers and ARM Linux devices with system SDL3 installed.
-            </p>
-            <a class="download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
-              Download .zip (ARM64)
-            </a>
+          <article class="dl-card" data-os="linux-arm64" data-platform="linux-arm64">
+            <span class="badge badge-muted" data-badge>ARM64 · ZIP</span>
+            <h3>Linux ARM64</h3>
+            <p class="dl-card-meta">ARM64 JIT build for Raspberry Pi and single-board Linux devices with system SDL3.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (ARM64)</a>
           </article>
         </div>
 
-        <div class="notice-box">
-          <strong>No ROM files are included.</strong> Supply your own legal copy via <strong>Steam&rsquo;s <em>Street Fighter 30th Anniversary Collection</em></strong> (detected automatically on Windows, macOS, Linux, and SteamOS, or via <code>--romset</code>) or a MAME <em>3rd Strike</em> archive (<code>sfiii3nr1.zip</code>, non-merged, merged, or split with <code>sfiii3.zip</code>) placed in <code>assets/</code> or <code>roms/</code>.
+        <div class="device-heading">
+          <h3>TV, Living Room &amp; Retro Devices</h3>
+          <span class="badge badge-cyan">Wave 2 · Device-Tested</span>
+        </div>
+
+        <div class="device-grid">
+          <article class="device-card">
+            <span class="badge badge-muted">APK · Coming Soon</span>
+            <h3>Android TV / Shield Pro</h3>
+            <p>SH-2 ARM64 JIT with 4K 60 Hz and 1080p 120 Hz frame tweening, TV remote menu, and USB stick plug-and-play.</p>
+          </article>
+
+          <article class="device-card">
+            <span class="badge badge-muted">ARM64 · Coming Soon</span>
+            <h3>Batocera / Pi 4</h3>
+            <p>SH-2 ARM64 JIT tested on Raspberry Pi 4 at 1080p 60 Hz and native 240p SCART/CRT.</p>
+          </article>
+
+          <article class="device-card">
+            <span class="badge badge-muted">IPK · Coming Soon</span>
+            <h3>LG webOS Smart TV</h3>
+            <p>SH-2 ARM32 JIT package for rooted LG webOS 6+ OLED TVs with LAN and online rollback.</p>
+          </article>
+
+          <article class="device-card">
+            <span class="badge badge-muted">Core · Coming Soon</span>
+            <h3>RetroArch (Libretro)</h3>
+            <p>Drop-in <code>cps3_sh2_libretro</code> core with classic stages, palettes, and 8-slot run-ahead.</p>
+          </article>
+        </div>
+
+        <div class="roadmap-bar">
+          <div><strong>Roadmap (SH-2 port planned):</strong> Browser WebAssembly (WebGL2 + WebRTC P2P netplay) and MiSTer FPGA (DE10-Nano 240p RGB/Y-C CRT).</div>
+          <span class="badge badge-muted">Planned</span>
+        </div>
+
+        <div class="rom-notice">
+          <strong>No ROMs included.</strong> Quarterbox detects Steam's <em>Street Fighter 30th Anniversary Collection</em> on desktop, or loads your MAME <code>sfiii3nr1.zip</code> from <code>assets/</code>, <code>roms/</code>, or drag-and-drop.
         </div>
       </div>
     </section>
 
-    <section id="features" class="section">
+    <!-- FEATURES (2x3 BALANCED) -->
+    <section id="features" class="section section-alt">
       <div class="container">
-        <div class="section-header">
-          <h2>What the Player Adds</h2>
-          <p>Moves, damage, parries, and frame timing match the arcade cabinet. Everything around the fight is built for modern displays, practice, and online play.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Built For Play</p>
+            <h2>Core capabilities</h2>
+          </div>
         </div>
 
         <div class="feature-grid">
           <article class="feature-card">
-            <h3>Training Mode, Trials &amp; Lab Overlays</h3>
-            <p>
-              Drill 136 built-in <em>3rd Strike</em> Parry, Combo, Handicap, Special, and Defense trials with Mirror Side, Practice Checkpoints, and Watch Demo. In free training, configure directional guard, quick-stand, 8 superfreeze-synced recording slots, authentic Guts health presets, Swap Controls, projectile hitboxes, target-locked input grading, link timing diagnostics, and optional rhythm cues.
-            </p>
-            <div class="feature-shortcut">
-              Press <kbd>F6</kbd> for Training, <kbd>Shift</kbd>+<kbd>F6</kbd> to cycle dummy, <kbd>F7</kbd> for Hitboxes &amp; Frame Data
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </div>
+            <h3>59.60 Hz VRR &amp; Run-Ahead</h3>
+            <p>Exact arcade refresh rate with Exclusive Fullscreen VRR and 1-frame run-ahead offline or online.</p>
           </article>
 
           <article class="feature-card">
-            <h3>Direct Peer-to-Peer Rollback</h3>
-            <p>
-              Play two-player matches online over direct UDP rollback netplay with no relay servers in between. Connect by address or room code, train together online, or spectate live sets. Builds made with the lobby client add in-game Online rooms and <strong>Online &gt; LAN</strong>.
-            </p>
-            <div class="feature-shortcut">
-              Press <kbd>Shift</kbd>+<kbd>F5</kbd> for live rollback, ping, and frame-advantage stats
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
             </div>
+            <h3>P2P Rollback Netplay</h3>
+            <p>Direct UDP rollback with STUN room codes, LAN discovery, co-op training, spectators, and Quick-Chat.</p>
           </article>
 
           <article class="feature-card">
-            <h3>59.6 Hz Pacing, VRR &amp; Run-Ahead</h3>
-            <p>
-              The cabinet runs at 59.5995 Hz regardless of your monitor's refresh rate. Pair VSync with G-Sync or FreeSync in Exclusive Fullscreen for tear-free motion without judder, and enable 1-frame Run-Ahead to shave a full frame of display lag offline and online.
-            </p>
-            <div class="feature-shortcut">
-              Configure in <strong>Settings &gt; Video</strong> and <strong>Settings &gt; Controls</strong>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
             </div>
+            <h3>Replay Lab &amp; Clean Feeds</h3>
+            <p>Pause, step, rewind, and export replays to <code>.scn</code> drills. Stream clean feeds to OBS over Spout2, Syphon, or PipeWire.</p>
           </article>
 
           <article class="feature-card">
-            <h3>Clean-Room SH-2 Engine &amp; Portable Layout</h3>
-            <p>
-              Runs your unmodified arcade ROM on a clean-room SH-2 CPU and CPS3 hardware runtime with bit-exact deterministic emulation. Unpack anywhere and keep your ROMs, settings, controls, replays, and optional packs right inside the folder.
-            </p>
-            <div class="feature-shortcut">
-              Zero installer required &mdash; auto-discovers assets beside the executable
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></svg>
             </div>
+            <h3>Console Mode &amp; Modifiers</h3>
+            <p>Optional home-console menu, visual stage picker, tuned CPU defense ranks, and 57 offline Extra Options.</p>
           </article>
 
           <article class="feature-card">
-            <h3>Classic Stages &amp; Versus Picks</h3>
-            <p>
-              Lock any character, Super Art, or stage for every fight on the ladder. Alongside all 21 <em>3rd Strike</em> stages and the training grid, you can fight on all 20 <em>New Generation</em> stages and 17 <em>2nd Impact</em> stages by dropping <code>sfiiin.zip</code> and <code>sfiii2n.zip</code> into <code>assets/</code>.
-            </p>
-            <div class="feature-shortcut">
-              Choose in <strong>Menu &gt; Versus</strong> and <strong>Menu &gt; Stage</strong>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
             </div>
+            <h3>Pro Audio Mix &amp; Jukebox</h3>
+            <p>Competition, Broadcast, and Cinema mix presets, Fighter-X stereo panning, and a 24-slot per-stage jukebox.</p>
           </article>
 
           <article class="feature-card">
-            <h3>Custom CPU Tuner &amp; Bots</h3>
-            <p>
-              Hand either player slot to the arcade CPU or a bot at any point. Tune the CPU's difficulty level (1–8), defense rank (Fighter, Master 1, Master 2), mid-ladder break-in opponent (Rival or Q), reaction speed, and fair damage without hidden arcade stat boosts.
-            </p>
-            <div class="feature-shortcut">
-              Configure in <strong>Menu &gt; Versus</strong> or toggle with <kbd>Alt</kbd>+<kbd>F6</kbd> / <kbd>Ctrl</kbd>+<kbd>F6</kbd>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
-          </article>
-
-          <article class="feature-card">
-            <h3>16:9 Presentation, Dynamic Lighting &amp; Audio Suite</h3>
-            <p>
-              Fill widescreen displays with Ambilight 2.0 reactive borders, live Lab &amp; Broadcast sidebars, or GPU 512×224 overscan — strictly presentation-only. Dynamic stage lighting, combat point lights, and selective bloom work out of the box, with built-in CRT shaders, Competition Audio Mix, Fighter-X stereo pan, Per-Stage Jukebox, and automatic support for optional user-supplied HD art, pose-tween, normal, bezel, and audio packs.
-            </p>
-            <div class="feature-shortcut">
-              Configure in <strong>Settings &gt; Video</strong> and <strong>Settings &gt; Audio</strong> (<kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Alt</kbd>+<kbd>L</kbd>, <kbd>F4</kbd>)
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <h3>Portable Saves &amp; Replay Lab</h3>
-            <p>
-              Quick-save (<kbd>F5</kbd>) and quick-load (<kbd>F8</kbd>) offline, or watch saved, online, and cloud replays with full Replay Lab controls: pause (<kbd>0</kbd>), 1-frame step (<kbd>.</kbd>), 0.5× slow-mo (<kbd>9</kbd>), rewind (<kbd>[</kbd>), and one-tap <code>.scn</code> drill export (<kbd>E</kbd>).
-            </p>
-            <div class="feature-shortcut">
-              Watch in <strong>Menu &gt; States &amp; Replays</strong> or quick-save with <kbd>F5</kbd> / <kbd>F8</kbd>
-            </div>
+            <h3>Portable &amp; Signed Updates</h3>
+            <p>Unpack anywhere. Configs, saves, replays, and optional packs stay inside the folder. Built-in Ed25519 updates.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- QUICK START & CONTROLS -->
     <section id="controls" class="section">
       <div class="container">
-        <div class="section-header">
-          <h2>Controls &amp; Keyboard Shortcuts</h2>
-          <p>
-            Plug in up to two controllers or arcade sticks at any time, or play two players on a single keyboard. To remap gamepad buttons on screen, open <strong>Settings &gt; Controls &gt; P1 buttons</strong> or hold <kbd>Select</kbd> + <kbd>Right Trigger</kbd>.
-          </p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Setup &amp; Inputs</p>
+            <h2>Start playing in 30 seconds</h2>
+          </div>
         </div>
 
-        <div class="tables-stack">
-          <div tabindex="0" role="region" aria-labelledby="controls-caption" class="table-wrapper">
-            <table class="controls-table">
-              <caption id="controls-caption">6-Button Arcade Controls</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Action</th>
-                  <th scope="col">Player 1 Keyboard</th>
-                  <th scope="col">Player 2 Keyboard</th>
-                  <th scope="col">Gamepad / Stick</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Move (8-Way)</th>
-                  <td>Arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td>
-                  <td><kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td>
-                  <td>D-Pad or Left Stick</td>
-                </tr>
-                <tr>
-                  <th scope="row">Light / Medium / Heavy Punch</th>
-                  <td><kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> (or <kbd>Z</kbd> <kbd>X</kbd> <kbd>R</kbd>)</td>
-                  <td><kbd>U</kbd> <kbd>O</kbd> <kbd>P</kbd></td>
-                  <td>West, North, Right Shoulder</td>
-                </tr>
-                <tr>
-                  <th scope="row">Light / Medium / Heavy Kick</th>
-                  <td><kbd>C</kbd> <kbd>V</kbd> <kbd>B</kbd> (<kbd>N</kbd> for Heavy too)</td>
-                  <td><kbd>M</kbd> <kbd>,</kbd> <kbd>.</kbd></td>
-                  <td>South, East, Right Trigger</td>
-                </tr>
-                <tr>
-                  <th scope="row">All 3 Punches / All 3 Kicks</th>
-                  <td>—</td>
-                  <td>—</td>
-                  <td>Left Shoulder / Left Trigger</td>
-                </tr>
-                <tr>
-                  <th scope="row">Start</th>
-                  <td><kbd>1</kbd> or <kbd>Enter</kbd></td>
-                  <td><kbd>0</kbd>, <kbd>2</kbd>, or Keypad <kbd>Enter</kbd></td>
-                  <td><kbd>Start</kbd></td>
-                </tr>
-                <tr>
-                  <th scope="row">Insert Coin</th>
-                  <td><kbd>5</kbd> or <kbd>Backspace</kbd></td>
-                  <td><kbd>6</kbd></td>
-                  <td><kbd>Back</kbd> / <kbd>Select</kbd></td>
-                </tr>
-                <tr>
-                  <th scope="row">Open In-Game Menu</th>
-                  <td>Hold <kbd>5</kbd> + <kbd>1</kbd> (1 sec)</td>
-                  <td>—</td>
-                  <td>Hold <kbd>Back</kbd> + <kbd>Start</kbd> (1 sec)</td>
-                </tr>
-              </tbody>
-            </table>
+        <ol class="steps-strip">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Unpack</h3>
+              <p>Extract the ZIP anywhere. Windows includes <code>SDL3.dll</code>; install SDL3 on macOS or Linux.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Add ROM</h3>
+              <p>Use installed Steam SF30AC or place <code>sfiii3nr1.zip</code> into <code>assets/</code>.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Press Start</h3>
+              <p>Run <code>cps3_sdl</code>. Press <kbd>1</kbd> or <kbd>Start</kbd>. Hold <kbd>Coin</kbd>+<kbd>Start</kbd> to open the menu.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div tabindex="0" role="region" aria-labelledby="controls-caption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="controls-caption">Default 6-Button Controls (remap pads in Settings &gt; Controls)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Action</th>
+                <th scope="col">P1 Keyboard</th>
+                <th scope="col">P2 Keyboard</th>
+                <th scope="col">Gamepad / Stick</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Move</th>
+                <td data-label="P1 Keyboard">Arrows or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td>
+                <td data-label="P2 Keyboard"><kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td>
+                <td data-label="Gamepad / Stick">D-Pad / Left Stick</td>
+              </tr>
+              <tr>
+                <th scope="row">LP / MP / HP</th>
+                <td data-label="P1 Keyboard"><kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> (or <kbd>Z</kbd> <kbd>X</kbd> <kbd>R</kbd>)</td>
+                <td data-label="P2 Keyboard"><kbd>U</kbd> <kbd>O</kbd> <kbd>P</kbd></td>
+                <td data-label="Gamepad / Stick">West, North, RB</td>
+              </tr>
+              <tr>
+                <th scope="row">LK / MK / HK</th>
+                <td data-label="P1 Keyboard"><kbd>C</kbd> <kbd>V</kbd> <kbd>B</kbd></td>
+                <td data-label="P2 Keyboard"><kbd>M</kbd> <kbd>,</kbd> <kbd>.</kbd></td>
+                <td data-label="Gamepad / Stick">South, East, RT</td>
+              </tr>
+              <tr>
+                <th scope="row">3P / 3K Macro</th>
+                <td data-label="P1 Keyboard">-</td>
+                <td data-label="P2 Keyboard">-</td>
+                <td data-label="Gamepad / Stick">LB / LT</td>
+              </tr>
+              <tr>
+                <th scope="row">Start / Coin</th>
+                <td data-label="P1 Keyboard"><kbd>1</kbd> / <kbd>5</kbd></td>
+                <td data-label="P2 Keyboard"><kbd>2</kbd> / <kbd>6</kbd></td>
+                <td data-label="Gamepad / Stick"><kbd>Start</kbd> / <kbd>Select</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">In-Game Menu</th>
+                <td data-label="P1 Keyboard">Hold <kbd>5</kbd>+<kbd>1</kbd> (1s)</td>
+                <td data-label="P2 Keyboard">-</td>
+                <td data-label="Gamepad / Stick">Hold <kbd>Select</kbd>+<kbd>Start</kbd> (1s)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hotkey-groups">
+          <div class="hotkey-card">
+            <h3>Display &amp; Lighting</h3>
+            <ul class="hotkey-list">
+              <li><span>GPU / Software</span><span><kbd>F1</kbd></span></li>
+              <li><span>CRT Shaders</span><span><kbd>F4</kbd></span></li>
+              <li><span>Dynamic Lighting</span><span><kbd>Alt</kbd>+<kbd>L</kbd></span></li>
+              <li><span>HD / Split Wipe</span><span><kbd>Alt</kbd>+<kbd>H</kbd></span></li>
+              <li><span>Fullscreen</span><span><kbd>F11</kbd></span></li>
+            </ul>
           </div>
 
-          <div tabindex="0" role="region" aria-labelledby="hotkeys-caption" class="table-wrapper">
-            <table class="hotkeys-table">
-              <caption id="hotkeys-caption">Function Keys &amp; Quick Shortcuts</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Shortcut</th>
-                  <th scope="col">What It Does</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row"><kbd>F1</kbd></th>
-                  <td>Switch between the GPU renderer (OpenGL / GLES) and the software renderer</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>F2</kbd> / <kbd>F3</kbd></th>
-                  <td>Arcade Operator Test Menu (<kbd>F2</kbd>) and Service credit switch (<kbd>F3</kbd>)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>F4</kbd></th>
-                  <td>Cycle CRT post-processing: Off, 240p Scanlines, Scanlines + Aperture Grille, or Arcade CRT</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Alt</kbd> + <kbd>H</kbd> / <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd></th>
-                  <td>Cycle HD art, live 1× / HD split-screen wipe, and original 1× (toggle auto-sweep in Split mode)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Alt</kbd> + <kbd>T</kbd> / <kbd>Alt</kbd> + <kbd>L</kbd></th>
-                  <td>Cycle pose in-betweens (<kbd>Alt</kbd>+<kbd>T</kbd>, when loaded) and dynamic stage/sprite cel-rim lighting (<kbd>Alt</kbd>+<kbd>L</kbd>)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>F5</kbd> / <kbd>F8</kbd></th>
-                  <td>Instant Quick-Save (<kbd>F5</kbd>) and Quick-Load (<kbd>F8</kbd>) when playing offline</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Shift</kbd> + <kbd>F5</kbd></th>
-                  <td>Toggle the Netplay connection overlay (rollbacks, ping, frames ahead, input delay)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>F6</kbd> / <kbd>Shift</kbd> + <kbd>F6</kbd></th>
-                  <td>Toggle Training Mode on or off (<kbd>F6</kbd>); cycle the training dummy's behavior (<kbd>Shift</kbd>+<kbd>F6</kbd>)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Alt</kbd> + <kbd>F6</kbd> / <kbd>Ctrl</kbd> + <kbd>F6</kbd></th>
-                  <td>Hand Player 1 (<kbd>Alt</kbd>+<kbd>F6</kbd>) or Player 2 (<kbd>Ctrl</kbd>+<kbd>F6</kbd>) over to the CPU or a bot</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>F7</kbd></th>
-                  <td>Cycle collision hitboxes: Off, Hitboxes, or Hitboxes + Frame Data HUD</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>F11</kbd> or <kbd>Alt</kbd> + <kbd>Enter</kbd></th>
-                  <td>Toggle Fullscreen</td>
-                </tr>
-                <tr>
-                  <th scope="row">Hold <kbd>Tab</kbd></th>
-                  <td>Fast-forward through intros, menus, or replays (offline)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Esc</kbd></th>
-                  <td>Save arcade NVRAM and quit</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="hotkey-card">
+            <h3>Training &amp; Replays</h3>
+            <ul class="hotkey-list">
+              <li><span>Training Mode</span><span><kbd>F6</kbd></span></li>
+              <li><span>Cycle Dummy</span><span><kbd>Shift</kbd>+<kbd>F6</kbd></span></li>
+              <li><span>Hitboxes &amp; Frame HUD</span><span><kbd>F7</kbd></span></li>
+              <li><span>Quick-Save / Load</span><span><kbd>F5</kbd> / <kbd>F8</kbd></span></li>
+              <li><span>Fast-Forward</span><span>Hold <kbd>Tab</kbd></span></li>
+            </ul>
+          </div>
+
+          <div class="hotkey-card">
+            <h3>Online &amp; System</h3>
+            <ul class="hotkey-list">
+              <li><span>Netplay Stats HUD</span><span><kbd>Shift</kbd>+<kbd>F5</kbd></span></li>
+              <li><span>In-Match Chat</span><span><kbd>T</kbd> / <kbd>Y</kbd></span></li>
+              <li><span>PNG Screenshot</span><span><kbd>Alt</kbd>+<kbd>S</kbd></span></li>
+              <li><span>Test / Service</span><span><kbd>F2</kbd> / <kbd>F3</kbd></span></li>
+              <li><span>Save &amp; Quit</span><span><kbd>Esc</kbd></span></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="guides" class="section">
+    <!-- FAQ -->
+    <section id="guides" class="section section-alt">
       <div class="container">
-        <div class="section-header">
-          <h2>Player Guides &amp; FAQ</h2>
-          <p>Answers for display setup, online matchmaking, replays, and saved files.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Quick Answers</p>
+            <h2>FAQ</h2>
+          </div>
         </div>
 
-        <div class="faq-list">
-          <details class="faq-item" name="player-faq" open>
-            <summary>How do I get the smoothest picture and lowest input lag on a G-Sync or FreeSync monitor?</summary>
+        <div class="faq-grid">
+          <details class="faq-item" name="qb-faq" open>
+            <summary>How do I set up lowest lag on a G-Sync or FreeSync monitor?</summary>
             <div class="faq-body">
-              <p>
-                The arcade game steps at 59.5995 Hz. With a Variable Refresh Rate (G-Sync or FreeSync) monitor, you can get zero screen tearing and zero frame wait at the same time:
-              </p>
               <ul>
-                <li>Enable G-Sync or FreeSync for fullscreen applications in your NVIDIA or AMD driver control panel (on NVIDIA, setting <em>Vulkan/OpenGL present method</em> to <em>Prefer layered on DXGI Swapchain</em> also helps).</li>
-                <li>Open the in-game menu (<kbd>Coin</kbd> + <kbd>Start</kbd>), go to <strong>Settings &gt; Video</strong>, set <strong>VSync</strong> to <strong>On</strong>, and set <strong>Fullscreen type</strong> to <strong>Exclusive</strong>. Press <kbd>F11</kbd> to enter fullscreen.</li>
-                <li>Go to <strong>Settings &gt; Game</strong> and set <strong>Run-ahead</strong> to <strong>1 frame</strong>. Your button presses now appear on screen on the exact frame the game reads them.</li>
+                <li>Enable G-Sync or FreeSync for fullscreen apps in your GPU control panel.</li>
+                <li>Open <strong>Settings &gt; Video</strong>, turn <strong>VSync On</strong>, set <strong>Fullscreen</strong> to <strong>Exclusive</strong>, and press <kbd>F11</kbd>.</li>
+                <li>Open <strong>Settings &gt; Game</strong> and set <strong>Run-ahead</strong> to <strong>1 frame</strong>.</li>
               </ul>
             </div>
           </details>
 
-          <details class="faq-item" name="player-faq">
-            <summary>How do I play online with a friend or on my local network?</summary>
+          <details class="faq-item" name="qb-faq">
+            <summary>How do I play online or over LAN?</summary>
             <div class="faq-body">
-              <p>
-                Two players connect peer-to-peer over UDP rollback netplay. Both players must run the same game version and use the same ROM set.
-              </p>
+              <p>Both players need the same Quarterbox version and ROM set. Matches connect over direct P2P UDP rollback.</p>
               <ul>
-                <li><strong>On the same home network (LAN):</strong> In builds made with the lobby client, open the in-game menu and choose <strong>Online &gt; LAN</strong>. Other players on your network appear in the list; pick a name to challenge them, and they pick yours to accept.</li>
-                <li><strong>Online Rooms:</strong> In builds configured with a matchmaking lobby, open <strong>Menu &gt; Online &gt; Rooms</strong> to create or join a room and queue for matches. Hold <kbd>Coin</kbd> + <kbd>Start</kbd> to leave an online match and return to the room.</li>
-                <li><strong>Direct IP or Room Code:</strong> From a terminal or shortcut, the host runs <code>cps3_sdl --netplay-host 7000</code> (add <code>--netplay-stun stun.l.google.com:19302</code> to print a shareable <code>C3-XXXXX-XXXXX</code> room code) and the second player joins with <code>cps3_sdl --netplay-join &lt;address-or-code&gt;</code>.</li>
-                <li><strong>Ranked vs. Casual:</strong> Adding <code>--netplay-ranked</code> on the host locks the arcade test/service switches and uses factory tournament settings. Add <code>--netplay-allow-spectators</code> to let spectators watch via <code>--netplay-spectate</code>, or <code>--netplay-training</code> to practice together in shared training mode.</li>
+                <li><strong>LAN:</strong> Open <strong>Online &gt; LAN</strong> to find and challenge players on your local network.</li>
+                <li><strong>Direct / Room Code:</strong> Host with <code>cps3_sdl --netplay-host 7000 --netplay-stun stun.l.google.com:19302</code> to get a <code>C3-XXXXX-XXXXX</code> code, then join with <code>--netplay-join &lt;code&gt;</code>.</li>
               </ul>
             </div>
           </details>
 
-          <details class="faq-item" name="player-faq">
-            <summary>Where are my settings, button mappings, and quick-saves stored?</summary>
+          <details class="faq-item" name="qb-faq">
+            <summary>Where do settings, saves, and optional packs go?</summary>
             <div class="faq-body">
-              <p>
-                Everything stays portable inside the folder where you unpacked Quarterbox:
-              </p>
+              <p>Quarterbox stays portable inside the folder where you unpack it.</p>
               <ul>
-                <li><code>controls.ini</code>: Your controller button mappings. You can remap buttons in-game or edit this file in any text editor.</li>
-                <li><code>settings.ini</code>: Your video, scanline, renderer, VSync, volume, and region choices from the in-game menu.</li>
-                <li><code>quicksave.cps3</code>: Your offline quick-save (<kbd>F5</kbd> / <kbd>F8</kbd>). Because it records inputs from power-on rather than raw memory, it loads cleanly across different computers and operating systems running the same game version.</li>
-                <li><code>eeprom.bin</code> and <code>sram.bin</code>: The arcade cabinet's own settings memory (such as Free Play and operator settings).</li>
+                <li><code>settings.ini</code> and <code>controls.ini</code> hold your video, audio, and button config.</li>
+                <li><code>quicksave.cps3</code>, <code>eeprom.bin</code>, and <code>sram.bin</code> store saves and cabinet memory.</li>
+                <li>Optional user-supplied packs auto-discover from <code>assets/</code> or beside <code>cps3_sdl</code>.</li>
               </ul>
             </div>
           </details>
 
-          <details class="faq-item" name="player-faq">
-            <summary>How do I record a match replay or take over a fight from a replay?</summary>
+          <details class="faq-item" name="qb-faq">
+            <summary>Can I switch arcade regions or load RetroArch shaders?</summary>
             <div class="faq-body">
-              <p>
-                Launch the player with <code>cps3_sdl --record match.dem</code> to record every frame's input to a compact file (around 30 KB per minute), and watch it back with <code>cps3_sdl --playdemo match.dem</code>.
-              </p>
-              <p>
-                While a replay is playing, press Player 1 or Player 2 <kbd>Start</kbd> at any moment to take over that fighter's controls and play out the rest of the round yourself.
-              </p>
-            </div>
-          </details>
-
-          <details class="faq-item" name="player-faq">
-            <summary>Can I change the game region or use custom CRT shaders?</summary>
-            <div class="faq-body">
-              <p>
-                <strong>Changing Region:</strong> Open <strong>Menu &gt; Settings &gt; Game &gt; Region</strong> to pick any of the 15 arcade regions (Japan, USA, Euro, Asia, Hispanic, Brazil, and more), then select <strong>Menu &gt; Reset &gt; Power cycle</strong> to reboot the cabinet into that region.
-              </p>
-              <p>
-                <strong>RetroArch Slang Shaders:</strong> Alongside the built-in CRT presets (<kbd>F4</kbd>), Quarterbox can load RetroArch <code>.slangp</code> shaders at runtime when you place <code>librashader</code> and shaders from upstream <code>libretro/slang-shaders</code> in <code>assets/shaders/</code>.
-              </p>
+              <p><strong>Regions:</strong> Pick any of the 15 arcade board regions in <strong>Settings &gt; Game &gt; Region</strong> and run <strong>Reset &gt; Power cycle</strong>.</p>
+              <p><strong>Slang Shaders:</strong> Place <code>librashader</code> beside <code>cps3_sdl</code> and upstream <code>libretro/slang-shaders</code> inside <code>assets/shaders/</code>, then choose presets in <strong>Settings &gt; Video</strong>.</p>
             </div>
           </details>
         </div>
@@ -1464,87 +1599,125 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p>
-          <strong>Quarterbox</strong> &middot; Clean-room SH-2 binary release. Licensed under the <a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/LICENSE">Quarterbox Binary License</a> &middot; <a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/THIRD_PARTY_NOTICES.md">Third-Party Notices</a>.
-        </p>
-        <p style="margin-block-start: 0.35rem; font-size: 0.8rem;">
-          Independent, non-commercial preservation project; not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here&mdash;you must supply your own legally obtained ROMs.
-        </p>
+    <div class="container">
+      <div class="footer-top">
+        <a href="#" class="brand">
+          <span class="brand-mark" aria-hidden="true">QB</span>
+          <span>QUARTERBOX</span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/releases">Releases</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/README.md">README</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/LICENSE">License</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/THIRD_PARTY_NOTICES.md">Third-Party Notices</a></li>
+        </ul>
       </div>
-      <ul class="footer-links">
-        <li><a href="https://github.com/quarterbox/quarterbox.github.io/releases">Releases</a></li>
-        <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/README.md">Quick Start</a></li>
-        <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/LICENSE">License</a></li>
-        <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/THIRD_PARTY_NOTICES.md">Notices</a></li>
-      </ul>
+      <p class="footer-legal">
+        Quarterbox clean-room SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
+      </p>
     </div>
   </footer>
 
   <script>
     (function () {
-      // Interactive In-Game Menu tabs with hidden="until-found" beforematch sync
-      const cabinetCard = document.querySelector('.cabinet-card');
-      const tabs = document.querySelectorAll('.menu-tab-btn');
-      const panels = {
-        training: document.getElementById('menu-panel-training'),
-        versus: document.getElementById('menu-panel-versus'),
-        video: document.getElementById('menu-panel-video'),
-        online: document.getElementById('menu-panel-online')
-      };
+      // 1. Light/Dark toggle syncing <meta name="color-scheme">, data-theme, and localStorage
+      const themeMeta = document.querySelector('meta[name="color-scheme"]');
+      const themeBtn = document.getElementById('theme-toggle');
 
-      function activateScreen(targetKey) {
-        tabs.forEach((t) => {
-          const isMatch = t.getAttribute('data-screen') === targetKey;
-          t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-        });
-        Object.keys(panels).forEach((key) => {
-          const panel = panels[key];
-          if (!panel) return;
-          if (key === targetKey) {
-            panel.removeAttribute('hidden');
-          } else {
-            panel.setAttribute('hidden', 'until-found');
-          }
+      function applyTheme(mode) {
+        const next = mode === 'light' ? 'light' : 'dark';
+        if (themeMeta) themeMeta.content = next;
+        document.documentElement.dataset.theme = next;
+        if (themeBtn) {
+          themeBtn.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+      }
+
+      applyTheme(document.documentElement.dataset.theme || 'dark');
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+          const next = cur === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          try { localStorage.setItem('qb-theme', next); } catch (e) {}
         });
       }
 
-      tabs.forEach((tab) => {
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === 'qb-theme' && (ev.newValue === 'light' || ev.newValue === 'dark')) {
+          applyTheme(ev.newValue);
+        }
+      });
+
+      // 2. Hero screenshot switcher
+      const heroTabs = document.querySelectorAll('.stage-tab');
+      const heroCaption = document.getElementById('hero-caption-text');
+      const heroTag = document.getElementById('hero-caption-tag');
+      const HERO_COPY = {
+        lighting: {
+          text: 'Built-in combat point lights, bloom, and 16:9 widescreen on original 1× arcade art.',
+          tag: 'NO PACKS NEEDED'
+        },
+        lab: {
+          text: 'Evo Moment #37 trial inside the 16:9 Lab Sidebar with input history and 60-frame meter.',
+          tag: '136 TRIALS'
+        },
+        crt: {
+          text: 'Arcade CRT tube curvature, scanlines, bloom, and reactive Ambilight 2.0 borders.',
+          tag: 'F4 TO CYCLE'
+        },
+        classic: {
+          text: 'All 37 New Generation and 2nd Impact classic stages playable inside 3rd Strike.',
+          tag: 'DUAL-ROM'
+        }
+      };
+
+      heroTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          activateScreen(tab.getAttribute('data-screen'));
+          const key = tab.getAttribute('data-hero');
+          heroTabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+          document.querySelectorAll('.stage-panel').forEach((panel) => {
+            if (panel.id === 'hero-panel-' + key) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+          if (HERO_COPY[key]) {
+            if (heroCaption) heroCaption.textContent = HERO_COPY[key].text;
+            if (heroTag) heroTag.textContent = HERO_COPY[key].tag;
+          }
         });
       });
 
-      if (cabinetCard) {
-        cabinetCard.addEventListener('beforematch', (e) => {
-          const matchedPanel = e.target.closest('.menu-screen');
-          if (!matchedPanel) return;
-          Object.keys(panels).forEach((key) => {
-            if (panels[key] === matchedPanel) {
-              activateScreen(key);
-            }
-          });
-        });
+      // 3. Before/After lighting drag slider
+      const compareWrap = document.getElementById('lighting-compare');
+      const compareSlider = document.getElementById('compare-slider');
+      if (compareWrap && compareSlider) {
+        const updateSplit = () => {
+          compareWrap.style.setProperty('--split', compareSlider.value + '%');
+        };
+        compareSlider.addEventListener('input', updateSplit);
+        updateSplit();
       }
 
-      // Highlight the visitor's detected platform download card and hydrate live release URLs from ./manifest.json
+      // 4. OS detection + live manifest.json download hydration
       const RELEASE_ORIGIN = 'https://github.com/quarterbox/quarterbox.github.io/releases/download/';
       const RELEASES_PAGE = 'https://github.com/quarterbox/quarterbox.github.io/releases';
       const OS_INFO = {
-        windows: { platform: 'windows-x86_64', cta: 'Download for Windows (64-bit)', short: 'Windows' },
-        macos: { platform: 'macos-universal', cta: 'Download for macOS (Universal)', short: 'macOS' },
-        'linux-x64': { platform: 'linux-x86_64', cta: 'Download for Linux (x86_64)', short: 'Linux x64' },
-        'linux-arm64': { platform: 'linux-arm64', cta: 'Download for Linux (ARM64)', short: 'ARM64' }
+        windows: { platform: 'windows-x86_64', cta: 'Download for Windows', short: 'Windows' },
+        macos: { platform: 'macos-universal', cta: 'Download for macOS', short: 'macOS' },
+        'linux-x64': { platform: 'linux-x86_64', cta: 'Download for Linux', short: 'Linux x64' },
+        'linux-arm64': { platform: 'linux-arm64', cta: 'Download for ARM64', short: 'ARM64' }
       };
 
       const ua = (navigator.userAgent || '').toLowerCase();
-      const navPlatform = (navigator.platform || '').toLowerCase();
+      const navPlat = (navigator.platform || '').toLowerCase();
       let detectedOs = null;
-
-      if (ua.includes('win') || navPlatform.includes('win')) {
+      if (ua.includes('win') || navPlat.includes('win')) {
         detectedOs = 'windows';
-      } else if (ua.includes('mac') || navPlatform.includes('mac')) {
+      } else if (ua.includes('mac') || navPlat.includes('mac')) {
         detectedOs = 'macos';
       } else if (ua.includes('linux')) {
         detectedOs = (ua.includes('aarch64') || ua.includes('arm64')) ? 'linux-arm64' : 'linux-x64';
@@ -1552,27 +1725,29 @@
 
       const primaryBtn = document.getElementById('primary-download-btn');
       const primaryLabel = document.getElementById('primary-download-label');
-      if (detectedOs) {
-        const card = document.querySelector('.download-card[data-os="' + detectedOs + '"]');
+      if (detectedOs && OS_INFO[detectedOs]) {
+        const card = document.querySelector('.dl-card[data-os="' + detectedOs + '"]');
         if (card) {
           card.classList.add('recommended');
           const badge = card.querySelector('[data-badge]');
           if (badge) {
-            badge.textContent = 'Recommended for your OS';
+            badge.className = 'badge badge-gold';
+            badge.textContent = 'Recommended';
+          }
+          const btn = card.querySelector('.download-link');
+          if (btn) {
+            btn.classList.remove('btn-secondary');
+            btn.classList.add('btn-primary');
           }
         }
-        if (primaryLabel && OS_INFO[detectedOs]) {
+        if (primaryLabel) {
           primaryLabel.textContent = OS_INFO[detectedOs].cta;
         }
       }
 
-      function formatSizeMB(bytes) {
+      function formatMB(bytes) {
         if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) return '';
         return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-      }
-
-      function safeReleaseUrl(url) {
-        return typeof url === 'string' && url.startsWith(RELEASE_ORIGIN) ? url : null;
       }
 
       const fetchOpts = { priority: 'low' };
@@ -1586,28 +1761,27 @@
           if (!manifest || !Array.isArray(manifest.files)) return;
           const byPlatform = new Map();
           for (const entry of manifest.files) {
-            if (!entry || typeof entry.name !== 'string') continue;
-            const url = safeReleaseUrl(entry.url);
-            if (!url) continue;
+            if (!entry || typeof entry.name !== 'string' || typeof entry.url !== 'string') continue;
+            if (!entry.url.startsWith(RELEASE_ORIGIN)) continue;
             for (const info of Object.values(OS_INFO)) {
               if (entry.name.includes(info.platform)) {
-                byPlatform.set(info.platform, { url, bytes: entry.bytes, name: entry.name });
+                byPlatform.set(info.platform, { url: entry.url, bytes: entry.bytes });
                 break;
               }
             }
           }
           if (byPlatform.size === 0) return;
 
-          document.querySelectorAll('.download-card[data-platform]').forEach((card) => {
+          document.querySelectorAll('.dl-card[data-platform]').forEach((card) => {
             const plat = card.getAttribute('data-platform');
-            const item = byPlatform.get(plat);
+            const hit = byPlatform.get(plat);
             const link = card.querySelector('.download-link');
-            if (!item || !link) return;
+            if (!hit || !link) return;
             const osKey = card.getAttribute('data-os');
             const shortName = (OS_INFO[osKey] && OS_INFO[osKey].short) || plat;
-            const sz = formatSizeMB(item.bytes);
-            link.setAttribute('href', item.url);
-            link.textContent = sz ? 'Download .zip (' + shortName + ', ' + sz + ')' : 'Download .zip (' + shortName + ')';
+            const sz = formatMB(hit.bytes);
+            link.setAttribute('href', hit.url);
+            link.textContent = sz ? 'Download (' + shortName + ', ' + sz + ')' : 'Download (' + shortName + ')';
           });
 
           if (detectedOs && primaryBtn && OS_INFO[detectedOs]) {
@@ -1617,14 +1791,11 @@
 
           const statusEl = document.getElementById('release-status');
           if (statusEl && manifest.version) {
-            const shortSha = typeof manifest.commit === 'string' ? manifest.commit.slice(0, 7) : '';
-            const verText = 'Latest clean-room SH-2 build: v' + String(manifest.version) + (shortSha ? ' (' + shortSha + ')' : '') + '. Every archive is SHA-256 verified and Ed25519 signed in manifest.json.';
-            statusEl.textContent = verText;
+            const sha = typeof manifest.commit === 'string' ? manifest.commit.slice(0, 7) : '';
+            statusEl.textContent = 'Latest SH-2 build: v' + String(manifest.version) + (sha ? ' (' + sha + ')' : '') + '. SHA-256 and Ed25519 verified via manifest.json.';
           }
         })
-        .catch(() => {
-          // Keep default Releases page links when manifest.json is not published yet
-        });
+        .catch(() => {});
     })();
   </script>
 </body>
