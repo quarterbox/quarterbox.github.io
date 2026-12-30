@@ -741,6 +741,9 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1rem;
     }
+    .device-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
     .device-card {
       background: var(--surface);
@@ -1089,14 +1092,14 @@
     /* ---- Responsive Breakpoints ---- */
     @media (max-width: 1024px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .download-grid, .device-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .download-grid, .device-grid, .device-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .feature-grid, .hotkey-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 720px) {
       .nav-list, .brand-sub { display: none; }
       .cta-row { flex-wrap: wrap; }
-      .gallery-grid, .download-grid, .device-grid, .feature-grid, .steps-strip, .hotkey-groups {
+      .gallery-grid, .download-grid, .device-grid, .device-grid-3, .feature-grid, .steps-strip, .hotkey-groups {
         grid-template-columns: 1fr;
       }
       .stage-caption { flex-direction: column; align-items: flex-start; }
@@ -1368,10 +1371,10 @@
 
         <div class="device-heading">
           <h3>Console Ports</h3>
-          <span class="badge badge-muted">Wave 3 · Modern Consoles</span>
+          <span class="badge badge-muted">Wave 3 · Consoles &amp; Handhelds</span>
         </div>
 
-        <div class="device-grid">
+        <div class="device-grid device-grid-3">
           <article class="device-card">
             <span class="badge badge-muted">ARM64 · NRO</span>
             <h3>Nintendo Switch</h3>
@@ -1391,9 +1394,21 @@
           </article>
 
           <article class="device-card">
-            <span class="badge badge-muted">ARM64 · GLES3</span>
-            <h3>Apple iOS / tvOS</h3>
-            <p>iPhone, iPad, and Apple TV target with GLES3 presentation and Bluetooth / MFi controllers.</p>
+            <span class="badge badge-muted">Cell PPE · PSL1GHT</span>
+            <h3>PlayStation 3</h3>
+            <p>Big-endian PowerPC64 target using PSL1GHT and RetroArch PS3 with 256 MB XDR RAM support.</p>
+          </article>
+
+          <article class="device-card">
+            <span class="badge badge-muted">ARM · VPK</span>
+            <h3>PlayStation Vita</h3>
+            <p>VitaSDK homebrew VPK port with 2× integer scaling on the 960×544 OLED screen and remappable controls.</p>
+          </article>
+
+          <article class="device-card">
+            <span class="badge badge-muted">MIPS · EBOOT</span>
+            <h3>PlayStation Portable</h3>
+            <p>PSP-2000/3000 64 MB homebrew EBOOT with custom Graphics Engine (GE) hardware tile rendering.</p>
           </article>
         </div>
 
