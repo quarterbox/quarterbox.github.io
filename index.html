@@ -17,7 +17,7 @@
       document.documentElement.dataset.theme = 'dark';
     }
   </script>
-  <meta name="description" content="Quarterbox runs Street Fighter III: 3rd Strike at 59.60 Hz across desktop, TV, and handhelds with built-in training lab, dynamic lighting, CRT shaders, and P2P rollback netplay.">
+  <meta name="description" content="Quarterbox runs Street Fighter III: 3rd Strike at 59.60 Hz across desktop, TV, handhelds, and consoles with built-in training lab, dynamic lighting, Console Mode, and P2P rollback netplay.">
   <title>Quarterbox | CPS3 Arcade Player</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -491,7 +491,9 @@
       inset: 0;
     }
     .stage-panel[hidden] { display: none; }
-    .stage-panel img {
+    .stage-panel img,
+    .stage-panel video {
+      display: block;
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
@@ -753,6 +755,14 @@
     .device-card p {
       font-size: 0.84rem;
       color: var(--text-muted);
+      flex: 1;
+    }
+
+    .device-card .btn {
+      inline-size: 100%;
+      font-size: 0.86rem;
+      padding: 0.52rem 0.72rem;
+      margin-block-start: 0.3rem;
     }
 
     .roadmap-bar {
@@ -1137,7 +1147,7 @@
           <p class="eyebrow">Clean-Room SH-2 Arcade Player</p>
           <h1>3rd Strike at cabinet speed.</h1>
           <p class="lead">
-            Play <em>Street Fighter III: 3rd Strike</em> at 59.60 Hz across desktop, TV, and handhelds. Built-in training lab, dynamic lighting, CRT shaders, and P2P rollback netplay.
+            Play <em>Street Fighter III: 3rd Strike</em> at 59.60 Hz on desktop, TV, handhelds, and consoles. Built-in training lab, Console Mode, dynamic lighting, and P2P rollback netplay.
           </p>
           <div class="cta-row">
             <a id="primary-download-btn" href="#downloads" class="btn btn-primary">
@@ -1160,29 +1170,32 @@
 
         <div class="hero-stage" aria-label="Live Quarterbox screenshot preview">
           <div class="stage-tabs" role="tablist" aria-label="Preview modes">
-            <button type="button" class="stage-tab" role="tab" aria-selected="true" aria-controls="hero-panel-lighting" id="hero-tab-lighting" data-hero="lighting">Dynamic Lighting</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="true" aria-controls="hero-panel-ibuki" id="hero-tab-ibuki" data-hero="ibuki">Ibuki SA III</button>
             <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="hero-panel-lab" id="hero-tab-lab" data-hero="lab">Training Lab</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="hero-panel-crt" id="hero-tab-crt" data-hero="crt">Arcade CRT</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="hero-panel-classic" id="hero-tab-classic" data-hero="classic">Classic Stages</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="hero-panel-stages" id="hero-tab-stages" data-hero="stages">Stage Select</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="hero-panel-charsel" id="hero-tab-charsel" data-hero="charsel">Char &amp; Palettes</button>
           </div>
 
           <div class="stage-viewport">
-            <div class="stage-panel" id="hero-panel-lighting" role="tabpanel" aria-labelledby="hero-tab-lighting">
-              <img src="assets/shots/lighting-on.webp" alt="Ryu firing a glowing Hadouken on Yun's Hong Kong stage with built-in dynamic lighting, bloom, and 16:9 widescreen" width="1280" height="720" fetchpriority="high">
+            <div class="stage-panel" id="hero-panel-ibuki" role="tabpanel" aria-labelledby="hero-tab-ibuki">
+              <video id="hero-ibuki-video" autoplay loop muted playsinline preload="auto" poster="assets/shots/ibuki-sa3-poster.webp" width="1280" height="720" aria-label="Ibuki SA III Yami Shigure kunai barrage with built-in dynamic lighting and selective bloom">
+                <source src="assets/shots/ibuki-sa3-lighting.mp4" type="video/mp4">
+                <img src="assets/shots/ibuki-sa3-poster.webp" alt="Ibuki SA III kunai rain with built-in dynamic lighting and bloom" width="1280" height="720" fetchpriority="high">
+              </video>
             </div>
             <div class="stage-panel" id="hero-panel-lab" role="tabpanel" aria-labelledby="hero-tab-lab" hidden>
               <img src="assets/shots/training-lab.webp" alt="Evo Moment 37 parry trial running in 16:9 Lab Sidebar with input history, parry counter, and 60-frame meter" width="1280" height="720" fetchpriority="low" loading="lazy">
             </div>
-            <div class="stage-panel" id="hero-panel-crt" role="tabpanel" aria-labelledby="hero-tab-crt" hidden>
-              <img src="assets/shots/crt-ambient.webp" alt="Chun-Li versus Remy on Remy's neon Paris stage with Arcade CRT curvature, scanlines, and Ambilight 2.0 borders" width="1280" height="720" fetchpriority="low" loading="lazy">
+            <div class="stage-panel" id="hero-panel-stages" role="tabpanel" aria-labelledby="hero-tab-stages" hidden>
+              <img src="assets/shots/console-stages.webp" alt="Console Mode Visual Stage Select showing Suzaku Castle, Japan flag, BGM title, Ryu portrait, and 3rd Strike, Training, 2nd Impact, and New Gen era tabs" width="1280" height="720" fetchpriority="low" loading="lazy">
             </div>
-            <div class="stage-panel" id="hero-panel-classic" role="tabpanel" aria-labelledby="hero-tab-classic" hidden>
-              <img src="assets/shots/classic-stage.webp" alt="Chun-Li versus Dudley fighting on 2nd Impact's London Bridge classic stage inside 3rd Strike in 16:9 widescreen" width="1280" height="720" fetchpriority="low" loading="lazy">
+            <div class="stage-panel" id="hero-panel-charsel" role="tabpanel" aria-labelledby="hero-tab-charsel" hidden>
+              <img src="assets/shots/console-charsel.webp" alt="Console Mode 2P Character and Palette Select showing Alex and Ryu with live 19-color palette switcher and Gill unlocked" width="1280" height="720" fetchpriority="low" loading="lazy">
             </div>
           </div>
 
           <div class="stage-caption">
-            <span id="hero-caption-text">Built-in fireball glow, bloom, and 16:9 widescreen on 1× art.</span>
+            <span id="hero-caption-text">Built-in dynamic lighting and bloom on Ibuki's SA III kunai rain.</span>
             <span id="hero-caption-tag" class="stage-tag">NO PACKS NEEDED</span>
           </div>
         </div>
@@ -1236,27 +1249,27 @@
 
           <article class="shot-card">
             <div class="shot-media">
-              <img src="assets/shots/crt-ambient.webp" alt="Arcade CRT curvature shader with scanlines and Ambilight 2.0 borders" width="1280" height="720" loading="lazy">
+              <img src="assets/shots/console-charsel.webp" alt="Console Mode 2P Character and Palette Select with 19 selectable fighter colors and Gill unlocked" width="1280" height="720" loading="lazy">
             </div>
             <div class="shot-body">
               <div class="shot-top">
-                <h3>Arcade CRT &amp; Ambilight 2.0</h3>
-                <span class="badge badge-gold">Built-In</span>
+                <h3>Console Character &amp; Palette Select</h3>
+                <span class="badge badge-gold">Console Mode</span>
               </div>
-              <p>Tube curvature, phosphor scanlines, and reactive 16:9 borders via <kbd>F4</kbd>. Also loads RetroArch <code>.slangp</code> shaders with <code>librashader</code>.</p>
+              <p>Cycle arcade, Extra, and built-in custom palettes live on Character Select, with offline Gill unlock and Ambilight borders.</p>
             </div>
           </article>
 
           <article class="shot-card">
             <div class="shot-media">
-              <img src="assets/shots/classic-stage.webp" alt="2nd Impact London Bridge classic stage running in 3rd Strike 16:9 widescreen" width="1280" height="720" loading="lazy">
+              <img src="assets/shots/console-stages.webp" alt="Console Mode Visual Stage Select showing 3rd Strike, Training, 2nd Impact, and New Generation stages with flags and BGM info" width="1280" height="720" loading="lazy">
             </div>
             <div class="shot-body">
               <div class="shot-top">
-                <h3>37 Classic Stages in 16:9</h3>
-                <span class="badge badge-cyan">Dual-ROM</span>
+                <h3>Visual Stage Select &amp; Classic Eras</h3>
+                <span class="badge badge-cyan">3S · 2I · NG</span>
               </div>
-              <p>Drop <code>sfiiin.zip</code> and <code>sfiii2n.zip</code> (or Steam SF30AC) in <code>assets/</code> to fight on all 20 New Generation and 17 2nd Impact stages.</p>
+              <p>Browse 3rd Strike, Training, 2nd Impact, and New Generation stages with thumbnails, flags, and BGM. Drop <code>sfiiin.zip</code> and <code>sfiii2n.zip</code> in <code>assets/</code>.</p>
             </div>
           </article>
 
@@ -1319,39 +1332,74 @@
         </div>
 
         <div class="device-heading">
-          <h3>TV, Living Room &amp; Retro Devices</h3>
-          <span class="badge badge-cyan">Wave 2 · Device-Tested</span>
+          <h3>TV, Living Room &amp; Libretro</h3>
+          <span class="badge badge-cyan">Wave 2 · Releases</span>
+        </div>
+
+        <div class="device-grid">
+          <article class="device-card" data-platform="android-arm64-v8a">
+            <span class="badge badge-muted">ARM64 · APK</span>
+            <h3>Android TV / Shield Pro</h3>
+            <p>SH-2 ARM64 JIT with 4K 60 Hz and 1080p 120 Hz frame tweening, TV remote menu, and USB stick plug-and-play.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Android APK)</a>
+          </article>
+
+          <article class="device-card" data-platform="batocera-arm64">
+            <span class="badge badge-muted">ARM64 · ZIP</span>
+            <h3>Batocera / Pi 4</h3>
+            <p>SH-2 ARM64 JIT verified on Raspberry Pi 4 at 1080p 60 Hz and native 240p SCART/CRT.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Batocera)</a>
+          </article>
+
+          <article class="device-card" data-platform="webos-arm">
+            <span class="badge badge-muted">ARM32 · IPK</span>
+            <h3>LG webOS Smart TV</h3>
+            <p>SH-2 ARM32 JIT package for rooted LG webOS 6+ OLED TVs with LAN and online rollback.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (webOS IPK)</a>
+          </article>
+
+          <article class="device-card" data-platform="libretro">
+            <span class="badge badge-muted">Core · Multi-OS</span>
+            <h3>RetroArch (Libretro)</h3>
+            <p>Drop-in <code>cps3_sh2_libretro</code> core with classic stages, palettes, and 8-slot run-ahead.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Libretro)</a>
+          </article>
+        </div>
+
+        <div class="device-heading">
+          <h3>Console Ports</h3>
+          <span class="badge badge-muted">Wave 3 · Modern Consoles</span>
         </div>
 
         <div class="device-grid">
           <article class="device-card">
-            <span class="badge badge-muted">APK · Coming Soon</span>
-            <h3>Android TV / Shield Pro</h3>
-            <p>SH-2 ARM64 JIT with 4K 60 Hz and 1080p 120 Hz frame tweening, TV remote menu, and USB stick plug-and-play.</p>
+            <span class="badge badge-muted">ARM64 · NRO</span>
+            <h3>Nintendo Switch</h3>
+            <p>Homebrew NRO port targeting 60 Hz handheld and docked play with 48 kHz audio and 2P controllers.</p>
           </article>
 
           <article class="device-card">
-            <span class="badge badge-muted">ARM64 · Coming Soon</span>
-            <h3>Batocera / Pi 4</h3>
-            <p>SH-2 ARM64 JIT tested on Raspberry Pi 4 at 1080p 60 Hz and native 240p SCART/CRT.</p>
+            <span class="badge badge-muted">x86_64 · OpenOrbis</span>
+            <h3>PlayStation 4 / PS5</h3>
+            <p>64-bit OpenOrbis homebrew console target with full memory arena and OpenGL presentation.</p>
           </article>
 
           <article class="device-card">
-            <span class="badge badge-muted">IPK · Coming Soon</span>
-            <h3>LG webOS Smart TV</h3>
-            <p>SH-2 ARM32 JIT package for rooted LG webOS 6+ OLED TVs with LAN and online rollback.</p>
+            <span class="badge badge-muted">x86_64 · Dev Mode</span>
+            <h3>Xbox Series X|S</h3>
+            <p>64-bit Xbox Dev Mode target with AOT C17 core and plug-and-play arcade stick support.</p>
           </article>
 
           <article class="device-card">
-            <span class="badge badge-muted">Core · Coming Soon</span>
-            <h3>RetroArch (Libretro)</h3>
-            <p>Drop-in <code>cps3_sh2_libretro</code> core with classic stages, palettes, and 8-slot run-ahead.</p>
+            <span class="badge badge-muted">ARM64 · GLES3</span>
+            <h3>Apple iOS / tvOS</h3>
+            <p>iPhone, iPad, and Apple TV target with GLES3 presentation and Bluetooth / MFi controllers.</p>
           </article>
         </div>
 
         <div class="roadmap-bar">
-          <div><strong>Roadmap (SH-2 port planned):</strong> Browser WebAssembly (WebGL2 + WebRTC P2P netplay) and MiSTer FPGA (DE10-Nano 240p RGB/Y-C CRT).</div>
-          <span class="badge badge-muted">Planned</span>
+          <div><strong>Also planned:</strong> Browser WebAssembly (WebGL2 + WebRTC P2P netplay) and MiSTer FPGA (DE10-Nano 240p RGB/Y-C CRT).</div>
+          <span class="badge badge-muted">Roadmap</span>
         </div>
 
         <div class="rom-notice">
@@ -1513,7 +1561,7 @@
             <h3>Display &amp; Lighting</h3>
             <ul class="hotkey-list">
               <li><span>GPU / Software</span><span><kbd>F1</kbd></span></li>
-              <li><span>CRT Shaders</span><span><kbd>F4</kbd></span></li>
+              <li><span>Slang Shaders</span><span>Settings &gt; Video</span></li>
               <li><span>Dynamic Lighting</span><span><kbd>Alt</kbd>+<kbd>L</kbd></span></li>
               <li><span>HD / Split Wipe</span><span><kbd>Alt</kbd>+<kbd>H</kbd></span></li>
               <li><span>Fullscreen</span><span><kbd>F11</kbd></span></li>
@@ -1654,26 +1702,32 @@
         }
       });
 
-      // 2. Hero screenshot switcher
+      // 2. Hero media switcher (with reduced-motion check for looping Ibuki SA III clip)
       const heroTabs = document.querySelectorAll('.stage-tab');
       const heroCaption = document.getElementById('hero-caption-text');
       const heroTag = document.getElementById('hero-caption-tag');
+      const heroVideo = document.getElementById('hero-ibuki-video');
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (heroVideo && reduceMotion) {
+        heroVideo.pause();
+      }
+
       const HERO_COPY = {
-        lighting: {
-          text: 'Built-in fireball glow, bloom, and 16:9 widescreen on 1× art.',
+        ibuki: {
+          text: "Built-in dynamic lighting and bloom on Ibuki's SA III kunai rain.",
           tag: 'NO PACKS NEEDED'
         },
         lab: {
           text: 'Evo Moment #37 trial inside the 16:9 Lab Sidebar with input history and 60-frame meter.',
           tag: '136 TRIALS'
         },
-        crt: {
-          text: 'Arcade CRT tube curvature, scanlines, bloom, and reactive Ambilight 2.0 borders.',
-          tag: 'F4 TO CYCLE'
+        stages: {
+          text: 'Visual Stage Select across 3rd Strike, Training, 2nd Impact, and New Generation.',
+          tag: '58 STAGES'
         },
-        classic: {
-          text: 'All 37 New Generation and 2nd Impact classic stages playable inside 3rd Strike.',
-          tag: 'DUAL-ROM'
+        charsel: {
+          text: 'Console 2P Character and Palette Select with 19 colors per fighter and Gill unlocked.',
+          tag: '19 COLORS'
         }
       };
 
@@ -1688,6 +1742,13 @@
               panel.setAttribute('hidden', '');
             }
           });
+          if (heroVideo) {
+            if (key === 'ibuki' && !reduceMotion) {
+              heroVideo.play().catch(() => {});
+            } else {
+              heroVideo.pause();
+            }
+          }
           if (HERO_COPY[key]) {
             if (heroCaption) heroCaption.textContent = HERO_COPY[key].text;
             if (heroTag) heroTag.textContent = HERO_COPY[key].tag;
@@ -1759,6 +1820,17 @@
         fetchOpts.signal = AbortSignal.timeout(5000);
       }
 
+      const PLATFORM_LABELS = {
+        'windows-x86_64': 'Windows',
+        'macos-universal': 'macOS',
+        'linux-x86_64': 'Linux x64',
+        'linux-arm64': 'ARM64',
+        'android-arm64-v8a': 'Android APK',
+        'batocera-arm64': 'Batocera',
+        'webos-arm': 'webOS IPK',
+        'libretro': 'Libretro'
+      };
+
       fetch('./manifest.json', fetchOpts)
         .then((res) => (res.ok ? res.json() : null))
         .then((manifest) => {
@@ -1767,22 +1839,21 @@
           for (const entry of manifest.files) {
             if (!entry || typeof entry.name !== 'string' || typeof entry.url !== 'string') continue;
             if (!entry.url.startsWith(RELEASE_ORIGIN)) continue;
-            for (const info of Object.values(OS_INFO)) {
-              if (entry.name.includes(info.platform)) {
-                byPlatform.set(info.platform, { url: entry.url, bytes: entry.bytes });
+            for (const plat of Object.keys(PLATFORM_LABELS)) {
+              if (entry.name.includes(plat)) {
+                byPlatform.set(plat, { url: entry.url, bytes: entry.bytes });
                 break;
               }
             }
           }
           if (byPlatform.size === 0) return;
 
-          document.querySelectorAll('.dl-card[data-platform]').forEach((card) => {
+          document.querySelectorAll('[data-platform]').forEach((card) => {
             const plat = card.getAttribute('data-platform');
             const hit = byPlatform.get(plat);
             const link = card.querySelector('.download-link');
             if (!hit || !link) return;
-            const osKey = card.getAttribute('data-os');
-            const shortName = (OS_INFO[osKey] && OS_INFO[osKey].short) || plat;
+            const shortName = PLATFORM_LABELS[plat] || plat;
             const sz = formatMB(hit.bytes);
             link.setAttribute('href', hit.url);
             link.textContent = sz ? 'Download (' + shortName + ', ' + sz + ')' : 'Download (' + shortName + ')';
