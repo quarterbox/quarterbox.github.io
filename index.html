@@ -681,15 +681,15 @@
     .tween-stage {
       position: relative;
       background: #0b0e14;
-      display: grid;
-      place-items: center;
       aspect-ratio: 16 / 9;
-      max-block-size: 460px;
+      max-block-size: 520px;
       inline-size: 100%;
       overflow: hidden;
     }
 
     .tween-stage video {
+      position: absolute;
+      inset: 0;
       inline-size: 100%;
       block-size: 100%;
       object-fit: contain;
@@ -863,6 +863,44 @@
     }
 
     .roadmap-bar strong { color: var(--text); }
+
+    .web-play-card {
+      margin-block-start: 1.25rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--cyan);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .web-play-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      max-inline-size: 62ch;
+    }
+
+    .web-play-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .web-play-copy h3 {
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    .web-play-copy p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
 
     .rom-notice {
       margin-block-start: 1.15rem;
@@ -1343,6 +1381,7 @@
               </svg>
               <span id="primary-download-label">Download Quarterbox</span>
             </a>
+            <a href="https://quarterbox.duckdns.org/play/" target="_blank" rel="noopener" class="btn btn-secondary">Play in Browser</a>
             <a href="https://github.com/quarterbox/quarterbox.github.io/releases" class="btn btn-secondary">All Releases</a>
           </div>
           <ul class="spec-strip" aria-label="Key specs">
@@ -1422,12 +1461,12 @@
           <div class="compare-bar">
             <div>
               <h3>7-Slot Pose Tweening &amp; 120 Hz Motion</h3>
-              <p>Optional user-supplied <code>.hdpz</code> pose packs fill every tick between keyframes (49 unique poses per loop vs. 10 original) with zero gameplay timing change.</p>
+              <p>Optional user-supplied <code>.hdpack</code> + <code>.hdpz</code> packs fill every tick between keyframes (50 unique HD poses per loop vs. 12 native 1× arcade poses) with zero gameplay timing change.</p>
             </div>
             <div class="tween-controls">
               <div class="pill-switch" role="group" aria-label="Animation mode">
-                <button type="button" class="pill-btn" id="tween-mode-on" aria-pressed="true">7-Slot Tween</button>
-                <button type="button" class="pill-btn" id="tween-mode-orig" aria-pressed="false">Original Keyframes</button>
+                <button type="button" class="pill-btn" id="tween-mode-on" aria-pressed="true">HD 7-Slot Tween</button>
+                <button type="button" class="pill-btn" id="tween-mode-orig" aria-pressed="false">Native 1× Arcade</button>
               </div>
               <div class="pill-switch" role="group" aria-label="Playback speed">
                 <button type="button" class="pill-btn" id="tween-speed-1x" aria-pressed="true">1×</button>
@@ -1436,13 +1475,13 @@
             </div>
           </div>
           <div class="tween-stage">
-            <video id="tween-video-on" autoplay loop muted playsinline preload="auto" poster="assets/shots/akuma-tween-poster.webp" width="960" height="540" aria-label="Akuma idle stance with 7-slot pose tweening on a dark background">
-              <source src="assets/shots/akuma-tween.mp4" type="video/mp4">
+            <video id="tween-video-on" autoplay loop muted playsinline preload="auto" poster="assets/shots/alex-tween-poster.webp" width="960" height="540" aria-label="Alex idle stance with HD 7-slot pose tweening on a dark background">
+              <source src="assets/shots/alex-tween.mp4" type="video/mp4">
             </video>
-            <video id="tween-video-orig" loop muted playsinline preload="auto" poster="assets/shots/akuma-tween-poster.webp" width="960" height="540" hidden aria-label="Akuma idle stance with original stepped keyframes on a dark background">
-              <source src="assets/shots/akuma-orig.mp4" type="video/mp4">
+            <video id="tween-video-orig" loop muted playsinline preload="auto" poster="assets/shots/alex-tween-poster.webp" width="960" height="540" hidden aria-label="Alex idle stance with native 1x arcade keyframes on a dark background">
+              <source src="assets/shots/alex-native.mp4" type="video/mp4">
             </video>
-            <span id="tween-status-badge" class="tween-status">7-Slot Pose Tween · 49 unique poses / 0.82s</span>
+            <span id="tween-status-badge" class="tween-status">HD 7-Slot Pose Tween · 50 unique poses / 0.84s</span>
           </div>
         </article>
 
@@ -1544,6 +1583,17 @@
           </article>
         </div>
 
+        <article class="web-play-card" aria-label="Live Browser WebAssembly Player">
+          <div class="web-play-copy">
+            <div class="web-play-head">
+              <h3>Play in Browser (WebAssembly)</h3>
+              <span class="badge badge-green">Live Now · 330 KiB Gzip</span>
+            </div>
+            <p>Clean-room SH-2 <code>cps3.wasm</code> with WebGL2, 48 kHz WebAudio, local OPFS ROM storage, all 15 arcade regions, and WebRTC P2P cross-play against desktop players. Drop <code>sfiii3nr1.zip</code> or your Steam <code>.mbundle</code> to start.</p>
+          </div>
+          <a class="btn btn-primary" href="https://quarterbox.duckdns.org/play/" target="_blank" rel="noopener">Launch Web Player</a>
+        </article>
+
         <div class="device-heading">
           <h3>TV, Living Room &amp; Libretro</h3>
           <span class="badge badge-cyan">Wave 2 · Releases</span>
@@ -1581,14 +1631,35 @@
 
         <div class="device-heading">
           <h3>Console Ports</h3>
-          <span class="badge badge-muted">Wave 3 · Consoles &amp; Handhelds</span>
+          <span class="badge badge-cyan">Wave 3 · Consoles &amp; Handhelds</span>
         </div>
 
         <div class="device-grid device-grid-3">
-          <article class="device-card">
-            <span class="badge badge-muted">ARM64 · NRO</span>
+          <article class="device-card" data-platform="switch-arm64">
+            <span class="badge badge-green">SH-2 ARM64 JIT · NRO</span>
             <h3>Nintendo Switch</h3>
-            <p>Homebrew NRO port targeting 60 Hz handheld and docked play with 48 kHz audio and 2P controllers.</p>
+            <p>Clean-room SH-2 NRO with ARM64 JIT verified at 60 fps in Ryujinx, SD-card ROM loading, 48 kHz audio, and 2P controllers.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Switch NRO)</a>
+          </article>
+
+          <article class="device-card" data-platform="ps3-pkg">
+            <span class="badge badge-cyan">Cell PPE · PKG</span>
+            <h3>PlayStation 3</h3>
+            <p>Standalone PSL1GHT .pkg verified at 60 fps in RPCS3 with 1080p/720p RSX sharp-bilinear scaling, DualShock 3 rumble, and 48 kHz audio.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PS3 PKG)</a>
+          </article>
+
+          <article class="device-card" data-platform="vita-vpk">
+            <span class="badge badge-cyan">ARM · VPK</span>
+            <h3>PlayStation Vita</h3>
+            <p>ROM-free VitaSDK .vpk verified at 60 fps in Vita3K with exact 4:3 726×544 sharp-bilinear scaling, core-2 48 kHz audio, and PSTV 2P.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Vita VPK)</a>
+          </article>
+
+          <article class="device-card">
+            <span class="badge badge-muted">MIPS · EBOOT</span>
+            <h3>PlayStation Portable</h3>
+            <p>PSP-2000/3000 64 MB homebrew EBOOT with custom Graphics Engine (GE) hardware tile rendering.</p>
           </article>
 
           <article class="device-card">
@@ -1602,29 +1673,11 @@
             <h3>Xbox Series X|S</h3>
             <p>64-bit Xbox Dev Mode target with AOT C17 core and plug-and-play arcade stick support.</p>
           </article>
-
-          <article class="device-card">
-            <span class="badge badge-muted">Cell PPE · PSL1GHT</span>
-            <h3>PlayStation 3</h3>
-            <p>Big-endian PowerPC64 target using PSL1GHT and RetroArch PS3 with 256 MB XDR RAM support.</p>
-          </article>
-
-          <article class="device-card">
-            <span class="badge badge-muted">ARM · VPK</span>
-            <h3>PlayStation Vita</h3>
-            <p>VitaSDK homebrew VPK port with 2× integer scaling on the 960×544 OLED screen and remappable controls.</p>
-          </article>
-
-          <article class="device-card">
-            <span class="badge badge-muted">MIPS · EBOOT</span>
-            <h3>PlayStation Portable</h3>
-            <p>PSP-2000/3000 64 MB homebrew EBOOT with custom Graphics Engine (GE) hardware tile rendering.</p>
-          </article>
         </div>
 
         <div class="roadmap-bar">
-          <div><strong>Also planned:</strong> Browser WebAssembly (WebGL2 + WebRTC P2P netplay) and MiSTer FPGA (DE10-Nano 240p RGB/Y-C CRT).</div>
-          <span class="badge badge-muted">Roadmap</span>
+          <div><strong>Also in development:</strong> <strong>MiSTer FPGA</strong> (DE10-Nano 240p RGB / Y-C CRT).</div>
+          <span class="badge badge-muted">FPGA</span>
         </div>
 
         <div class="rom-notice">
@@ -1701,6 +1754,13 @@
                       <td data-label="Depth-8 Rollback (FPS)" class="num">1,296</td>
                     </tr>
                     <tr>
+                      <th scope="row">Browser WebAssembly (Edge V8)</th>
+                      <td data-label="JIT Backend">SH-2 WASM (330 KiB gzip)</td>
+                      <td data-label="Pure Sim (FPS)" class="num">-</td>
+                      <td data-label="SoftPPU (FPS)" class="num num-strong">4,103</td>
+                      <td data-label="Depth-8 Rollback (FPS)" class="num num-strong">426.4</td>
+                    </tr>
+                    <tr>
                       <th scope="row">Nvidia Shield TV Pro</th>
                       <td data-label="JIT Backend">ARM64 JIT (Cortex-A57)</td>
                       <td data-label="Pure Sim (FPS)" class="num">5,068</td>
@@ -1724,7 +1784,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="perf-note">Cabinet speed is 59.599491 Hz (16.779 ms/frame). Every verified device stays above full speed even under worst-case continuous 8-frame rollback.</p>
+              <p class="perf-note">Cabinet speed is 59.599491 Hz (16.779 ms/frame). Every verified device stays above full speed even under worst-case continuous 8-frame rollback. Console emulator runs: Nintendo Switch SH-2 ARM64 JIT holds 1.80 ms/f warm fight work in Ryujinx; PS Vita holds 3.23 ms/f fight work with exact 4:3 726×544 sharp-bilinear scaling in Vita3K; PS3 PSL1GHT holds 5.60 ms/f fight work + 0.60 ms 1080p RSX sharp-bilinear blit in RPCS3.</p>
             </div>
           </div>
 
@@ -2177,8 +2237,26 @@
       let tweenRate = 1;
       let tweenIsOn = true;
 
-      if (tweenVidOn && reduceMotion) {
-        tweenVidOn.pause();
+      if (tweenVidOn) {
+        if (reduceMotion) {
+          tweenVidOn.pause();
+        } else {
+          tweenVidOn.play().catch(() => {});
+          if (typeof IntersectionObserver !== 'undefined') {
+            const tweenObs = new IntersectionObserver((entries) => {
+              const active = tweenIsOn ? tweenVidOn : tweenVidOrig;
+              if (!active) return;
+              if (entries[0] && entries[0].isIntersecting) {
+                active.playbackRate = tweenRate;
+                active.play().catch(() => {});
+              } else {
+                active.pause();
+              }
+            }, { threshold: 0.1 });
+            const stageEl = tweenVidOn.closest('.tween-stage');
+            if (stageEl) tweenObs.observe(stageEl);
+          }
+        }
       }
 
       function setTweenMode(useTween) {
@@ -2190,8 +2268,8 @@
         if (tweenBtnOrig) tweenBtnOrig.setAttribute('aria-pressed', useTween ? 'false' : 'true');
         if (tweenBadge) {
           tweenBadge.textContent = useTween
-            ? '7-Slot Pose Tween · 49 unique poses / 0.82s'
-            : 'Original Keyframes · 10 poses / 0.82s';
+            ? 'HD 7-Slot Pose Tween · 50 unique poses / 0.84s'
+            : 'Native 1× Arcade · 12 original poses / 0.84s';
           tweenBadge.classList.toggle('is-orig', !useTween);
         }
         try {
@@ -2220,6 +2298,19 @@
       if (tweenBtnOrig) tweenBtnOrig.addEventListener('click', () => setTweenMode(false));
       if (tweenBtn1x) tweenBtn1x.addEventListener('click', () => setTweenSpeed(1));
       if (tweenBtnHalf) tweenBtnHalf.addEventListener('click', () => setTweenSpeed(0.5));
+      const tweenStageEl = tweenVidOn ? tweenVidOn.closest('.tween-stage') : null;
+      if (tweenStageEl) {
+        tweenStageEl.addEventListener('click', () => {
+          const active = tweenIsOn ? tweenVidOn : tweenVidOrig;
+          if (!active) return;
+          if (active.paused) {
+            active.playbackRate = tweenRate;
+            active.play().catch(() => {});
+          } else {
+            active.pause();
+          }
+        });
+      }
 
       // 3b. Performance tabs (selection follows focus, arrow/Home/End keys, beforematch for Ctrl+F)
       const perfTabs = Array.from(document.querySelectorAll('.perf-tab'));
@@ -2330,7 +2421,10 @@
         'android-arm64-v8a': 'Android APK',
         'batocera-arm64': 'Batocera',
         'webos-arm': 'webOS IPK',
-        'libretro': 'Libretro'
+        'libretro': 'Libretro',
+        'switch-arm64': 'Switch NRO',
+        'ps3-pkg': 'PS3 PKG',
+        'vita-vpk': 'Vita VPK'
       };
 
       fetch('./manifest.json', fetchOpts)
