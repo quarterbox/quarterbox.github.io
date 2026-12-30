@@ -38,6 +38,7 @@
       --gold: #f5b942;
       --gold-hover: #ffc95c;
       --gold-ink: #12151d;
+      --gold-text: #f5b942;
       --gold-soft: rgba(245, 185, 66, 0.14);
       --cyan: #38d9f5;
       --cyan-soft: rgba(56, 217, 245, 0.12);
@@ -72,10 +73,11 @@
       --text: #141923;
       --text-muted: #4b556b;
       --text-dim: #68738a;
-      --gold: #d98a00;
-      --gold-hover: #c07800;
-      --gold-ink: #ffffff;
-      --gold-soft: rgba(217, 138, 0, 0.12);
+      --gold: #f5b942;
+      --gold-hover: #e5a72e;
+      --gold-ink: #12151d;
+      --gold-text: #9a5b00;
+      --gold-soft: rgba(154, 91, 0, 0.12);
       --cyan: #007499;
       --cyan-soft: rgba(0, 116, 153, 0.1);
       --green: #0f7a43;
@@ -199,6 +201,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
+      color: var(--text);
       text-decoration: none;
       font-family: var(--font-display);
       font-weight: 800;
@@ -273,9 +276,9 @@
       inline-size: 36px;
       block-size: 36px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
-      color: var(--text-muted);
+      color: var(--text);
       cursor: pointer;
       transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
@@ -357,7 +360,7 @@
       font-weight: 600;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-text);
       margin-block-end: 0.35rem;
     }
 
@@ -545,6 +548,7 @@
 
     .badge {
       display: inline-block;
+      align-self: flex-start;
       font-family: var(--font-mono);
       font-size: 0.71rem;
       font-weight: 600;
@@ -555,7 +559,7 @@
       white-space: nowrap;
     }
 
-    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold-text); }
     .badge-cyan { background: var(--cyan-soft); color: var(--cyan); }
     .badge-green { background: var(--green-soft); color: var(--green); }
     .badge-muted { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
@@ -802,7 +806,7 @@
       block-size: 34px;
       border-radius: 8px;
       background: var(--gold-soft);
-      color: var(--gold);
+      color: var(--gold-text);
       display: grid;
       place-items: center;
       margin-block-end: 0.15rem;
@@ -959,7 +963,7 @@
 
     .hotkey-card h3 {
       font-size: 0.94rem;
-      color: var(--gold);
+      color: var(--gold-text);
       margin-block-end: 0.75rem;
     }
 
@@ -1015,7 +1019,7 @@
       content: "+";
       font-family: var(--font-mono);
       font-size: 1.1rem;
-      color: var(--gold);
+      color: var(--gold-text);
       flex: none;
     }
     .faq-item[open] summary::after { content: "-"; }
@@ -1147,10 +1151,10 @@
             <a href="https://github.com/quarterbox/quarterbox.github.io/releases" class="btn btn-secondary">All Releases</a>
           </div>
           <ul class="spec-strip" aria-label="Key specs">
-            <li>59.60 Hz Pacing</li>
+            <li>59.60 Hz</li>
             <li>1f Run-Ahead</li>
             <li>P2P Rollback</li>
-            <li>Bring Your Own ROM</li>
+            <li>BYO ROM</li>
           </ul>
         </div>
 
@@ -1178,7 +1182,7 @@
           </div>
 
           <div class="stage-caption">
-            <span id="hero-caption-text">Built-in combat point lights, bloom, and 16:9 widescreen on original 1× arcade art.</span>
+            <span id="hero-caption-text">Built-in fireball glow, bloom, and 16:9 widescreen on 1× art.</span>
             <span id="hero-caption-tag" class="stage-tag">NO PACKS NEEDED</span>
           </div>
         </div>
@@ -1656,7 +1660,7 @@
       const heroTag = document.getElementById('hero-caption-tag');
       const HERO_COPY = {
         lighting: {
-          text: 'Built-in combat point lights, bloom, and 16:9 widescreen on original 1× arcade art.',
+          text: 'Built-in fireball glow, bloom, and 16:9 widescreen on 1× art.',
           tag: 'NO PACKS NEEDED'
         },
         lab: {
