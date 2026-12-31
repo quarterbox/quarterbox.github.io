@@ -1038,6 +1038,60 @@ h3 {
 }
 .rom-notice strong { color: var(--text); }
 
+/* ---- Online Cross-Play Matrix ---- */
+.connect-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-end: 1.35rem;
+}
+
+.net-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.net-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 0.16rem 0.45rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.net-pill-lobby {
+  background: var(--green-soft);
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 28%, transparent);
+}
+
+.net-pill-rtc {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  border-color: color-mix(in srgb, var(--cyan) 28%, transparent);
+}
+
+.net-pill-udp {
+  background: var(--gold-soft);
+  color: var(--gold-text);
+  border-color: color-mix(in srgb, var(--gold) 28%, transparent);
+}
+
+.net-pill-muted {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+@media (forced-colors: active) {
+  .net-pill { border-color: CanvasText; }
+}
+
 /* ---- Performance KPIs & Accessible Tabs ---- */
 .perf-kpis {
   display: grid;
@@ -1549,7 +1603,7 @@ h3 {
   .download-grid, .device-grid, .device-grid-3, .perf-kpis, .explore-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .feature-grid, .hotkey-groups, .perf-latency-grid {
+  .feature-grid, .hotkey-groups, .perf-latency-grid, .connect-modes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1557,7 +1611,7 @@ h3 {
 @media (max-width: 720px) {
   .brand-sub { display: none; }
   .gallery-grid, .download-grid, .device-grid, .device-grid-3, .perf-kpis, .explore-grid,
-  .feature-grid, .steps-strip, .hotkey-groups, .perf-latency-grid, .paper-grid {
+  .feature-grid, .steps-strip, .hotkey-groups, .perf-latency-grid, .paper-grid, .connect-modes {
     grid-template-columns: 1fr;
   }
   .stage-caption { flex-direction: column; align-items: flex-start; }
