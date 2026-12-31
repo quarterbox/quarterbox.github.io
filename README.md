@@ -14,6 +14,6 @@ Clean-room SH-2 desktop arcade player for *Street Fighter III: 3rd Strike* — 5
    - **Steam *Street Fighter 30th Anniversary Collection*** (auto-detected on desktop), or
    - MAME `sfiii3nr1.zip` placed in `assets/` (or dropped onto the window).
    - Optional classic stages: place `sfiiin.zip` and `sfiii2n.zip` in `assets/`.
-3. Run `cps3_sdl.exe` (Windows, `SDL3.dll` bundled) or `cps3_sdl` (Linux/macOS with system SDL3).
+3. Run `cps3_sdl.exe` (Windows) or `cps3_sdl` (macOS/Linux) — every desktop archive bundles SDL3 3.4.20 with zero extra setup, or play directly in the browser at <https://quarterbox.duckdns.org/play/>.
 
 No ROM images or copyrighted game assets are distributed or hosted here. This is an independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega.

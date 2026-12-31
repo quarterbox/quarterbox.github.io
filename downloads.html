@@ -17,7 +17,7 @@
       document.documentElement.dataset.theme = 'dark';
     }
   </script>
-  <meta name="description" content="Download Quarterbox for Windows, macOS, Linux, Steam Deck, Browser WebAssembly, Android TV, Batocera, webOS, Libretro, and console homebrew.">
+  <meta name="description" content="Download Quarterbox for Windows, macOS, Linux, Steam Deck, Browser WebAssembly, Android TV, PortMaster, Batocera, webOS, MiSTer FPGA, Libretro, PlayStation, Xbox, Nintendo, and Dreamcast.">
   <title>Downloads &amp; Platforms | Quarterbox</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,9 +120,9 @@
           <div class="web-play-copy">
             <div class="web-play-head">
               <h3>Play in Browser (WebAssembly)</h3>
-              <span class="badge badge-green">Live Now · 330 KiB Gzip</span>
+              <span class="badge badge-green">Live Now · 318 KiB Gzip</span>
             </div>
-            <p>Clean-room SH-2 <code>cps3.wasm</code> with WebGL2, 48 kHz WebAudio, local OPFS ROM storage, all 15 arcade regions, and WebRTC P2P cross-play against desktop players. Drop <code>sfiii3nr1.zip</code> or your Steam <code>.mbundle</code> to start.</p>
+            <p>Clean-room SH-2 <code>cps3.wasm</code> (<code>sim_version 8</code>) with WebGL2, 48 kHz WebAudio, local OPFS ROM storage, all 15 arcade regions, and WebRTC P2P cross-play against desktop, mobile, TV, and online console players. Drop <code>sfiii3nr1.zip</code> or your Steam <code>.mbundle</code> to start.</p>
           </div>
           <a class="btn btn-primary" href="https://quarterbox.duckdns.org/play/" target="_blank" rel="noopener">Launch Web Player</a>
         </article>
@@ -176,98 +176,106 @@
         </div>
 
         <div class="device-heading">
-          <h3>Console Ports</h3>
+          <h3>Online Cross-Play Consoles (Unified SH-2 Pool · 0x07827944)</h3>
         </div>
 
         <div class="device-grid device-grid-3">
           <article class="device-card" data-platform="switch-arm64">
-            <span class="badge badge-green">SH-2 ARM64 JIT · NRO</span>
+            <span class="badge badge-green">Online · SH-2 ARM64 JIT · NRO</span>
             <h3>Nintendo Switch</h3>
-            <p>Clean-room SH-2 NRO with ARM64 JIT, Classic NG/2I stages, dynamic 720p/1080p 4:3 scaling, 59.599491 Hz pacing, and LAN / Direct / STUN P2P rollback.</p>
+            <p>Clean-room SH-2 NRO with ARM64 JIT (1.71–2.31 ms emu in Ryujinx), Classic NG/2I stages, dynamic 720p/1080p 4:3 scaling, 59.599491 Hz pacing, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Switch NRO)</a>
           </article>
 
-          <article class="device-card" data-platform="ps3-ppc64">
-            <span class="badge badge-green">SH-2 Cell PPE · PKG</span>
-            <h3>PlayStation 3</h3>
-            <p>Clean-room SH-2 PSL1GHT .pkg with 1080p/720p RSX sharp-bilinear scaling, exact 59.599491 Hz pacing toggle, DualShock 3 rumble, and 48 kHz audio.</p>
-            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PS3 PKG)</a>
+          <article class="device-card" data-platform="ps4-x64">
+            <span class="badge badge-green">Online · SH-2 x64 JIT · PKG</span>
+            <h3>PlayStation 4 / PS5</h3>
+            <p>Clean-room SH-2 OpenOrbis .pkg with split RW/RX x64 JIT (0.36–0.42 ms work in shadPS4), 1080p/720p sharp-bilinear scaling, DualShock 4 / DualSense 2P, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PS4 PKG)</a>
           </article>
 
-          <article class="device-card" data-platform="vita-arm32">
-            <span class="badge badge-green">SH-2 ARM32 JIT · VPK</span>
-            <h3>PlayStation Vita</h3>
-            <p>Clean-room SH-2 VitaSDK .vpk with VM-domain ARM32 JIT, exact 4:3 726×544 sharp-bilinear scaling, 59.599491 Hz pacing, core-2 48 kHz audio, and PSTV 2P.</p>
-            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Vita VPK)</a>
+          <article class="device-card" data-platform="xbox-series-x64">
+            <span class="badge badge-green">Online · SH-2 x64 JIT · MSIX</span>
+            <h3>Xbox Series X|S</h3>
+            <p>Clean-room SH-2 Dev Mode UWP .msix with x86-64 JIT, Direct3D 11 4K/1080p sharp-bilinear shaders, XAudio2 48 kHz, XInput 2P, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Xbox MSIX)</a>
           </article>
 
           <article class="device-card" data-platform="wiiu-ppc32">
-            <span class="badge badge-green">SH-2 PPC32 JIT · WUHB</span>
+            <span class="badge badge-green">Online · SH-2 PPC32 JIT · WUHB</span>
             <h3>Nintendo Wii U</h3>
-            <p>Clean-room SH-2 Aroma .wuhb/.rpx running 59.599491 Hz in Cemu (3.64 ms avg) with 720p TV + GamePad touch move-list, Off-TV play, and Classic NG/2I stages.</p>
+            <p>Clean-room SH-2 Aroma .wuhb/.rpx running 59.599491 Hz (3.64 ms avg in Cemu) with 720p TV + GamePad move-list, Classic NG/2I stages, and unified LE+BE P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Wii U WUHB)</a>
           </article>
 
+          <article class="device-card" data-platform="vita-arm32">
+            <span class="badge badge-green">Online · SH-2 ARM32 JIT · VPK</span>
+            <h3>PlayStation Vita</h3>
+            <p>Clean-room SH-2 VitaSDK .vpk with VM-domain ARM32 JIT (3.23 ms fight work in Vita3K), 4:3 726×544 sharp-bilinear scaling, 59.599491 Hz pacing, PSTV 2P, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Vita VPK)</a>
+          </article>
+
+          <article class="device-card" data-platform="ps3-ppc64">
+            <span class="badge badge-green">Online · SH-2 Cell PPE · PKG</span>
+            <h3>PlayStation 3</h3>
+            <p>Clean-room SH-2 PSL1GHT .pkg (5.60 ms fight / 0.60 ms RSX in RPCS3) with 1080p/720p sharp-bilinear scaling, 59.599491 Hz pacing, DualShock 3 rumble, 48 kHz audio, and unified LE+BE P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PS3 PKG)</a>
+          </article>
+
+          <article class="device-card" data-platform="xbox360-ppc32">
+            <span class="badge badge-green">Online · SH-2 PPC32 JIT · ELF</span>
+            <h3>Xbox 360 (RGH / JTAG)</h3>
+            <p>Clean-room SH-2 bare-metal <code>xenon.elf</code> for XeLL-Reloaded with PPC32 BE JIT, 720p output, 2P USB pads, and unified LE+BE lwIP P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Xbox 360 ELF)</a>
+          </article>
+        </div>
+
+        <div class="device-heading">
+          <h3>Offline Local Consoles (1P / 2P Couch Play)</h3>
+        </div>
+
+        <div class="device-grid device-grid-3">
           <article class="device-card" data-platform="wii-ppc32">
-            <span class="badge badge-green">SH-2 PPC32 JIT · DOL</span>
+            <span class="badge badge-cyan">Offline · SH-2 PPC32 JIT · DOL</span>
             <h3>Nintendo Wii / GameCube</h3>
             <p>Clean-room SH-2 libogc .dol with PPC32 big-endian JIT, hardware GX CI8 tile rendering, 59.599491 Hz pacing, and 2P controllers.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Wii / GC DOL)</a>
           </article>
 
           <article class="device-card" data-platform="3ds-armv6">
-            <span class="badge badge-green">SH-2 ARMv6K JIT · 3DSX/CIA</span>
+            <span class="badge badge-cyan">Offline · SH-2 ARMv6K JIT · 3DSX/CIA</span>
             <h3>Nintendo 3DS</h3>
             <p>Clean-room SH-2 .3dsx/.cia with ARMv6K JIT and PICA200 hardware rendering (4.47 ms p50 fight in Azahar), bottom-screen move-list, and 59.599491 Hz pacing.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (3DS 3DSX/CIA)</a>
           </article>
 
           <article class="device-card" data-platform="psp-mips32">
-            <span class="badge badge-green">SH-2 MIPS32 JIT · EBOOT</span>
+            <span class="badge badge-cyan">Offline · SH-2 MIPS32 JIT · EBOOT</span>
             <h3>PlayStation Portable</h3>
-            <p>Clean-room SH-2 Allegrex MIPS32 JIT EBOOT with custom GE hardware tile rendering, 59.599491 Hz pacing, and 44.1 kHz threaded audio.</p>
+            <p>Clean-room SH-2 Allegrex MIPS32 JIT EBOOT with custom GE hardware tile rendering (5.65 ms native GE avg in PPSSPP), 59.599491 Hz pacing, and 44.1 kHz threaded audio.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PSP EBOOT)</a>
           </article>
 
           <article class="device-card" data-platform="ps2-mips">
-            <span class="badge badge-green">SH-2 MIPS R5900 JIT · ISO</span>
+            <span class="badge badge-cyan">Offline · SH-2 MIPS R5900 JIT · ISO</span>
             <h3>PlayStation 2</h3>
             <p>Clean-room SH-2 MIPS R5900 JIT ISO holding 58.8 to 60.1 fps in PCSX2 (9.41 ms avg, 0 misses) with 24-slot GS CLUTs, async SPU2 16-voice audio, 4x DVD streaming, and 2P pads.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PS2 ISO)</a>
           </article>
 
           <article class="device-card" data-platform="xbox-x86">
-            <span class="badge badge-green">SH-2 x86 JIT · XBE</span>
+            <span class="badge badge-cyan">Offline · SH-2 x86 JIT · XBE</span>
             <h3>Original Xbox</h3>
             <p>Clean-room SH-2 nxdk build locked at 59.599491 Hz in xemu (5.27 ms avg fight) with x86-32 JIT, SSE1 RGB565 NV2A double-buffering, 16 MB cache, E:\ HDD staging, and 2P controllers.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Xbox XBE)</a>
           </article>
 
           <article class="device-card" data-platform="dreamcast-sh4">
-            <span class="badge badge-green">SH-2 SH-4 JIT · CDI</span>
+            <span class="badge badge-cyan">Offline · SH-2 SH-4 JIT · CDI</span>
             <h3>Sega Dreamcast</h3>
-            <p>Clean-room SH-2 KallistiOS build with native SH-4 JIT, sparse 8 MB Character RAM, and Puru-Puru rumble support (hardware PVR2 renderer in progress).</p>
+            <p>Clean-room SH-2 KallistiOS CDI holding 59.8 to 59.9 fps in Flycast (13.36 ms avg fight) with zero-SMC SH-4 JIT, PowerVR2 hardware rendering, planar 48 kHz AICA audio, and Puru-Puru rumble.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Dreamcast CDI)</a>
           </article>
-
-          <article class="device-card" data-platform="ps4-x64">
-            <span class="badge badge-green">SH-2 OpenOrbis · PKG</span>
-            <h3>PlayStation 4 / PS5</h3>
-            <p>Clean-room SH-2 OpenOrbis .pkg with native libSceVideoOut 1080p/720p sharp-bilinear scaling, 48 kHz audio, 59.599491 Hz pacing, and 2P DualShock 4/DualSense.</p>
-            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PS4 PKG)</a>
-          </article>
-
-          <article class="device-card" data-platform="xbox-series-x64">
-            <span class="badge badge-green">SH-2 x64 JIT · MSIX</span>
-            <h3>Xbox Series X|S</h3>
-            <p>Clean-room SH-2 Dev Mode UWP .msix with x86-64 JIT, native Direct3D 11 4K/1080p sharp-bilinear shaders, XAudio2 48 kHz, XInput 2P, and SH-2 P2P netplay.</p>
-            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Xbox MSIX)</a>
-          </article>
-        </div>
-
-        <div class="roadmap-bar">
-          <div><strong>Xbox 360 (RGH / JTAG):</strong> Clean-room SH-2 PPC32 BE JIT bare-metal <code>xenon.elf</code> for XeLL-Reloaded (512 MB RAM, 1280×720, 2P USB pads).</div>
-          <span class="badge badge-green">SH-2 PPC32 JIT · ELF</span>
         </div>
 
         <div class="rom-notice">

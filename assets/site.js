@@ -239,7 +239,7 @@
     });
     if (shouldFocus) targetTab.focus();
     if (typeof targetTab.scrollIntoView === 'function') {
-      targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
     }
   }
 
@@ -378,7 +378,8 @@
       'xbox-x86': 'Xbox XBE',
       'dreamcast-sh4': 'Dreamcast CDI',
       'ps4-x64': 'PS4 PKG',
-      'xbox-series-x64': 'Xbox MSIX'
+      'xbox-series-x64': 'Xbox MSIX',
+      'xbox360-ppc32': 'Xbox 360 ELF'
     };
 
     const fetchOpts = { priority: 'low' };

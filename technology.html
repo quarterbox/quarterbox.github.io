@@ -114,7 +114,7 @@
               </div>
               <h3>Bounded Multi-Block CFG JITs &amp; Hardware Fastmem</h3>
               <p>Dynamic recompilers with loop-depth register allocation, direct branch chaining, inline DIV1/RTE, and SIGSEGV-backed MMU fastmem backpatching across CPS3 memory windows.</p>
-              <div class="paper-usage"><strong>In Quarterbox:</strong> Drives 49,649 FPS pure sim on x86-64 PC and 4K60 / 1080p120 on ARM64, plus Horizon split RW/RX on Switch, VM-domain ARM32 on Vita, ARMv6K on 3DS, MIPS R5900 on PS2, Allegrex MIPS32 on PSP, PPC32 BE on Wii U / Wii / GC, x86-32 on Original Xbox, and SH-4 on Dreamcast.</div>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Drives 49,649 FPS pure sim on x86-64 PC and 4K60 / 1080p120 on ARM64, plus split RW/RX x64 on PS4/PS5, <code>VirtualAllocFromApp</code> x64 on Xbox Series X|S, Horizon split RW/RX on Switch, VM-domain ARM32 on Vita, ARMv6K on 3DS, MIPS R5900 on PS2, Allegrex MIPS32 on PSP, PPC32 BE on Wii U / Xbox 360 / Wii / GC, x86-32 on Original Xbox, and SH-4 on Dreamcast.</div>
             </article>
 
             <article class="paper-card">
@@ -124,7 +124,7 @@
               </div>
               <h3>DMA Undo Journaling &amp; Per-Tile Dirty Tracking</h3>
               <p>Records reversible Character-RAM and LUT mutations alongside flat 512 KB big-endian WRAM snapshots, hashed via FNV-1a for instant desync detection.</p>
-              <div class="paper-usage"><strong>In Quarterbox:</strong> Enables 1,945 FPS depth-8 rollback on PC and cuts GPU re-upload overhead on ARM64 by syncing only modified tiles after look-ahead restores.</div>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Pairs per-tile undo replay with 256-byte dirty-block incremental FNV-1a hashing (<code>EXP-156</code>, -12% SH-2 rollback cycles) to reach 2,247 FPS continuous depth-8 rollback on PC while minimizing ARM64 GPU tile re-uploads.</div>
             </article>
 
             <article class="paper-card">
@@ -134,7 +134,7 @@
               </div>
               <h3>Zero-Asyncify Freestanding WASM32 Core</h3>
               <p>Compiles the clean-room SH-2 CPU and CPS3 hardware directly to standalone 32-bit WebAssembly with a compact coalescing heap and zero coroutine unwinding overhead.</p>
-              <div class="paper-usage"><strong>In Quarterbox:</strong> Shrinks the browser core to 330 KiB gzipped and 110 to 155 MB RAM while sustaining 4,103 FPS active fight throughput in Edge V8.</div>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Shrinks the browser core to 318 KiB gzipped and 110 to 155 MB RAM while sustaining 4,103 FPS active fight throughput in Edge V8.</div>
             </article>
           </div>
         </section>
@@ -184,7 +184,7 @@
               </div>
               <h3>WebRTC ICE, DTLS 1.2 &amp; Unordered SCTP DataChannels</h3>
               <p>Direct browser-to-browser and browser-to-PC transport carrying rollback datagrams over unordered, zero-retransmit SCTP with single-line SDP synthesis (<code>ufrag:pwd:sha256</code>).</p>
-              <div class="paper-usage"><strong>In Quarterbox:</strong> Lets the 330 KiB browser player cross-play directly against desktop SH-2 builds using the exact same wire packets over a shared UDP socket.</div>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Lets the 318 KiB browser player cross-play directly against desktop, mobile, TV, and all 7 online console SH-2 builds (Switch, Xbox Series X|S, PS4/PS5, Wii U, Vita, PS3, Xbox 360) in one unified LE+BE <code>0x07827944</code> pool using the exact same wire packets over a shared UDP socket.</div>
             </article>
 
             <article class="paper-card">
@@ -204,7 +204,7 @@
               </div>
               <h3>Ed25519 Signed Updates &amp; Pinned TLS 1.3</h3>
               <p>Elliptic-curve Ed25519 signatures verify release manifests before download, while Mbed TLS 1.3 enforces P-256 certificate pinning (live + offline spare key) for lobby signaling.</p>
-              <div class="paper-usage"><strong>In Quarterbox:</strong> Every desktop build verifies <code>manifest.json.sig</code> against a compiled-in public key and refuses unsigned or tampered binaries.</div>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Every desktop build verifies <code>manifest.json.sig</code> against a compiled-in public key, and all desktop, mobile, TV, FPGA, and 7 online console builds authenticate lobby signaling over pinned Mbed TLS 4.1.2 TLS 1.3.</div>
             </article>
           </div>
         </section>
