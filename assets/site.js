@@ -376,7 +376,9 @@
       'psp-mips32': 'PSP EBOOT',
       'ps2-mips': 'PS2 ISO',
       'xbox-x86': 'Xbox XBE',
-      'dreamcast-sh4': 'Dreamcast CDI'
+      'dreamcast-sh4': 'Dreamcast CDI',
+      'ps4-x64': 'PS4 PKG',
+      'xbox-series-x64': 'Xbox MSIX'
     };
 
     const fetchOpts = { priority: 'low' };

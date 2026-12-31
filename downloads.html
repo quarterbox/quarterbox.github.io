@@ -97,21 +97,21 @@
           <article class="dl-card" data-os="macos" data-platform="macos-universal">
             <span class="badge badge-muted" data-badge>Universal · ZIP</span>
             <h3>macOS</h3>
-            <p class="dl-card-meta">Apple Silicon and Intel universal build with Syphon feed. Run <code>brew install sdl3</code>.</p>
+            <p class="dl-card-meta">Apple Silicon and Intel universal build with bundled <code>libSDL3.dylib</code>, Syphon feed, and companion <code>.dmg</code>.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (macOS)</a>
           </article>
 
           <article class="dl-card" data-os="linux-x64" data-platform="linux-x86_64">
             <span class="badge badge-muted" data-badge>x86_64 · ZIP</span>
             <h3>Linux / Steam Deck</h3>
-            <p class="dl-card-meta">Desktop and handheld build with KMSDRM, PipeWire feed, and system SDL3.</p>
+            <p class="dl-card-meta">Desktop and Steam Deck build with bundled <code>libSDL3.so.0</code>, KMSDRM, and PipeWire feed.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Linux x64)</a>
           </article>
 
           <article class="dl-card" data-os="linux-arm64" data-platform="linux-arm64">
             <span class="badge badge-muted" data-badge>ARM64 · ZIP</span>
             <h3>Linux ARM64</h3>
-            <p class="dl-card-meta">ARM64 JIT build for Raspberry Pi and single-board Linux devices with system SDL3.</p>
+            <p class="dl-card-meta">ARM64 JIT build with bundled <code>libSDL3.so.0</code> for Raspberry Pi and single-board Linux devices.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (ARM64)</a>
           </article>
         </div>
@@ -134,8 +134,8 @@
         <div class="device-grid device-grid-3">
           <article class="device-card" data-platform="android-arm64-v8a">
             <span class="badge badge-green">SH-2 ARM64 JIT · APK</span>
-            <h3>Android TV, Shield &amp; Handhelds</h3>
-            <p>3.23 MiB clean-room SH-2 APK with 4K 60 Hz and 1080p 120 Hz frame tweening, TV remote menu, USB plug-and-play, and online rollback.</p>
+            <h3>Android TV, Shield &amp; Phones</h3>
+            <p>3.23 MiB clean-room SH-2 APK with 4K 60 Hz and 1080p 120 Hz tweening, auto-hiding multi-touch arcade overlay on phones/tablets, TV remote menu, and online rollback.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Android APK)</a>
           </article>
 
@@ -183,7 +183,7 @@
           <article class="device-card" data-platform="switch-arm64">
             <span class="badge badge-green">SH-2 ARM64 JIT · NRO</span>
             <h3>Nintendo Switch</h3>
-            <p>Clean-room SH-2 NRO with ARM64 JIT, Classic NG/2I stages, dynamic 720p/1080p 4:3 scaling, 59.599491 Hz pacing, and 2P controllers.</p>
+            <p>Clean-room SH-2 NRO with ARM64 JIT, Classic NG/2I stages, dynamic 720p/1080p 4:3 scaling, 59.599491 Hz pacing, and LAN / Direct / STUN P2P rollback.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Switch NRO)</a>
           </article>
 
@@ -250,17 +250,24 @@
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Dreamcast CDI)</a>
           </article>
 
-          <article class="device-card">
-            <span class="badge badge-muted">x86_64 · OpenOrbis</span>
+          <article class="device-card" data-platform="ps4-x64">
+            <span class="badge badge-green">SH-2 OpenOrbis · PKG</span>
             <h3>PlayStation 4 / PS5</h3>
-            <p>64-bit OpenOrbis homebrew console target with full memory arena and OpenGL presentation.</p>
+            <p>Clean-room SH-2 OpenOrbis .pkg with native libSceVideoOut 1080p/720p sharp-bilinear scaling, 48 kHz audio, 59.599491 Hz pacing, and 2P DualShock 4/DualSense.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PS4 PKG)</a>
           </article>
 
-          <article class="device-card">
-            <span class="badge badge-muted">x86_64 · Dev Mode</span>
+          <article class="device-card" data-platform="xbox-series-x64">
+            <span class="badge badge-green">SH-2 x64 JIT · MSIX</span>
             <h3>Xbox Series X|S</h3>
-            <p>64-bit Xbox Dev Mode target with AOT C17 core and plug-and-play arcade stick support.</p>
+            <p>Clean-room SH-2 Dev Mode UWP .msix with x86-64 JIT, native Direct3D 11 4K/1080p sharp-bilinear shaders, XAudio2 48 kHz, XInput 2P, and SH-2 P2P netplay.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Xbox MSIX)</a>
           </article>
+        </div>
+
+        <div class="roadmap-bar">
+          <div><strong>Xbox 360 (RGH / JTAG):</strong> Clean-room SH-2 PPC32 BE JIT bare-metal <code>xenon.elf</code> for XeLL-Reloaded (512 MB RAM, 1280×720, 2P USB pads).</div>
+          <span class="badge badge-green">SH-2 PPC32 JIT · ELF</span>
         </div>
 
         <div class="rom-notice">
