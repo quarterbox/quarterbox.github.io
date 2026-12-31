@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      var s = localStorage.getItem('qb-theme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+        document.documentElement.dataset.theme = s;
+      } else {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <meta name="description" content="Whitepapers, IETF RFCs, and core algorithms powering Quarterbox: clean-room SH7604 JIT emulation, zero-relay P2P NAT traversal, Dual-Pen HD art, RIFE pose tweening, Mamba-2 neural AI, and QOA audio.">
+  <title>Technology, Papers &amp; Algorithms | Quarterbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Saira:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">QB</span>
+        <span>QUARTERBOX</span>
+        <span class="brand-sub">CPS3 SH-2</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="technology.html" aria-current="page">Technology</a></li>
+          <li><a href="guide.html">Guide &amp; FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme" title="Switch light or dark theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <a href="downloads.html" class="btn btn-primary btn-sm">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-row">
+        <div>
+          <p class="eyebrow">Engineering &amp; Research</p>
+          <h1>Papers, Standards &amp; Algorithms</h1>
+          <p class="lead">The whitepapers, IETF RFCs, hardware specifications, and custom C17 algorithms leveraged across Quarterbox's CPU emulation, zero-relay netcode, 2D rendering, neural AI, and audio pipelines.</p>
+        </div>
+        <span class="badge badge-cyan">5 Engineering Domains</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tech-filters" role="group" aria-label="Filter by domain">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (22)</button>
+          <button type="button" class="filter-btn" data-filter="cpu" aria-pressed="false">CPU &amp; Silicon</button>
+          <button type="button" class="filter-btn" data-filter="netplay" aria-pressed="false">Netplay &amp; Crypto</button>
+          <button type="button" class="filter-btn" data-filter="graphics" aria-pressed="false">Graphics &amp; Motion</button>
+          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">Neural AI</button>
+          <button type="button" class="filter-btn" data-filter="audio" aria-pressed="false">Audio &amp; Broadcast</button>
+        </div>
+
+        <!-- 1. CPU & SILICON -->
+        <section class="tech-domain" data-domain="cpu" aria-labelledby="dom-cpu">
+          <div class="domain-head">
+            <h2 id="dom-cpu">CPU Emulation &amp; Arcade Silicon</h2>
+            <p>Clean-room Hitachi SH-2 (SH7604) dynamic recompilers and cycle-modeled hardware timing.</p>
+          </div>
+
+          <div class="paper-grid">
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-gold">Hardware Spec</span>
+                <span class="paper-ref">Hitachi SH7604 · 25 MHz</span>
+              </div>
+              <h3>5-Stage Pipeline, 4 KB True-LRU Cache &amp; BSC Timing</h3>
+              <p>Models the SH7604 instruction fetch buffer, single-port unified 4-way 6-bit LRU cache, Bus State Controller wait states, and Character/Palette DMA bus stealing.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Opt-in <code>--arcade-timing</code> reproduces real CPS3 hardware slowdown within 2% across all 19 stages while keeping deterministic rollback serialization.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-gold">Compiler Tech</span>
+                <span class="paper-ref">x86-64 · x86-32 · ARM64 · ARM32</span>
+              </div>
+              <h3>Bounded Multi-Block CFG JITs &amp; Hardware Fastmem</h3>
+              <p>Dynamic recompilers with loop-depth register allocation, direct branch chaining, inline DIV1/RTE, and SIGSEGV-backed MMU fastmem backpatching across CPS3 memory windows.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Drives 49,649 FPS pure sim on PC and 4K60 / 1080p120 on ARM64, plus Horizon OS split RW/RX JIT on Switch, VM-domain ARM32 JIT on PS Vita, and 32-bit x86 JIT on Original Xbox.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-gold">State &amp; Rollback</span>
+                <span class="paper-ref">Undo Journal + FNV-1a</span>
+              </div>
+              <h3>DMA Undo Journaling &amp; Per-Tile Dirty Tracking</h3>
+              <p>Records reversible Character-RAM and LUT mutations alongside flat 512 KB big-endian WRAM snapshots, hashed via FNV-1a for instant desync detection.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Enables 1,945 FPS depth-8 rollback on PC and cuts GPU re-upload overhead on ARM64 by syncing only modified tiles after look-ahead restores.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-gold">Web Runtime</span>
+                <span class="paper-ref">WebAssembly 1.0 (wasm32)</span>
+              </div>
+              <h3>Zero-Asyncify Freestanding WASM32 Core</h3>
+              <p>Compiles the clean-room SH-2 CPU and CPS3 hardware directly to standalone 32-bit WebAssembly with a compact coalescing heap and zero coroutine unwinding overhead.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Shrinks the browser core to 330 KiB gzipped and 110 to 155 MB RAM while sustaining 4,103 FPS active fight throughput in Edge V8.</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. NETPLAY & CRYPTO -->
+        <section class="tech-domain" data-domain="netplay" aria-labelledby="dom-netplay">
+          <div class="domain-head">
+            <h2 id="dom-netplay">Zero-Relay P2P Rollback, NAT Traversal &amp; Security</h2>
+            <p>Direct peer-to-peer rollback netplay without relay servers, hardened with modern IETF standards.</p>
+          </div>
+
+          <div class="paper-grid">
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-cyan">IETF Standard</span>
+                <a class="paper-ref" href="https://datatracker.ietf.org/doc/html/rfc5389" target="_blank" rel="noopener">RFC 5389 · RFC 5780</a>
+              </div>
+              <h3>STUN &amp; NAT Behavior Discovery</h3>
+              <p>Dual-port and second-IP STUN binding probes classify each peer's router into cone, sequential, Address-Dependent Mapping (ADM), or symmetric NAT before a match starts.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Powers <code>C3-XXXXX-XXXXX</code> room codes, automatic punch-role assignment, and human-readable router diagnostics when a direct route is blocked.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-cyan">IETF Standard</span>
+                <a class="paper-ref" href="https://datatracker.ietf.org/doc/html/rfc7422" target="_blank" rel="noopener">RFC 7422 · Birthday Paradox</a>
+              </div>
+              <h3>CGNAT Port-Block Inference &amp; Multi-Socket Birthday Attack</h3>
+              <p>Infers aligned RFC 7422 CGNAT Port-Block Allocations (64 to 1,024 ports) and pairs staged multi-socket probing with a repeat-free prime bijection sprayer for hard NATs.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Connects cone-vs-symmetric and double-PBA CGNAT peers directly over UDP with zero match bytes ever touching a relay server.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-cyan">IETF Standard</span>
+                <a class="paper-ref" href="https://datatracker.ietf.org/doc/html/rfc6887" target="_blank" rel="noopener">RFC 6886 · RFC 6887 · UPnP</a>
+              </div>
+              <h3>NAT-PMP, PCP &amp; UPnP IGD Port Mapping</h3>
+              <p>Queries local gateways automatically over NAT-PMP, Port Control Protocol, and UPnP IGD v1/v2 to reserve external UDP mappings and advertise alternate external candidates.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Runs concurrently with STUN and IPv6 probes during lobby matchmaking so dual-stack and UPnP-capable routers connect on the first round-trip.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-cyan">IETF Standard</span>
+                <a class="paper-ref" href="https://datatracker.ietf.org/doc/html/rfc8445" target="_blank" rel="noopener">RFC 8445 · RFC 8831</a>
+              </div>
+              <h3>WebRTC ICE, DTLS 1.2 &amp; Unordered SCTP DataChannels</h3>
+              <p>Direct browser-to-browser and browser-to-PC transport carrying rollback datagrams over unordered, zero-retransmit SCTP with single-line SDP synthesis (<code>ufrag:pwd:sha256</code>).</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Lets the 330 KiB browser player cross-play directly against desktop SH-2 builds using the exact same wire packets over a shared UDP socket.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-cyan">Cryptography</span>
+                <a class="paper-ref" href="https://cr.yp.to/siphash/siphash-20120918.pdf" target="_blank" rel="noopener">Aumasson &amp; Bernstein (2012)</a>
+              </div>
+              <h3>SipHash-2-4 Packet Authentication</h3>
+              <p>Fast short-input pseudorandom function authenticating every UDP handshake, port probe, spectator cookie, and LAN beacon against spoofed packets behind shared NATs.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Keyed by a per-match 256-bit secret so untrusted datagrams are dropped before parsing, while spectators never receive the match session nonce.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-cyan">IETF Standard</span>
+                <a class="paper-ref" href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank" rel="noopener">RFC 8032 · RFC 8446</a>
+              </div>
+              <h3>Ed25519 Signed Updates &amp; Pinned TLS 1.3</h3>
+              <p>Elliptic-curve Ed25519 signatures verify release manifests before download, while Mbed TLS 1.3 enforces P-256 certificate pinning (live + offline spare key) for lobby signaling.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Every desktop build verifies <code>manifest.json.sig</code> against a compiled-in public key and refuses unsigned or tampered binaries.</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. GRAPHICS & MOTION -->
+        <section class="tech-domain" data-domain="graphics" aria-labelledby="dom-graphics">
+          <div class="domain-head">
+            <h2 id="dom-graphics">2D Rendering, Optional HD Packs &amp; Motion Smoothing</h2>
+            <p>Palette-exact 2D shading, optical-flow sprite interpolation, neural matting, and multi-pass shaders.</p>
+          </div>
+
+          <div class="paper-grid">
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-green">Custom Format</span>
+                <span class="paper-ref">3-Bit Dual-Pen + LZ4</span>
+              </div>
+              <h3>Material-Aware Dual-Pen Palette Encoding</h3>
+              <p>Stores HD sprites as <code>(pen_a, pen_b, weight, alpha)</code> palette indices instead of baked RGB, compressed with LZ4 and decoded live through the CPS3 color RAM.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Preserves all 7 arcade colors, PS2/PS3 Extra costumes, and custom PalMod palettes at 4K with zero palette bleed across costume swaps.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-green">Computer Graphics</span>
+                <a class="paper-ref" href="https://dl.acm.org/doi/10.1145/800031.808606" target="_blank" rel="noopener">Porter &amp; Duff (SIGGRAPH 1984)</a>
+              </div>
+              <h3>Porter-Duff Alpha Compositing &amp; Layer Factorization</h3>
+              <p>Foundational alpha-channel algebra for straight-alpha edge matting and multi-palette sprite layer separation without dark fringes or inter-layer seams.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Drives clean 4K sprite cutouts, SDF rim smoothing, and multi-palette stage prop factorization across animated backgrounds.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-green">Vision Paper</span>
+                <a class="paper-ref" href="https://arxiv.org/abs/2011.06294" target="_blank" rel="noopener">arXiv:2011.06294 · RIFE</a>
+              </div>
+              <h3>Real-Time Intermediate Flow Estimation (IFNet)</h3>
+              <p class="paper-citation">Huang, Zhang, Heng, Shi &amp; Zhou (ECCV 2022)</p>
+              <p>End-to-end coarse-to-fine intermediate optical flow estimation warping both straight RGBA and Dual-Pen palette guides through synchronized merge masks.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Synthesizes 7-slot <code>.hdpz</code> sprite pose in-betweens behind a 5-gate verifier that hard-locks active hitbox onset so gameplay timing never telegraphs early.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-green">Vision Paper</span>
+                <a class="paper-ref" href="https://arxiv.org/abs/2204.12484" target="_blank" rel="noopener">arXiv:2204.12484 · ViTPose</a>
+              </div>
+              <h3>ViTPose Keypoints &amp; 2.5D Geodesic LBS Pre-Warp</h3>
+              <p class="paper-citation">Xu, Zhang, Zhang &amp; Tao (NeurIPS 2022)</p>
+              <p>Plain Vision Transformer 2D pose keypoints drive Z-sorted silhouette-geodesic Linear Blend Skinning pre-warps composed with residual optical flow in one backward sample.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Rescues large-motion limb transitions and guides automated face-defect detection during optional offline pack authoring.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-green">Vision Paper</span>
+                <a class="paper-ref" href="https://arxiv.org/abs/2509.06839" target="_blank" rel="noopener">arXiv:2509.06839 · ToonOut</a>
+              </div>
+              <h3>Anime-Tuned BiRefNet Matting &amp; Consistency Research</h3>
+              <p class="paper-citation">ToonOut (2025) · CharaConsist (<a class="paper-ref" href="https://arxiv.org/abs/2507.11533" target="_blank" rel="noopener">arXiv:2507.11533</a>) · KV-Edit (<a class="paper-ref" href="https://arxiv.org/abs/2502.17363" target="_blank" rel="noopener">arXiv:2502.17363</a>)</p>
+              <p>Cel-art silhouette matting, sequence-locked keyframe reference propagation, and cross-frame consistency research for crisp, low-boil 2D sprite pack workflows.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Informs the offline Dual-Pen pack toolchain and 2-tier perceptual QA gates while keeping runtime rendering 100% deterministic C17 + OpenGL/GLES.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-green">Real-Time GPU</span>
+                <span class="paper-ref">Sobel Normals · SDF · librashader</span>
+              </div>
+              <h3>Procedural 2D Normal Lighting, SDF HUD &amp; Slang Shaders</h3>
+              <p>Synthesizes live 1× fighter normal maps via Sobel gradients for dynamic combat point lights, selective emissive bloom, wet floor bounce, analytical SDF vectors, and RetroArch <code>.slangp</code> chains.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Built-in dynamic lighting and bloom work out of the box with zero packs (<code>Alt+L</code>), and optional <code>librashader</code> loads full CRT-Royale/Guest shader presets.</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4. NEURAL AI -->
+        <section class="tech-domain" data-domain="ai" aria-labelledby="dom-ai">
+          <div class="domain-head">
+            <h2 id="dom-ai">Neural AI &amp; Reinforcement Learning</h2>
+            <p>Zero-dependency C17 inference engine (AVX2 + FMA) for human-like sparring partners.</p>
+          </div>
+
+          <div class="paper-grid">
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-gold">ML Paper</span>
+                <a class="paper-ref" href="https://arxiv.org/abs/2405.21060" target="_blank" rel="noopener">arXiv:2405.21060 · Mamba-2</a>
+              </div>
+              <h3>Transformers are SSMs (Structured State Space Duality)</h3>
+              <p class="paper-citation">Tri Dao &amp; Albert Gu (ICML 2024)</p>
+              <p>Selective structured state-space recurrence running in constant O(1) per-frame memory and latency while tracking multi-second neutral spacing and meter momentum.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Backbone of the dependency-free C17 V3 neural sparring AI (<code>.sf3m</code>), running inside the frame budget with hand-tuned AVX2+FMA kernels.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-gold">ML Paper</span>
+                <a class="paper-ref" href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener">arXiv:2104.09864 · RoPE + SWA</a>
+              </div>
+              <h3>Gated Sliding Window Attention with Rotary Embeddings</h3>
+              <p class="paper-citation">Su et al. (RoFormer, 2021)</p>
+              <p>Pairs bounded sliding-window attention with Rotary Position Embeddings (RoPE) so the policy attends precisely to recent frame-trap, whiff-punish, and parry windows.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Runs with fixed stack buffers (up to 256-frame window, zero dynamic heap allocation per frame) inside the native C17 inference loop.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-gold">RL Paper</span>
+                <a class="paper-ref" href="https://arxiv.org/abs/2502.15280" target="_blank" rel="noopener">arXiv:2502.15280 · SimBaV2</a>
+              </div>
+              <h3>Hyperspherical Normalization for Scalable Deep RL</h3>
+              <p class="paper-citation">Lee et al. (2025)</p>
+              <p>Constrains residual layer weights and feature representations onto hyperspheres with L2 normalization to stabilize deep RL training and prevent feature collapse.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Forms the residual policy trunk alongside a cross-round GRU yomi module that adapts to an opponent's tendencies across a set.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-gold">ML Paper</span>
+                <a class="paper-ref" href="https://arxiv.org/abs/1709.07871" target="_blank" rel="noopener">arXiv:1709.07871 · FiLM</a>
+              </div>
+              <h3>Feature-wise Linear Modulation (FiLM)</h3>
+              <p class="paper-citation">Perez, Strub, de Vries, Dumoulin &amp; Courville (AAAI 2018)</p>
+              <p>Modulates intermediate network activations via learned affine scale-and-shift transforms conditioned on matchup metadata.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Conditions one unified sparring model on active fighter, opponent matchup, and Super Art selection without maintaining separate weights per pairing.</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. AUDIO & BROADCAST -->
+        <section class="tech-domain" data-domain="audio" aria-labelledby="dom-audio">
+          <div class="domain-head">
+            <h2 id="dom-audio">Audio Synthesis, Restoration &amp; Broadcast</h2>
+            <p>Exact rational clocking, low-CPU streaming codecs, spectral restoration, and zero-SDK clean feeds.</p>
+          </div>
+
+          <div class="paper-grid">
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-cyan">Audio Codec</span>
+                <a class="paper-ref" href="https://qoaformat.org/" target="_blank" rel="noopener">QOA · Quite OK Audio</a>
+              </div>
+              <h3>QOA 48 kHz Streaming &amp; Exact Rational Clocking</h3>
+              <p class="paper-citation">Dominic Szablewski (QOA Specification)</p>
+              <p>Fixed-rate LMS-predicted lossy audio decoded in a few dozen lines of integer C with instant seeking, paired with exact <code>48000 / 59.599491</code> rational sample cadence.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Powers zero-dropout 48 kHz optional <code>.audiopack</code> BGM/SFX streaming and split-bus Competition, Broadcast, and Cinema DSP presets.</div>
+            </article>
+
+            <article class="paper-card">
+              <div class="paper-top">
+                <span class="badge badge-cyan">Audio Papers</span>
+                <a class="paper-ref" href="https://arxiv.org/abs/2409.08514" target="_blank" rel="noopener">arXiv:2409.08514 · Apollo</a>
+              </div>
+              <h3>Apollo Band-Sequence Restoration &amp; UniverSR Flow Matching</h3>
+              <p class="paper-citation">Li &amp; Luo (Apollo, 2024) · Choi et al. (UniverSR, <a class="paper-ref" href="https://arxiv.org/abs/2510.00771" target="_blank" rel="noopener">arXiv:2510.00771</a>)</p>
+              <p>Frequency band-split audio restoration removes MP3 compression artifacts, while vocoder-free complex-spectral flow matching extends band-limited 22 to 26 kHz voices cleanly to 48 kHz.</p>
+              <div class="paper-usage"><strong>In Quarterbox:</strong> Optional offline enhancement tools let owners rebuild crisp 48 kHz voice and soundtrack packs from their own console discs without runtime AI overhead.</div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">QB</span>
+          <span>QUARTERBOX</span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="guide.html">Guide &amp; FAQ</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/releases">Releases</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/LICENSE">License</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/THIRD_PARTY_NOTICES.md">Notices</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">
+        Quarterbox clean-room SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
+      </p>
+    </div>
+  </footer>
+
+  <script defer src="assets/site.js"></script>
+</body>
+</html>

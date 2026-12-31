@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      var s = localStorage.getItem('qb-theme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+        document.documentElement.dataset.theme = s;
+      } else {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <meta name="description" content="Measured Quarterbox SH-2 JIT throughput, depth-8 rollback speed, 4K60 and 1080p120 HD pacing, and latency stack across desktop, browser, TV, and consoles.">
+  <title>Performance &amp; Benchmarks | Quarterbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Saira:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">QB</span>
+        <span>QUARTERBOX</span>
+        <span class="brand-sub">CPS3 SH-2</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="performance.html" aria-current="page">Performance</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="guide.html">Guide &amp; FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme" title="Switch light or dark theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <a href="downloads.html" class="btn btn-primary btn-sm">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-row">
+        <div>
+          <p class="eyebrow">Measured On Hardware</p>
+          <h1>SH-2 JIT Performance</h1>
+          <p class="lead">Clean-room x86-64, ARM64, ARM32, and WebAssembly engines verified bit-exact across desktop, browser, Nvidia Shield TV Pro, Raspberry Pi 4, and LG webOS TV.</p>
+        </div>
+        <span class="badge badge-green">0 Desyncs · Verified</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="perf-kpis">
+          <div class="perf-kpi">
+            <span class="perf-kpi-val">49,649 FPS</span>
+            <span class="perf-kpi-label">PC x86-64 SH-2 JIT simulation</span>
+          </div>
+          <div class="perf-kpi">
+            <span class="perf-kpi-val">1,945 FPS</span>
+            <span class="perf-kpi-label">PC continuous depth-8 rollback</span>
+          </div>
+          <div class="perf-kpi">
+            <span class="perf-kpi-val">9.10 ms/f</span>
+            <span class="perf-kpi-label">Shield TV Pro 4K 60 Hz full HD</span>
+          </div>
+          <div class="perf-kpi">
+            <span class="perf-kpi-val">3.94 ms/f</span>
+            <span class="perf-kpi-label">Raspberry Pi 4 1080p 60 Hz HD</span>
+          </div>
+        </div>
+
+        <div class="perf-tablist" role="tablist" aria-label="Performance benchmarks">
+          <button type="button" class="perf-tab" role="tab" id="perf-tab-jit" aria-selected="true" tabindex="0">SH-2 JIT &amp; Rollback</button>
+          <button type="button" class="perf-tab" role="tab" id="perf-tab-hd" aria-selected="false" tabindex="-1">4K60 &amp; 1080p120 HD</button>
+          <button type="button" class="perf-tab" role="tab" id="perf-tab-latency" aria-selected="false" tabindex="-1">Latency &amp; Timing</button>
+        </div>
+
+        <div class="perf-panels">
+          <div role="tabpanel" aria-labelledby="perf-tab-jit" data-perf-panel="perf-tab-jit">
+            <div class="perf-panel-inner">
+              <div tabindex="0" role="region" aria-labelledby="perf-jit-caption" class="table-wrapper">
+                <table class="data-table">
+                  <caption id="perf-jit-caption">Headless SH-2 throughput and depth-8 rollback (1,200 frames, 9,536 resimulations, 0 desyncs)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Device</th>
+                      <th scope="col">Engine Backend</th>
+                      <th scope="col" class="num">Pure Sim (FPS)</th>
+                      <th scope="col" class="num">SoftPPU (FPS)</th>
+                      <th scope="col" class="num">Depth-8 Rollback (FPS)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Windows PC (x86-64)</th>
+                      <td data-label="Engine Backend">x86-64 JIT</td>
+                      <td data-label="Pure Sim (FPS)" class="num num-strong">49,649</td>
+                      <td data-label="SoftPPU (FPS)" class="num">15,335</td>
+                      <td data-label="Depth-8 Rollback (FPS)" class="num num-strong">1,945</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Windows PC (Arcade Timing)</th>
+                      <td data-label="Engine Backend">x86-64 JIT + SH7604</td>
+                      <td data-label="Pure Sim (FPS)" class="num">28,000+</td>
+                      <td data-label="SoftPPU (FPS)" class="num">6,670</td>
+                      <td data-label="Depth-8 Rollback (FPS)" class="num">1,296</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Browser WebAssembly (Edge V8)</th>
+                      <td data-label="Engine Backend">SH-2 WASM (330 KiB gzip)</td>
+                      <td data-label="Pure Sim (FPS)" class="num">-</td>
+                      <td data-label="SoftPPU (FPS)" class="num num-strong">4,103</td>
+                      <td data-label="Depth-8 Rollback (FPS)" class="num num-strong">426.4</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Nvidia Shield TV Pro</th>
+                      <td data-label="Engine Backend">ARM64 JIT (Cortex-A57)</td>
+                      <td data-label="Pure Sim (FPS)" class="num">5,068</td>
+                      <td data-label="SoftPPU (FPS)" class="num">1,059</td>
+                      <td data-label="Depth-8 Rollback (FPS)" class="num num-strong">184.1</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Raspberry Pi 4 (Batocera)</th>
+                      <td data-label="Engine Backend">ARM64 JIT (Cortex-A72)</td>
+                      <td data-label="Pure Sim (FPS)" class="num">4,826</td>
+                      <td data-label="SoftPPU (FPS)" class="num">714</td>
+                      <td data-label="Depth-8 Rollback (FPS)" class="num num-strong">165.0</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">LG webOS OLED TV</th>
+                      <td data-label="Engine Backend">ARM32 JIT (Cortex-A55)</td>
+                      <td data-label="Pure Sim (FPS)" class="num">2,222</td>
+                      <td data-label="SoftPPU (FPS)" class="num">-</td>
+                      <td data-label="Depth-8 Rollback (FPS)" class="num num-strong">84.8</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="perf-note">Cabinet speed is 59.599491 Hz (16.779 ms/frame). Every verified device stays above full speed even under worst-case continuous 8-frame rollback. Console targets: Nintendo Switch SH-2 ARM64 JIT holds 1.80 ms/f warm fight work in Ryujinx; PS Vita ships clean-room SH-2 with a VM-domain ARM32 JIT (exact 4:3 726×544 sharp-bilinear); PS3 ships clean-room SH-2 on Cell PPE with 1080p RSX sharp-bilinear scaling; Original Xbox runs clean-room SH-2 via a 32-bit x86 JIT with pbkit NV2A scanout; PSP GE hardware rendering holds 5.65 ms/f avg fight work (2.34 ms GE render) in PPSSPP; PS2 hardware GS rendering holds 59.1 to 59.8 fps attract and 12.86 ms p50 fight work (4.58 ms GS render) in PCSX2.</p>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="perf-tab-hd" data-perf-panel="perf-tab-hd" hidden="until-found">
+            <div class="perf-panel-inner">
+              <div tabindex="0" role="region" aria-labelledby="perf-hd-caption" class="table-wrapper">
+                <table class="data-table">
+                  <caption id="perf-hd-caption">Live GPU frame pacing with optional 4×5 HD packs (16.779 ms frame budget at 59.599491 Hz)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Device &amp; Output</th>
+                      <th scope="col">Mode / Preset</th>
+                      <th scope="col" class="num">Game Rate (Hz)</th>
+                      <th scope="col" class="num">Active Work (ms/f)</th>
+                      <th scope="col" class="num">Audio Drops</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Shield TV Pro (4K 60 Hz)</th>
+                      <td data-label="Mode / Preset">Full HD + Lighting + Bloom + Pose</td>
+                      <td data-label="Game Rate (Hz)" class="num">59.599491</td>
+                      <td data-label="Active Work (ms/f)" class="num num-strong">9.10</td>
+                      <td data-label="Audio Drops" class="num">0</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Shield TV Pro (1080p 120 Hz)</th>
+                      <td data-label="Mode / Preset">Cinema HD + Frame Tween (119.199 Hz out)</td>
+                      <td data-label="Game Rate (Hz)" class="num">59.599491</td>
+                      <td data-label="Active Work (ms/f)" class="num num-strong">5.39</td>
+                      <td data-label="Audio Drops" class="num">0</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Shield TV Pro (1080p 60 Hz)</th>
+                      <td data-label="Mode / Preset">HD Sharp Base (GLES 3.2)</td>
+                      <td data-label="Game Rate (Hz)" class="num">59.599491</td>
+                      <td data-label="Active Work (ms/f)" class="num">4.51</td>
+                      <td data-label="Audio Drops" class="num">0</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Raspberry Pi 4 (1080p 60 Hz)</th>
+                      <td data-label="Mode / Preset">HD Sharp Base (V3D GLES 3.1)</td>
+                      <td data-label="Game Rate (Hz)" class="num">59.599491</td>
+                      <td data-label="Active Work (ms/f)" class="num num-strong">3.94</td>
+                      <td data-label="Audio Drops" class="num">0</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Raspberry Pi 4 (1080p 120 Hz)</th>
+                      <td data-label="Mode / Preset">HD + Frame Tween + Pose (83 Hz out)</td>
+                      <td data-label="Game Rate (Hz)" class="num">59.599491</td>
+                      <td data-label="Active Work (ms/f)" class="num">10.86</td>
+                      <td data-label="Audio Drops" class="num">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="perf-note">SH-2 CPU emulation uses 0.68 ms/f on Raspberry Pi 4 and 0.76 ms/f on Shield TV Pro in 1080p HD mode; GPU headroom handles the rest.</p>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="perf-tab-latency" data-perf-panel="perf-tab-latency" hidden="until-found">
+            <div class="perf-panel-inner">
+              <div class="perf-latency-grid">
+                <article class="feature-card">
+                  <h3>59.599491 Hz Exact Pacing</h3>
+                  <p>Matches CPS3 vertical refresh via Exclusive Fullscreen VRR, adaptive sleep-yield pacing, and configurable <code>1..15</code> frame delay.</p>
+                </article>
+                <article class="feature-card">
+                  <h3>Offline &amp; Online Run-Ahead</h3>
+                  <p>Removes 1 to 2 frames of native engine lag offline and up to 3 frames online with automatic target-lag balancing.</p>
+                </article>
+                <article class="feature-card">
+                  <h3>Optional SH7604 Arcade Timing</h3>
+                  <p>Opt-in <code>--arcade-timing</code> models the 25 MHz SH-2 5-stage pipeline, 4 KB cache, and DMA bus-steal within 2% of CPS3 silicon at 1,296 FPS depth-8 rollback on PC.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Under The Hood</p>
+            <h2>How Quarterbox hits these numbers</h2>
+          </div>
+          <a href="technology.html" class="btn btn-secondary btn-sm">Read Papers &amp; Algorithms</a>
+        </div>
+
+        <div class="perf-latency-grid">
+          <article class="feature-card">
+            <h3>Register-Pinned Multi-Block JITs</h3>
+            <p>All 16 SH-2 registers stay resident in hardware CPU registers on ARM64 and across hot CFG loops on x86-64, x86-32, and ARM32, paired with SIGSEGV hardware fastmem and direct branch chaining.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Per-Tile Dirty Tracking &amp; DMA Undo</h3>
+            <p>Rollback snapshots serialize 512 KB WRAM plus CPU state and replay only dirty character-RAM tiles via an undo journal instead of re-uploading full 8 MB VRAM banks.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Zero-Asyncify Compact WASM</h3>
+            <p>Because SH-2 steps cleanly without C coroutine stacks, the browser core compiles to 330 KiB gzipped with 110 to 155 MB RAM and sustains 4,103 FPS in Edge V8.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">QB</span>
+          <span>QUARTERBOX</span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="guide.html">Guide &amp; FAQ</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/releases">Releases</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/LICENSE">License</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/THIRD_PARTY_NOTICES.md">Notices</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">
+        Quarterbox clean-room SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
+      </p>
+    </div>
+  </footer>
+
+  <script defer src="assets/site.js"></script>
+</body>
+</html>

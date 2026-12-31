@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      var s = localStorage.getItem('qb-theme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+        document.documentElement.dataset.theme = s;
+      } else {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <meta name="description" content="Download Quarterbox for Windows, macOS, Linux, Steam Deck, Browser WebAssembly, Android TV, Batocera, webOS, Libretro, and console homebrew.">
+  <title>Downloads &amp; Platforms | Quarterbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Saira:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">QB</span>
+        <span>QUARTERBOX</span>
+        <span class="brand-sub">CPS3 SH-2</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="downloads.html" aria-current="page">Downloads</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="guide.html">Guide &amp; FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme" title="Switch light or dark theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <a href="https://quarterbox.duckdns.org/play/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Play in Browser</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-row">
+        <div>
+          <p class="eyebrow">Platforms &amp; Devices</p>
+          <h1>Download Quarterbox</h1>
+          <p id="release-status" class="lead">SH-2 desktop builds ship on GitHub Releases with SHA-256 checksums and Ed25519 signatures in <code>manifest.json</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="download-grid">
+          <article class="dl-card" data-os="windows" data-platform="windows-x86_64">
+            <span class="badge badge-muted" data-badge>x86_64 · ZIP</span>
+            <h3>Windows</h3>
+            <p class="dl-card-meta">Windows 10/11 with <code>SDL3.dll</code> bundled. Steam auto-detect, VRR fullscreen, and Spout2.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Windows)</a>
+          </article>
+
+          <article class="dl-card" data-os="macos" data-platform="macos-universal">
+            <span class="badge badge-muted" data-badge>Universal · ZIP</span>
+            <h3>macOS</h3>
+            <p class="dl-card-meta">Apple Silicon and Intel universal build with Syphon feed. Run <code>brew install sdl3</code>.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (macOS)</a>
+          </article>
+
+          <article class="dl-card" data-os="linux-x64" data-platform="linux-x86_64">
+            <span class="badge badge-muted" data-badge>x86_64 · ZIP</span>
+            <h3>Linux / Steam Deck</h3>
+            <p class="dl-card-meta">Desktop and handheld build with KMSDRM, PipeWire feed, and system SDL3.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Linux x64)</a>
+          </article>
+
+          <article class="dl-card" data-os="linux-arm64" data-platform="linux-arm64">
+            <span class="badge badge-muted" data-badge>ARM64 · ZIP</span>
+            <h3>Linux ARM64</h3>
+            <p class="dl-card-meta">ARM64 JIT build for Raspberry Pi and single-board Linux devices with system SDL3.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (ARM64)</a>
+          </article>
+        </div>
+
+        <article class="web-play-card" aria-label="Live Browser WebAssembly Player">
+          <div class="web-play-copy">
+            <div class="web-play-head">
+              <h3>Play in Browser (WebAssembly)</h3>
+              <span class="badge badge-green">Live Now · 330 KiB Gzip</span>
+            </div>
+            <p>Clean-room SH-2 <code>cps3.wasm</code> with WebGL2, 48 kHz WebAudio, local OPFS ROM storage, all 15 arcade regions, and WebRTC P2P cross-play against desktop players. Drop <code>sfiii3nr1.zip</code> or your Steam <code>.mbundle</code> to start.</p>
+          </div>
+          <a class="btn btn-primary" href="https://quarterbox.duckdns.org/play/" target="_blank" rel="noopener">Launch Web Player</a>
+        </article>
+
+        <div class="device-heading">
+          <h3>TV, Living Room &amp; Libretro</h3>
+        </div>
+
+        <div class="device-grid">
+          <article class="device-card" data-platform="android-arm64-v8a">
+            <span class="badge badge-muted">ARM64 · APK</span>
+            <h3>Android TV / Shield Pro</h3>
+            <p>SH-2 ARM64 JIT with 4K 60 Hz and 1080p 120 Hz frame tweening, TV remote menu, and USB stick plug-and-play.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Android APK)</a>
+          </article>
+
+          <article class="device-card" data-platform="batocera-arm64">
+            <span class="badge badge-muted">ARM64 · ZIP</span>
+            <h3>Batocera / Pi 4</h3>
+            <p>SH-2 ARM64 JIT verified on Raspberry Pi 4 at 1080p 60 Hz and native 240p SCART/CRT.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Batocera)</a>
+          </article>
+
+          <article class="device-card" data-platform="webos-arm">
+            <span class="badge badge-muted">ARM32 · IPK</span>
+            <h3>LG webOS Smart TV</h3>
+            <p>SH-2 ARM32 JIT package for rooted LG webOS 6+ OLED TVs with LAN and online rollback.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (webOS IPK)</a>
+          </article>
+
+          <article class="device-card" data-platform="libretro">
+            <span class="badge badge-muted">Core · Multi-OS</span>
+            <h3>RetroArch (Libretro)</h3>
+            <p>Drop-in <code>cps3_sh2_libretro</code> core with classic stages, palettes, and 8-slot run-ahead.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Libretro)</a>
+          </article>
+        </div>
+
+        <div class="device-heading">
+          <h3>Console Ports</h3>
+        </div>
+
+        <div class="device-grid device-grid-3">
+          <article class="device-card" data-platform="switch-arm64">
+            <span class="badge badge-green">SH-2 ARM64 JIT · NRO</span>
+            <h3>Nintendo Switch</h3>
+            <p>Clean-room SH-2 NRO with ARM64 JIT verified at 60 fps in Ryujinx, native 59.599491 Hz pacing toggle, SD-card ROM loading, and 2P controllers.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Switch NRO)</a>
+          </article>
+
+          <article class="device-card" data-platform="ps3-ppc64">
+            <span class="badge badge-green">SH-2 Cell PPE · PKG</span>
+            <h3>PlayStation 3</h3>
+            <p>Clean-room SH-2 PSL1GHT .pkg with 1080p/720p RSX sharp-bilinear scaling, exact 59.599491 Hz pacing toggle, DualShock 3 rumble, and 48 kHz audio.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PS3 PKG)</a>
+          </article>
+
+          <article class="device-card" data-platform="vita-arm32">
+            <span class="badge badge-green">SH-2 ARM32 JIT · VPK</span>
+            <h3>PlayStation Vita</h3>
+            <p>Clean-room SH-2 VitaSDK .vpk with VM-domain ARM32 JIT, exact 4:3 726×544 sharp-bilinear scaling, 59.599491 Hz pacing, core-2 48 kHz audio, and PSTV 2P.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Vita VPK)</a>
+          </article>
+
+          <article class="device-card" data-platform="xbox-x86">
+            <span class="badge badge-green">SH-2 x86 JIT · XBE</span>
+            <h3>Original Xbox</h3>
+            <p>Clean-room SH-2 nxdk build with 32-bit x86 JIT, 640×480 pbkit NV2A double-buffered output, 48 kHz audio, one-time E:\ HDD cache staging, and 2P controllers.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Xbox XBE)</a>
+          </article>
+
+          <article class="device-card" data-platform="psp-mips">
+            <span class="badge badge-cyan">MIPS GE · EBOOT</span>
+            <h3>PlayStation Portable</h3>
+            <p>ROM-free PSP-2000/3000 64 MB homebrew EBOOT with custom GE hardware tile rendering (5.65 ms/f avg in PPSSPP), 59.599491 Hz pacing, and 44.1 kHz threaded audio.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PSP EBOOT)</a>
+          </article>
+
+          <article class="device-card" data-platform="ps2-mips">
+            <span class="badge badge-cyan">MIPS GS · ISO</span>
+            <h3>PlayStation 2</h3>
+            <p>ROM-free ELF/ISO with hardware Graphics Synthesizer tile renderer (12.86 ms p50 fight in PCSX2), 4x DVD libcdvd streaming, Scratchpad 24 kHz audio, 59.599491 Hz pacing, and 2P pads.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PS2 ISO)</a>
+          </article>
+
+          <article class="device-card" data-platform="dreamcast-sh4">
+            <span class="badge badge-cyan">SH-4 PVR2 · CDI</span>
+            <h3>Sega Dreamcast</h3>
+            <p>Open-source KallistiOS SH-4 and PowerVR2 build with 640×480 RGB565 output, paged tile streaming, and Puru-Puru rumble support (experimental).</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Dreamcast CDI)</a>
+          </article>
+
+          <article class="device-card">
+            <span class="badge badge-muted">x86_64 · OpenOrbis</span>
+            <h3>PlayStation 4 / PS5</h3>
+            <p>64-bit OpenOrbis homebrew console target with full memory arena and OpenGL presentation.</p>
+          </article>
+
+          <article class="device-card">
+            <span class="badge badge-muted">x86_64 · Dev Mode</span>
+            <h3>Xbox Series X|S</h3>
+            <p>64-bit Xbox Dev Mode target with AOT C17 core and plug-and-play arcade stick support.</p>
+          </article>
+        </div>
+
+        <div class="roadmap-bar">
+          <div><strong>Also in development:</strong> <strong>MiSTer FPGA</strong> (DE10-Nano 240p RGB / Y-C CRT).</div>
+          <span class="badge badge-muted">FPGA</span>
+        </div>
+
+        <div class="rom-notice">
+          <strong>No ROMs included.</strong> Quarterbox detects Steam's <em>Street Fighter 30th Anniversary Collection</em> on desktop, or loads your MAME <code>sfiii3nr1.zip</code> from <code>assets/</code>, <code>roms/</code>, or drag-and-drop. See the <a href="guide.html">Quick Start Guide</a> for setup and controls.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">QB</span>
+          <span>QUARTERBOX</span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="guide.html">Guide &amp; FAQ</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/releases">Releases</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/LICENSE">License</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/THIRD_PARTY_NOTICES.md">Notices</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">
+        Quarterbox clean-room SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
+      </p>
+    </div>
+  </footer>
+
+  <script defer src="assets/site.js"></script>
+</body>
+</html>

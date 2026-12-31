@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      var s = localStorage.getItem('qb-theme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+        document.documentElement.dataset.theme = s;
+      } else {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <meta name="description" content="Quarterbox quick-start setup, default 6-button keyboard and gamepad controls, display and training hotkeys, VRR tuning, and FAQ.">
+  <title>Quick Start, Controls &amp; FAQ | Quarterbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Saira:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">QB</span>
+        <span>QUARTERBOX</span>
+        <span class="brand-sub">CPS3 SH-2</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="guide.html" aria-current="page">Guide &amp; FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme" title="Switch light or dark theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <a href="downloads.html" class="btn btn-primary btn-sm">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-row">
+        <div>
+          <p class="eyebrow">Setup &amp; Inputs</p>
+          <h1>Quick Start, Controls &amp; FAQ</h1>
+          <p class="lead">Unpack anywhere, load your own ROM or installed Steam copy, and start playing in 30 seconds.</p>
+        </div>
+        <a href="downloads.html" class="btn btn-secondary btn-sm">Get Quarterbox</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <ol class="steps-strip">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Unpack</h3>
+              <p>Extract the ZIP anywhere. Windows includes <code>SDL3.dll</code>; install SDL3 on macOS or Linux.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Add ROM</h3>
+              <p>Use installed Steam SF30AC or place <code>sfiii3nr1.zip</code> into <code>assets/</code>.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Press Start</h3>
+              <p>Run <code>cps3_sdl</code>. Press <kbd>1</kbd> or <kbd>Start</kbd>. Hold <kbd>Coin</kbd>+<kbd>Start</kbd> to open the menu.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div tabindex="0" role="region" aria-labelledby="controls-caption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="controls-caption">Default 6-Button Controls (remap pads in Settings &gt; Controls)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Action</th>
+                <th scope="col">P1 Keyboard</th>
+                <th scope="col">P2 Keyboard</th>
+                <th scope="col">Gamepad / Stick</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Move</th>
+                <td data-label="P1 Keyboard">Arrows or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td>
+                <td data-label="P2 Keyboard"><kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td>
+                <td data-label="Gamepad / Stick">D-Pad / Left Stick</td>
+              </tr>
+              <tr>
+                <th scope="row">LP / MP / HP</th>
+                <td data-label="P1 Keyboard"><kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> (or <kbd>Z</kbd> <kbd>X</kbd> <kbd>R</kbd>)</td>
+                <td data-label="P2 Keyboard"><kbd>U</kbd> <kbd>O</kbd> <kbd>P</kbd></td>
+                <td data-label="Gamepad / Stick">West, North, RB</td>
+              </tr>
+              <tr>
+                <th scope="row">LK / MK / HK</th>
+                <td data-label="P1 Keyboard"><kbd>C</kbd> <kbd>V</kbd> <kbd>B</kbd></td>
+                <td data-label="P2 Keyboard"><kbd>M</kbd> <kbd>,</kbd> <kbd>.</kbd></td>
+                <td data-label="Gamepad / Stick">South, East, RT</td>
+              </tr>
+              <tr>
+                <th scope="row">3P / 3K Macro</th>
+                <td data-label="P1 Keyboard">-</td>
+                <td data-label="P2 Keyboard">-</td>
+                <td data-label="Gamepad / Stick">LB / LT</td>
+              </tr>
+              <tr>
+                <th scope="row">Start / Coin</th>
+                <td data-label="P1 Keyboard"><kbd>1</kbd> / <kbd>5</kbd></td>
+                <td data-label="P2 Keyboard"><kbd>2</kbd> / <kbd>6</kbd></td>
+                <td data-label="Gamepad / Stick"><kbd>Start</kbd> / <kbd>Select</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">In-Game Menu</th>
+                <td data-label="P1 Keyboard">Hold <kbd>5</kbd>+<kbd>1</kbd> (1s)</td>
+                <td data-label="P2 Keyboard">-</td>
+                <td data-label="Gamepad / Stick">Hold <kbd>Select</kbd>+<kbd>Start</kbd> (1s)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hotkey-groups">
+          <div class="hotkey-card">
+            <h3>Display &amp; Lighting</h3>
+            <ul class="hotkey-list">
+              <li><span>GPU / Software</span><span><kbd>F1</kbd></span></li>
+              <li><span>Slang Shaders</span><span>Settings &gt; Video</span></li>
+              <li><span>Dynamic Lighting</span><span><kbd>Alt</kbd>+<kbd>L</kbd></span></li>
+              <li><span>HD / Split Wipe</span><span><kbd>Alt</kbd>+<kbd>H</kbd></span></li>
+              <li><span>Fullscreen</span><span><kbd>F11</kbd></span></li>
+            </ul>
+          </div>
+
+          <div class="hotkey-card">
+            <h3>Training &amp; Replays</h3>
+            <ul class="hotkey-list">
+              <li><span>Training Mode</span><span><kbd>F6</kbd></span></li>
+              <li><span>Cycle Dummy</span><span><kbd>Shift</kbd>+<kbd>F6</kbd></span></li>
+              <li><span>Hitboxes &amp; Frame HUD</span><span><kbd>F7</kbd></span></li>
+              <li><span>Quick-Save / Load</span><span><kbd>F5</kbd> / <kbd>F8</kbd></span></li>
+              <li><span>Fast-Forward</span><span>Hold <kbd>Tab</kbd></span></li>
+            </ul>
+          </div>
+
+          <div class="hotkey-card">
+            <h3>Online &amp; System</h3>
+            <ul class="hotkey-list">
+              <li><span>Netplay Stats HUD</span><span><kbd>Shift</kbd>+<kbd>F5</kbd></span></li>
+              <li><span>In-Match Chat</span><span><kbd>T</kbd> / <kbd>Y</kbd></span></li>
+              <li><span>PNG Screenshot</span><span><kbd>Alt</kbd>+<kbd>S</kbd></span></li>
+              <li><span>Test / Service</span><span><kbd>F2</kbd> / <kbd>F3</kbd></span></li>
+              <li><span>Save &amp; Quit</span><span><kbd>Esc</kbd></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Quick Answers</p>
+            <h2>FAQ</h2>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item" name="qb-faq" open>
+            <summary>How do I set up lowest lag on a G-Sync or FreeSync monitor?</summary>
+            <div class="faq-body">
+              <ul>
+                <li>Enable G-Sync or FreeSync for fullscreen apps in your GPU control panel.</li>
+                <li>Open <strong>Settings &gt; Video</strong>, turn <strong>VSync On</strong>, set <strong>Fullscreen</strong> to <strong>Exclusive</strong>, and press <kbd>F11</kbd>.</li>
+                <li>Open <strong>Settings &gt; Game</strong> and set <strong>Run-ahead</strong> to <strong>1 frame</strong>.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qb-faq">
+            <summary>How do I play online or over LAN?</summary>
+            <div class="faq-body">
+              <p>Both players need the same Quarterbox version and ROM set. Matches connect over direct P2P UDP or WebRTC rollback.</p>
+              <ul>
+                <li><strong>LAN:</strong> Open <strong>Online &gt; LAN</strong> to find and challenge players on your local network.</li>
+                <li><strong>Direct / Room Code:</strong> Host with <code>cps3_sdl --netplay-host 7000 --netplay-stun stun.l.google.com:19302</code> to get a <code>C3-XXXXX-XXXXX</code> code, then join with <code>--netplay-join &lt;code&gt;</code>.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qb-faq">
+            <summary>Where do settings, saves, and optional packs go?</summary>
+            <div class="faq-body">
+              <p>Quarterbox stays portable inside the folder where you unpack it.</p>
+              <ul>
+                <li><code>settings.ini</code> and <code>controls.ini</code> hold your video, audio, and button config.</li>
+                <li><code>quicksave.cps3</code>, <code>eeprom.bin</code>, and <code>sram.bin</code> store saves and cabinet memory.</li>
+                <li>Optional user-supplied packs auto-discover from <code>assets/</code> or beside <code>cps3_sdl</code>.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qb-faq">
+            <summary>Can I switch arcade regions or load RetroArch shaders?</summary>
+            <div class="faq-body">
+              <p><strong>Regions:</strong> Pick any of the 15 arcade board regions in <strong>Settings &gt; Game &gt; Region</strong> and run <strong>Reset &gt; Power cycle</strong>.</p>
+              <p><strong>Slang Shaders:</strong> Place <code>librashader</code> beside <code>cps3_sdl</code> and upstream <code>libretro/slang-shaders</code> inside <code>assets/shaders/</code>, then choose presets in <strong>Settings &gt; Video</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">QB</span>
+          <span>QUARTERBOX</span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="guide.html">Guide &amp; FAQ</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/releases">Releases</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/LICENSE">License</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/THIRD_PARTY_NOTICES.md">Notices</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">
+        Quarterbox clean-room SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
+      </p>
+    </div>
+  </footer>
+
+  <script defer src="assets/site.js"></script>
+</body>
+</html>
