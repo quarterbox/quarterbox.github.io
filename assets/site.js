@@ -429,4 +429,152 @@
       })
       .catch(() => {});
   }
+
+  // 9. Interactive Cross-Play Compatibility Checker (Downloads Page)
+  const cpP1 = document.getElementById('crossplay-p1');
+  const cpP2 = document.getElementById('crossplay-p2');
+  const cpVerdict = document.getElementById('crossplay-verdict');
+  if (cpP1 && cpP2 && cpVerdict) {
+    const CP_DEVICES = {
+      win: { name: 'Windows (x64 / ARM64)', group: 'sdl', be: false, how: 'Hold Select+Start (or 5+1) > Online, or --netplay-host / --netplay-join' },
+      macos: { name: 'macOS (Universal)', group: 'sdl', be: false, how: 'Hold Select+Start (or 5+1) > Online, or --netplay-host / --netplay-join' },
+      linux: { name: 'Linux / Steam Deck', group: 'sdl', be: false, how: 'Hold Select+Start (or 5+1) > Online, or --netplay-host / --netplay-join' },
+      browser: { name: 'Browser WebAssembly (/play/)', group: 'browser', be: false, how: 'Open quarterbox.duckdns.org/play/, drop your ROM, and click Go Online' },
+      android: { name: 'Android (Shield / TV / Phone)', group: 'sdl', be: false, how: 'TV Remote Back/Menu or hold Select+Start > Online' },
+      portmaster: { name: 'PortMaster Handhelds', group: 'sdl', be: false, how: 'Hold Select+Start > Online (Lobby, LAN, or Direct C3-)' },
+      batocera: { name: 'Batocera / Raspberry Pi 4', group: 'sdl', be: false, how: 'Hold Select+Start > Online (Lobby, LAN, or Direct C3-)' },
+      webos: { name: 'LG webOS OLED TV', group: 'sdl', be: false, how: 'Hold Select+Start > Online (Lobby, LAN, or Direct C3-)' },
+      mister: { name: 'MiSTer FPGA (DE10 / DE25)', group: 'mister', be: false, how: 'Pause menu > Online (lobby build), or --netplay-host / --netplay-join IP:PORT' },
+      switch: { name: 'Nintendo Switch (NRO)', group: 'console', be: false, how: 'Pause menu > Lobby or Netplay (swkbd keypad), or netplay.ini' },
+      ps4: { name: 'PlayStation 4 / PS5 (PKG)', group: 'console', be: false, how: 'Pause menu > Lobby or Netplay, or netplay.ini (mode=lobby / lan / stun_join)' },
+      'xbox-series': { name: 'Xbox Series X|S (Dev Mode)', group: 'console', be: false, how: 'Pause menu (View+Menu) > Lobby or Netplay, or netplay.ini' },
+      wiiu: { name: 'Nintendo Wii U (BE)', group: 'console', be: true, how: 'Pause menu > Lobby or Netplay, or netplay.ini (mode=lobby)' },
+      vita: { name: 'PlayStation Vita (VPK)', group: 'console', be: false, depthNote: 'PS Vita defaults to depth-4 rollback (configurable up to 14 in netplay.ini).', how: 'Pause menu > Lobby or Netplay, or ux0:data/cps3/netplay.ini' },
+      ps3: { name: 'PlayStation 3 (BE)', group: 'console', be: true, depthNote: 'PS3 defaults to depth-4 rollback (configurable up to 14 in netplay.ini).', how: 'Pause menu > Lobby or Netplay, or USRDIR/data/netplay.ini' },
+      xbox360: { name: 'Xbox 360 (BE)', group: 'console', be: true, how: 'Pause menu > Lobby or Netplay, or USB/HDD netplay.ini (mode=lobby)' },
+      retroarch: { name: 'RetroArch (Libretro)', group: 'retroarch', be: false, how: 'RetroArch menu > Netplay (Host or Join)' },
+      wii: { name: 'Nintendo Wii / GameCube', group: 'offline', ram: '24–88 MB' },
+      '3ds': { name: 'Nintendo 3DS', group: 'offline', ram: '64–124 MB' },
+      psp: { name: 'PlayStation Portable', group: 'offline', ram: '64 MB (3.5 MB free)' },
+      ps2: { name: 'PlayStation 2', group: 'offline', ram: '32 MB' },
+      'xbox-og': { name: 'Original Xbox', group: 'offline', ram: '64 MB' },
+      dreamcast: { name: 'Sega Dreamcast', group: 'offline', ram: '16 MB' }
+    };
+
+    function makePill(text, cls) {
+      const span = document.createElement('span');
+      span.className = 'net-pill ' + cls;
+      span.textContent = text;
+      return span;
+    }
+
+    function renderCrossplayCheck() {
+      const a = CP_DEVICES[cpP1.value];
+      const b = CP_DEVICES[cpP2.value];
+      if (!a || !b) return;
+
+      let ok = false;
+      let pills = [];
+      let body = '';
+      let steps = '';
+
+      if (a.group === 'offline' || b.group === 'offline') {
+        const off = a.group === 'offline' ? a : b;
+        ok = false;
+        body = off.name + ' is offline local 1P/2P only (' + off.ram + ' RAM cannot hold the ~23 MiB 16-slot online rollback ring).';
+        steps = 'Play 2P local couch versus on ' + off.name + ', or pick any of the 17+ online devices above for rollback netplay.';
+      } else if (a.group === 'retroarch' && b.group === 'retroarch') {
+        ok = true;
+        pills = [['RetroArch Netplay', 'net-pill-muted']];
+        body = 'RetroArch cores match each other through RetroArch\'s own rollback netplay pool (separate from Quarterbox\'s 0x07827944 pool).';
+        steps = 'Both players: open RetroArch > Netplay and host/join using the same cps3_sh2_libretro build and ROM set.';
+      } else if (a.group === 'retroarch' || b.group === 'retroarch') {
+        ok = false;
+        body = 'RetroArch (cps3_sh2_libretro) uses RetroArch\'s own savestate/netplay protocol and cannot join Quarterbox\'s unified 0x07827944 pool.';
+        steps = 'Use the standalone Quarterbox build (or Browser /play/) on both ends to cross-play.';
+      } else if ((a.group === 'browser' && b.group === 'mister') || (a.group === 'mister' && b.group === 'browser')) {
+        ok = false;
+        body = 'Browser /play/ requires WebRTC DataChannels, while MiSTer FPGA is P2P UDP / Lobby only (no WebRTC stack).';
+        steps = 'MiSTer can still cross-play with Desktop, Android, PortMaster, Pi 4, webOS, and all 7 online consoles; Browser /play/ can match all of those too.';
+      } else if (a.group === 'browser' || b.group === 'browser') {
+        ok = true;
+        pills = [['Lobby TLS 1.3 / HTTPS', 'net-pill-lobby'], ['WebRTC DataChannel', 'net-pill-rtc']];
+        const beNote = (a.be || b.be) ? ' Cross-endian Big-Endian ↔ Little-Endian parity is unified on sim_version 8 (0x07827944).' : ' Both share the unified sim_version 8 (0x07827944) pool over direct peer-to-peer WebRTC.';
+        body = 'Direct peer-to-peer WebRTC cross-play through the Lobby.' + beNote;
+        steps = 'P1 (' + a.name + '): ' + a.how + '. P2 (' + b.name + '): ' + b.how + '.';
+      } else if (a.group === 'mister' || b.group === 'mister') {
+        ok = true;
+        pills = [['Lobby TLS 1.3', 'net-pill-lobby'], ['Direct P2P UDP / Hard-NAT', 'net-pill-udp']];
+        const beNote = (a.be || b.be) ? ' Cross-endian BE ↔ LE unified on sim_version 8 (0x07827944).' : ' Both share the unified sim_version 8 (0x07827944) pool.';
+        body = 'Direct P2P UDP or TLS 1.3 Lobby rollback.' + beNote;
+        steps = 'P1 (' + a.name + '): ' + a.how + '. P2 (' + b.name + '): ' + b.how + '.';
+      } else {
+        ok = true;
+        pills = [
+          ['Lobby TLS 1.3', 'net-pill-lobby'],
+          ['Room Code (C3-) / Direct UDP', 'net-pill-udp'],
+          ['Local Network (LAN)', 'net-pill-muted']
+        ];
+        const extras = [];
+        if (a.be !== b.be) extras.push('Cross-endian BE ↔ LE unified on sim_version 8 (0x07827944).');
+        else extras.push('Unified sim_version 8 (0x07827944) zero-relay P2P rollback.');
+        if (a.depthNote) extras.push(a.depthNote);
+        if (b.depthNote && b.depthNote !== a.depthNote) extras.push(b.depthNote);
+        body = extras.join(' ');
+        steps = 'P1 (' + a.name + '): ' + a.how + '. P2 (' + b.name + '): ' + b.how + '.';
+      }
+
+      cpVerdict.className = 'pair-verdict ' + (ok ? 'is-yes' : 'is-no');
+      cpVerdict.textContent = '';
+
+      const top = document.createElement('div');
+      top.className = 'pair-verdict-top';
+      const badge = document.createElement('span');
+      badge.className = 'badge ' + (ok ? 'badge-green' : 'badge-muted');
+      if (!ok) {
+        badge.style.background = 'var(--red-soft)';
+        badge.style.color = 'var(--red)';
+        badge.style.borderColor = 'transparent';
+      }
+      badge.textContent = ok ? 'Yes · Cross-Play Supported' : 'No · Not Compatible';
+      const title = document.createElement('span');
+      title.className = 'pair-verdict-title';
+      title.textContent = a.name + ' ↔ ' + b.name;
+      top.append(badge, title);
+      cpVerdict.appendChild(top);
+
+      if (pills.length) {
+        const pillWrap = document.createElement('div');
+        pillWrap.className = 'net-pills';
+        pills.forEach(([txt, cls]) => pillWrap.appendChild(makePill(txt, cls)));
+        cpVerdict.appendChild(pillWrap);
+      }
+
+      const bodyEl = document.createElement('p');
+      bodyEl.className = 'pair-verdict-body';
+      bodyEl.textContent = body;
+      cpVerdict.appendChild(bodyEl);
+
+      const stepsEl = document.createElement('p');
+      stepsEl.className = 'pair-verdict-steps';
+      const strong = document.createElement('strong');
+      strong.textContent = ok ? 'How to connect: ' : 'Alternative: ';
+      stepsEl.append(strong, document.createTextNode(steps));
+      cpVerdict.appendChild(stepsEl);
+
+      // Highlight matching cell in the 5x5 pairwise matrix
+      document.querySelectorAll('.matrix-table td.mx-active').forEach((cell) => cell.classList.remove('mx-active'));
+      if (a.group !== 'offline' && b.group !== 'offline') {
+        const row = document.querySelector('.matrix-table tr[data-mx-row="' + a.group + '"]');
+        if (row) {
+          const cell = row.querySelector('td[data-mx-col="' + b.group + '"]');
+          if (cell) cell.classList.add('mx-active');
+        }
+      }
+    }
+
+    cpP1.addEventListener('change', renderCrossplayCheck);
+    cpP2.addEventListener('change', renderCrossplayCheck);
+    renderCrossplayCheck();
+  }
 })();

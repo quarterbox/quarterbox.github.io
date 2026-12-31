@@ -290,10 +290,173 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Unified SH-2 Pool · sim_version 8 (0x07827944)</p>
-            <h2>Who Can Play Online — And How</h2>
-            <p class="section-sub">Every online SH-2 build—Little-Endian and Big-Endian PowerPC alike—joins one zero-relay peer-to-peer rollback pool. Every match runs directly peer to peer; the lobby handles matchmaking and NAT/WebRTC signaling only.</p>
+            <h2>Who Can Play Online With Who — And How</h2>
+            <p class="section-sub">Check any two devices below, or scan the compatibility grid. Every online SH-2 build—Little-Endian and Big-Endian PowerPC alike—plays peer to peer with zero match relay servers.</p>
           </div>
           <a href="https://quarterbox.duckdns.org/play/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Launch Browser /play/</a>
+        </div>
+
+        <div class="pair-checker" aria-label="Cross-play compatibility checker">
+          <div class="pair-checker-head">
+            <h3>Can We Play Together?</h3>
+            <p>Pick any two platforms to see if they match and which connection methods work.</p>
+          </div>
+          <div class="pair-controls">
+            <div class="pair-field">
+              <label for="crossplay-p1">Player 1 Device</label>
+              <select id="crossplay-p1" class="pair-select">
+                <optgroup label="Desktop &amp; Browser">
+                  <option value="win">Windows (x64 / ARM64)</option>
+                  <option value="macos">macOS (Universal)</option>
+                  <option value="linux">Linux / Steam Deck</option>
+                  <option value="browser">Browser WebAssembly (/play/)</option>
+                </optgroup>
+                <optgroup label="Mobile, TV, Handhelds &amp; FPGA">
+                  <option value="android">Android (Shield TV, TVs, Phones)</option>
+                  <option value="portmaster">PortMaster (ArkOS / muOS / KNULLI / ROCKNIX)</option>
+                  <option value="batocera">Batocera / Raspberry Pi 4</option>
+                  <option value="webos">LG webOS OLED Smart TV</option>
+                  <option value="mister">MiSTer FPGA (DE10 / DE25)</option>
+                </optgroup>
+                <optgroup label="Online Consoles (7)">
+                  <option value="switch">Nintendo Switch (NRO)</option>
+                  <option value="ps4">PlayStation 4 / PS5 (PKG)</option>
+                  <option value="xbox-series">Xbox Series X|S (Dev Mode MSIX)</option>
+                  <option value="wiiu" selected>Nintendo Wii U (WUHB / BE)</option>
+                  <option value="vita">PlayStation Vita (VPK)</option>
+                  <option value="ps3">PlayStation 3 (PKG / BE)</option>
+                  <option value="xbox360">Xbox 360 (XeLL ELF / BE)</option>
+                </optgroup>
+                <optgroup label="Separate Netplay Pool">
+                  <option value="retroarch">RetroArch (cps3_sh2_libretro)</option>
+                </optgroup>
+                <optgroup label="Offline Local Consoles (No Online)">
+                  <option value="wii">Nintendo Wii / GameCube</option>
+                  <option value="3ds">Nintendo 3DS</option>
+                  <option value="psp">PlayStation Portable (PSP)</option>
+                  <option value="ps2">PlayStation 2</option>
+                  <option value="xbox-og">Original Xbox</option>
+                  <option value="dreamcast">Sega Dreamcast</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="pair-vs" aria-hidden="true">VS</div>
+
+            <div class="pair-field">
+              <label for="crossplay-p2">Player 2 Device</label>
+              <select id="crossplay-p2" class="pair-select">
+                <optgroup label="Desktop &amp; Browser">
+                  <option value="win">Windows (x64 / ARM64)</option>
+                  <option value="macos">macOS (Universal)</option>
+                  <option value="linux">Linux / Steam Deck</option>
+                  <option value="browser" selected>Browser WebAssembly (/play/)</option>
+                </optgroup>
+                <optgroup label="Mobile, TV, Handhelds &amp; FPGA">
+                  <option value="android">Android (Shield TV, TVs, Phones)</option>
+                  <option value="portmaster">PortMaster (ArkOS / muOS / KNULLI / ROCKNIX)</option>
+                  <option value="batocera">Batocera / Raspberry Pi 4</option>
+                  <option value="webos">LG webOS OLED Smart TV</option>
+                  <option value="mister">MiSTer FPGA (DE10 / DE25)</option>
+                </optgroup>
+                <optgroup label="Online Consoles (7)">
+                  <option value="switch">Nintendo Switch (NRO)</option>
+                  <option value="ps4">PlayStation 4 / PS5 (PKG)</option>
+                  <option value="xbox-series">Xbox Series X|S (Dev Mode MSIX)</option>
+                  <option value="wiiu">Nintendo Wii U (WUHB / BE)</option>
+                  <option value="vita">PlayStation Vita (VPK)</option>
+                  <option value="ps3">PlayStation 3 (PKG / BE)</option>
+                  <option value="xbox360">Xbox 360 (XeLL ELF / BE)</option>
+                </optgroup>
+                <optgroup label="Separate Netplay Pool">
+                  <option value="retroarch">RetroArch (cps3_sh2_libretro)</option>
+                </optgroup>
+                <optgroup label="Offline Local Consoles (No Online)">
+                  <option value="wii">Nintendo Wii / GameCube</option>
+                  <option value="3ds">Nintendo 3DS</option>
+                  <option value="psp">PlayStation Portable (PSP)</option>
+                  <option value="ps2">PlayStation 2</option>
+                  <option value="xbox-og">Original Xbox</option>
+                  <option value="dreamcast">Sega Dreamcast</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <div id="crossplay-verdict" class="pair-verdict is-yes" role="status" aria-live="polite">
+            <div class="pair-verdict-top">
+              <span class="badge badge-green">Yes · Cross-Play Supported</span>
+              <span class="pair-verdict-title">Nintendo Wii U (BE) ↔ Browser WebAssembly (/play/)</span>
+            </div>
+            <div class="net-pills">
+              <span class="net-pill net-pill-lobby">Lobby TLS 1.3 / HTTPS</span>
+              <span class="net-pill net-pill-rtc">WebRTC DataChannel</span>
+            </div>
+            <p class="pair-verdict-body">Both join the unified LE+BE <code>sim_version 8</code> (<code>0x07827944</code>) pool over direct peer-to-peer WebRTC.</p>
+            <p class="pair-verdict-steps"><strong>How to connect:</strong> Open <strong>Lobby</strong> (or set <code>mode=lobby</code> in <code>netplay.ini</code>) on Wii U, and click <strong>Go Online</strong> at <code>quarterbox.duckdns.org/play/</code> in the browser.</p>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="matrix-table-caption" class="table-wrapper">
+          <table class="data-table matrix-table">
+            <caption id="matrix-table-caption">Pairwise Online Cross-Play Matrix — Who Can Play With Who (Row × Column)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your Device \ Opponent</th>
+                <th scope="col">Desktop, Mobile, TV &amp; Handhelds</th>
+                <th scope="col">7 Online Consoles</th>
+                <th scope="col">Browser <code>/play/</code></th>
+                <th scope="col">MiSTer FPGA</th>
+                <th scope="col">RetroArch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-mx-row="sdl">
+                <th scope="row">Desktop, Mobile, TV &amp; Handhelds<span class="mx-group-sub">Win · macOS · Linux/Deck · Android · PortMaster · Pi 4 · webOS</span></th>
+                <td data-label="vs. Desktop/Mobile/TV" data-mx-col="sdl" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby · UDP / C3- · LAN</span></td>
+                <td data-label="vs. 7 Online Consoles" data-mx-col="console" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby · UDP / C3- · LAN</span></td>
+                <td data-label="vs. Browser /play/" data-mx-col="browser" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby + WebRTC</span></td>
+                <td data-label="vs. MiSTer FPGA" data-mx-col="mister" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby · Direct UDP</span></td>
+                <td data-label="vs. RetroArch" data-mx-col="retroarch" class="mx-no"><span class="mx-badge"><span aria-hidden="true">✕</span> No</span><span class="mx-sub">Separate pool</span></td>
+              </tr>
+              <tr data-mx-row="console">
+                <th scope="row">7 Online Consoles (LE &amp; BE)<span class="mx-group-sub">Switch · PS4/PS5 · Xbox Series · Wii U · Vita · PS3 · Xbox 360</span></th>
+                <td data-label="vs. Desktop/Mobile/TV" data-mx-col="sdl" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby · UDP / C3- · LAN</span></td>
+                <td data-label="vs. 7 Online Consoles" data-mx-col="console" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby · UDP / C3- · LAN</span></td>
+                <td data-label="vs. Browser /play/" data-mx-col="browser" class="mx-yes mx-active"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby + WebRTC</span></td>
+                <td data-label="vs. MiSTer FPGA" data-mx-col="mister" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby · Direct UDP</span></td>
+                <td data-label="vs. RetroArch" data-mx-col="retroarch" class="mx-no"><span class="mx-badge"><span aria-hidden="true">✕</span> No</span><span class="mx-sub">Separate pool</span></td>
+              </tr>
+              <tr data-mx-row="browser">
+                <th scope="row">Browser WebAssembly (<code>/play/</code>)<span class="mx-group-sub">Chrome · Edge · Firefox · Safari</span></th>
+                <td data-label="vs. Desktop/Mobile/TV" data-mx-col="sdl" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby + WebRTC</span></td>
+                <td data-label="vs. 7 Online Consoles" data-mx-col="console" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby + WebRTC</span></td>
+                <td data-label="vs. Browser /play/" data-mx-col="browser" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby + WebRTC</span></td>
+                <td data-label="vs. MiSTer FPGA" data-mx-col="mister" class="mx-no"><span class="mx-badge"><span aria-hidden="true">✕</span> No</span><span class="mx-sub">No WebRTC on MiSTer</span></td>
+                <td data-label="vs. RetroArch" data-mx-col="retroarch" class="mx-no"><span class="mx-badge"><span aria-hidden="true">✕</span> No</span><span class="mx-sub">Separate pool</span></td>
+              </tr>
+              <tr data-mx-row="mister">
+                <th scope="row">MiSTer FPGA<span class="mx-group-sub">DE10-Nano · DE25-Nano (MiSTerX)</span></th>
+                <td data-label="vs. Desktop/Mobile/TV" data-mx-col="sdl" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby · Direct UDP</span></td>
+                <td data-label="vs. 7 Online Consoles" data-mx-col="console" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby · Direct UDP</span></td>
+                <td data-label="vs. Browser /play/" data-mx-col="browser" class="mx-no"><span class="mx-badge"><span aria-hidden="true">✕</span> No</span><span class="mx-sub">UDP-only (no WebRTC)</span></td>
+                <td data-label="vs. MiSTer FPGA" data-mx-col="mister" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">Lobby · Direct UDP</span></td>
+                <td data-label="vs. RetroArch" data-mx-col="retroarch" class="mx-no"><span class="mx-badge"><span aria-hidden="true">✕</span> No</span><span class="mx-sub">Separate pool</span></td>
+              </tr>
+              <tr data-mx-row="retroarch">
+                <th scope="row">RetroArch (Libretro)<span class="mx-group-sub"><code>cps3_sh2_libretro</code> on any OS</span></th>
+                <td data-label="vs. Desktop/Mobile/TV" data-mx-col="sdl" class="mx-no"><span class="mx-badge"><span aria-hidden="true">✕</span> No</span><span class="mx-sub">Separate pool</span></td>
+                <td data-label="vs. 7 Online Consoles" data-mx-col="console" class="mx-no"><span class="mx-badge"><span aria-hidden="true">✕</span> No</span><span class="mx-sub">Separate pool</span></td>
+                <td data-label="vs. Browser /play/" data-mx-col="browser" class="mx-no"><span class="mx-badge"><span aria-hidden="true">✕</span> No</span><span class="mx-sub">Separate pool</span></td>
+                <td data-label="vs. MiSTer FPGA" data-mx-col="mister" class="mx-no"><span class="mx-badge"><span aria-hidden="true">✕</span> No</span><span class="mx-sub">Separate pool</span></td>
+                <td data-label="vs. RetroArch" data-mx-col="retroarch" class="mx-yes"><span class="mx-badge"><span aria-hidden="true">✓</span> Yes</span><span class="mx-sub">RetroArch Netplay</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="offline-strip">
+          <strong>Offline Local 1P/2P Only (No Online):</strong> Nintendo Wii / GameCube, Nintendo 3DS, PlayStation Portable, PlayStation 2, Original Xbox, and Sega Dreamcast run clean-room SH-2 at 60 Hz locally, but 16 to 88 MB total RAM cannot hold the ~23 MiB 16-slot online rollback ring.
         </div>
 
         <div class="connect-modes">
@@ -313,12 +476,11 @@
 
         <div tabindex="0" role="region" aria-labelledby="crossplay-table-caption" class="table-wrapper">
           <table class="data-table">
-            <caption id="crossplay-table-caption">Online cross-play compatibility, transports, and connection methods by platform</caption>
+            <caption id="crossplay-table-caption">How To Connect On Each Online Device</caption>
             <thead>
               <tr>
                 <th scope="col">Platform</th>
                 <th scope="col">Transports</th>
-                <th scope="col">Cross-Play Pool</th>
                 <th scope="col">How To Connect</th>
                 <th scope="col">Notes</th>
               </tr>
@@ -334,7 +496,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (All)</td>
                 <td data-label="How To Connect">Hold <kbd>Select</kbd>+<kbd>Start</kbd> (or <kbd>5</kbd>+<kbd>1</kbd>) &gt; <strong>Online</strong>, or <code>--netplay-host</code> / <code>--netplay-join</code></td>
                 <td data-label="Notes">Win x64/ARM64, macOS, Linux/Steam Deck; depth-8, UPnP/PCP, spectators, co-op lab</td>
               </tr>
@@ -346,7 +507,6 @@
                     <span class="net-pill net-pill-rtc">WebRTC</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (All WebRTC)*</td>
                 <td data-label="How To Connect">Open <code>quarterbox.duckdns.org/play/</code>, drop ROM or Steam <code>.mbundle</code>, click <strong>Go Online</strong></td>
                 <td data-label="Notes">Zero install (318 KiB gzip), Browser ↔ Desktop / Mobile / TV / 7 Consoles, spectators</td>
               </tr>
@@ -360,7 +520,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (All)</td>
                 <td data-label="How To Connect">TV Remote <kbd>Back</kbd>/<kbd>Menu</kbd> or hold <kbd>Select</kbd>+<kbd>Start</kbd> &gt; <strong>Online</strong></td>
                 <td data-label="Notes">Depth-8 ARM64 JIT (184.1 FPS on Shield), touch overlay on phones/tablets</td>
               </tr>
@@ -374,7 +533,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (All)</td>
                 <td data-label="How To Connect">Hold <kbd>Select</kbd>+<kbd>Start</kbd> &gt; <strong>Online</strong> (Lobby, LAN, or Direct <code>C3-</code>)</td>
                 <td data-label="Notes">ArkOS / muOS / KNULLI / ROCKNIX; dual-arch ARM64/ARM32 with bundled SDL3</td>
               </tr>
@@ -388,7 +546,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (All)</td>
                 <td data-label="How To Connect">Hold <kbd>Select</kbd>+<kbd>Start</kbd> &gt; <strong>Online</strong> (Lobby, LAN, or Direct <code>C3-</code>)</td>
                 <td data-label="Notes">Depth-8 ARM64 JIT (165.0 FPS on Pi 4), 1080p HD or 240p CRT</td>
               </tr>
@@ -402,7 +559,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (All)</td>
                 <td data-label="How To Connect">Hold <kbd>Select</kbd>+<kbd>Start</kbd> &gt; <strong>Online</strong> (Lobby, LAN, or Direct <code>C3-</code>)</td>
                 <td data-label="Notes">Depth-8 ARM32 JIT (84.8 FPS), 7,286f LAN lobby match verified on real TV</td>
               </tr>
@@ -414,9 +570,8 @@
                     <span class="net-pill net-pill-udp">P2P UDP / Hard-NAT</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (UDP/Lobby)*</td>
                 <td data-label="How To Connect">Pause menu &gt; <strong>Online</strong> (lobby build), or <code>--netplay-host</code> / <code>--netplay-join IP:PORT</code></td>
-                <td data-label="Notes">Matches all UDP/Lobby peers (no WebRTC Browser link); 598f cross-play vs PC verified</td>
+                <td data-label="Notes">UDP/Lobby only (no WebRTC Browser link); 598f cross-play vs PC verified</td>
               </tr>
               <tr>
                 <th scope="row">Nintendo Switch (<code>NRO</code>)</th>
@@ -428,7 +583,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (All)</td>
                 <td data-label="How To Connect">Pause menu &gt; <strong>Lobby</strong> or <strong>Netplay</strong> (on-screen <code>swkbd</code> keypad), or <code>netplay.ini</code></td>
                 <td data-label="Notes"><code>bsd:u</code> sockets, depth-8 ARM64 JIT, supports <code>mode=lobby</code> auto-launch</td>
               </tr>
@@ -442,7 +596,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (All)</td>
                 <td data-label="How To Connect">Pause menu (<kbd>View</kbd>+<kbd>Menu</kbd>) &gt; <strong>Lobby</strong> or <strong>Netplay</strong>, or <code>netplay.ini</code></td>
                 <td data-label="Notes"><code>ws2_32</code> + x86-64 JIT, depth-8 rollback, 4K/1080p Direct3D 11</td>
               </tr>
@@ -456,7 +609,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (All)</td>
                 <td data-label="How To Connect">Pause menu &gt; <strong>Lobby</strong> or <strong>Netplay</strong>, or <code>netplay.ini</code> (<code>mode=lobby</code> / <code>lan</code> / <code>stun_join</code>)</td>
                 <td data-label="Notes"><code>libSceNet</code> + x64 JIT, depth-8; 300f cross-play vs PC + TLS 1.3 in shadPS4</td>
               </tr>
@@ -470,7 +622,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (BE ↔ LE)</td>
                 <td data-label="How To Connect">Pause menu &gt; <strong>Lobby</strong> or <strong>Netplay</strong>, or <code>netplay.ini</code> (<code>mode=lobby</code>)</td>
                 <td data-label="Notes"><code>nsysnet</code> + PPC32 BE JIT, depth-8; 300f BE↔LE cross-play + TLS 1.3 in Cemu</td>
               </tr>
@@ -484,7 +635,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (All)</td>
                 <td data-label="How To Connect">Pause menu &gt; <strong>Lobby</strong> or <strong>Netplay</strong>, or <code>ux0:data/cps3/netplay.ini</code></td>
                 <td data-label="Notes"><code>SceNet</code> + ARM32 JIT, depth-4 default (up to 14 via ini); verified in Vita3K</td>
               </tr>
@@ -498,7 +648,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (BE ↔ LE)</td>
                 <td data-label="How To Connect">Pause menu &gt; <strong>Lobby</strong> or <strong>Netplay</strong>, or <code>USRDIR/data/netplay.ini</code></td>
                 <td data-label="Notes">PSL1GHT <code>libnet</code>, depth-4 default (up to 14 via ini); 300f BE↔LE + TLS 1.3 in RPCS3</td>
               </tr>
@@ -512,7 +661,6 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">Unified SH-2 (BE ↔ LE)</td>
                 <td data-label="How To Connect">Pause menu &gt; <strong>Lobby</strong> or <strong>Netplay</strong>, or USB/HDD <code>netplay.ini</code> (<code>mode=lobby</code>)</td>
                 <td data-label="Notes">Bare-metal XeLL <code>lwIP</code> Ethernet + PPC32 BE JIT, depth-8 rollback</td>
               </tr>
@@ -523,15 +671,12 @@
                     <span class="net-pill net-pill-muted">RetroArch Netplay</span>
                   </span>
                 </td>
-                <td data-label="Cross-Play Pool">RetroArch Only</td>
                 <td data-label="How To Connect">RetroArch menu &gt; <strong>Netplay</strong> (Host / Join)</td>
                 <td data-label="Notes">Uses RetroArch's own savestate/rollback protocol; separate from <code>0x07827944</code></td>
               </tr>
             </tbody>
           </table>
         </div>
-
-        <p class="perf-note">*Browser <code>/play/</code> uses WebRTC DataChannels, so it cross-plays with Desktop, Android, PortMaster, Batocera, webOS, and all 7 online consoles, but not UDP-only MiSTer FPGA builds. Offline consoles (Wii / GameCube, 3DS, PSP, PS2, Original Xbox, and Dreamcast) run clean-room SH-2 at 60 Hz locally but stay offline-only because 16 to 88 MB total RAM cannot hold the ~23 MiB 16-slot online rollback ring.</p>
       </div>
     </section>
   </main>
