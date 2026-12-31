@@ -289,41 +289,65 @@
   if (primaryBtn || platformCards.length) {
     const RELEASE_ORIGIN = 'https://github.com/quarterbox/quarterbox.github.io/releases/download/';
     const OS_INFO = {
-      windows: { platform: 'windows-x86_64', cta: 'Download for Windows' },
-      macos: { platform: 'macos-universal', cta: 'Download for macOS' },
-      'linux-x64': { platform: 'linux-x86_64', cta: 'Download for Linux' },
-      'linux-arm64': { platform: 'linux-arm64', cta: 'Download for ARM64' }
+      windows: { platform: 'windows-x86_64', cta: 'Download for Windows', origBadge: 'x86_64 · ZIP' },
+      'windows-arm64': { platform: 'windows-arm64', cta: 'Download for Windows ARM64', origBadge: 'ARM64 · ZIP' },
+      macos: { platform: 'macos-universal', cta: 'Download for macOS', origBadge: 'Universal · ZIP' },
+      'linux-x64': { platform: 'linux-x86_64', cta: 'Download for Linux', origBadge: 'x86_64 · ZIP' },
+      'linux-arm64': { platform: 'linux-arm64', cta: 'Download for ARM64', origBadge: 'ARM64 · ZIP' }
     };
 
     const ua = (navigator.userAgent || '').toLowerCase();
     const navPlat = (navigator.platform || '').toLowerCase();
     let detectedOs = null;
     if (ua.includes('win') || navPlat.includes('win')) {
-      detectedOs = 'windows';
+      detectedOs = (ua.includes('arm64') || ua.includes('aarch64') || ua.includes('woa')) ? 'windows-arm64' : 'windows';
     } else if (ua.includes('mac') || navPlat.includes('mac')) {
       detectedOs = 'macos';
     } else if (ua.includes('linux')) {
       detectedOs = (ua.includes('aarch64') || ua.includes('arm64')) ? 'linux-arm64' : 'linux-x64';
     }
 
-    if (detectedOs && OS_INFO[detectedOs]) {
-      const card = document.querySelector('.dl-card[data-os="' + detectedOs + '"]');
-      if (card) {
-        card.classList.add('recommended');
+    let manifestByPlatform = null;
+
+    function applyRecommendedOs(osKey) {
+      document.querySelectorAll('.dl-card[data-os]').forEach((card) => {
+        const key = card.getAttribute('data-os');
+        const active = key === osKey;
+        card.classList.toggle('recommended', active);
         const badge = card.querySelector('[data-badge]');
-        if (badge) {
-          badge.className = 'badge badge-gold';
-          badge.textContent = 'Recommended';
+        if (badge && OS_INFO[key]) {
+          badge.className = active ? 'badge badge-gold' : 'badge badge-muted';
+          badge.textContent = active ? 'Recommended' : OS_INFO[key].origBadge;
         }
         const btn = card.querySelector('.download-link');
         if (btn) {
-          btn.classList.remove('btn-secondary');
-          btn.classList.add('btn-primary');
+          btn.classList.toggle('btn-primary', active);
+          btn.classList.toggle('btn-secondary', !active);
+        }
+      });
+      if (osKey && OS_INFO[osKey]) {
+        if (primaryLabel) primaryLabel.textContent = OS_INFO[osKey].cta;
+        if (primaryBtn && manifestByPlatform) {
+          const hit = manifestByPlatform.get(OS_INFO[osKey].platform);
+          if (hit) primaryBtn.setAttribute('href', hit.url);
         }
       }
-      if (primaryLabel) {
-        primaryLabel.textContent = OS_INFO[detectedOs].cta;
-      }
+    }
+
+    if (detectedOs && OS_INFO[detectedOs]) {
+      applyRecommendedOs(detectedOs);
+    }
+    if (detectedOs === 'windows' && navigator.userAgentData &&
+        typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+      navigator.userAgentData.getHighEntropyValues(['architecture'])
+        .then((hints) => {
+          if (hints && typeof hints.architecture === 'string' &&
+              hints.architecture.toLowerCase().startsWith('arm')) {
+            detectedOs = 'windows-arm64';
+            applyRecommendedOs(detectedOs);
+          }
+        })
+        .catch(() => {});
     }
 
     function formatMB(bytes) {
@@ -333,12 +357,15 @@
 
     const PLATFORM_LABELS = {
       'windows-x86_64': 'Windows',
+      'windows-arm64': 'Windows ARM64',
       'macos-universal': 'macOS',
       'linux-x86_64': 'Linux x64',
       'linux-arm64': 'ARM64',
       'android-arm64-v8a': 'Android APK',
+      'portmaster-arm': 'PortMaster ZIP',
       'batocera-arm64': 'Batocera',
       'webos-arm': 'webOS IPK',
+      'mister-arm': 'MiSTer FPGA',
       'libretro': 'Libretro',
       'switch-arm64': 'Switch NRO',
       'ps3-ppc64': 'PS3 PKG',
@@ -373,6 +400,7 @@
           }
         }
         if (byPlatform.size === 0) return;
+        manifestByPlatform = byPlatform;
 
         platformCards.forEach((card) => {
           const plat = card.getAttribute('data-platform');

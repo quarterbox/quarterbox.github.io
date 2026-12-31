@@ -166,7 +166,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="perf-note">Cabinet speed is 59.599491 Hz (16.779 ms/frame). Every verified device stays above full speed even under worst-case continuous 8-frame rollback. Console SH-2 targets: Nintendo Switch ARM64 JIT holds 1.71 to 2.31 ms emu (plus Classic NG/2I stages) in Ryujinx; Wii U PPC32 BE JIT holds 3.64 ms avg work (720p TV + GamePad touch move-list) in Cemu; Nintendo 3DS ARMv6K JIT + PICA200 holds 4.47 ms p50 fight work in Azahar; PS2 MIPS R5900 JIT + HW GS + SPU2 holds 10.78 ms p50 fight work in PCSX2; PSP Allegrex MIPS32 JIT + GE, PS Vita VM-domain ARM32 JIT, PS3 Cell PPE, Wii/GC GX, Original Xbox x86-32 JIT, Dreamcast SH-4 JIT, and MiSTer static ARM32 JIT (3.6 MB ELF) all run clean-room SH-2.</p>
+              <p class="perf-note">Cabinet speed is 59.599491 Hz (16.779 ms/frame). Every verified device stays above full speed even under worst-case continuous 8-frame rollback. Console &amp; FPGA SH-2 targets: Nintendo Switch ARM64 JIT holds 1.71 to 2.31 ms emu (plus Classic NG/2I stages) in Ryujinx; Wii U PPC32 BE JIT holds 3.64 ms avg work in Cemu; Nintendo 3DS ARMv6K JIT + PICA200 holds 4.47 ms p50 fight work in Azahar; Original Xbox x86-32 JIT locks 59.599491 Hz at 5.27 ms avg (4.91 ms p50, 2.44 ms JIT CPU) in xemu; PS2 MIPS R5900 JIT + HW GS + async SPU2 holds 58.8 to 60.1 fps (9.41 ms avg, 9.62 ms p50, 0 misses) in PCSX2; PSP Allegrex MIPS32 JIT + GE, PS Vita VM-domain ARM32 JIT, PS3 Cell PPE, Wii/GC GX, Dreamcast SH-4 JIT, PortMaster (aarch64/armhf), and MiSTer DE10-Nano (3.6 MB ARM32) &amp; DE25-Nano (4.6 MB ARM64, 598f cross-play vs PC, 0 desyncs) all run clean-room SH-2.</p>
             </div>
           </div>
 

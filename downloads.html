@@ -83,8 +83,15 @@
           <article class="dl-card" data-os="windows" data-platform="windows-x86_64">
             <span class="badge badge-muted" data-badge>x86_64 · ZIP</span>
             <h3>Windows</h3>
-            <p class="dl-card-meta">Windows 10/11 with <code>SDL3.dll</code> bundled. Steam auto-detect, VRR fullscreen, and Spout2.</p>
+            <p class="dl-card-meta">Windows 10/11 x64 with <code>SDL3.dll</code> bundled. Steam auto-detect, VRR fullscreen, and Spout2.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Windows)</a>
+          </article>
+
+          <article class="dl-card" data-os="windows-arm64" data-platform="windows-arm64">
+            <span class="badge badge-muted" data-badge>ARM64 · ZIP</span>
+            <h3>Windows ARM64</h3>
+            <p class="dl-card-meta">Native Snapdragon / Windows 11 ARM64 build with SH-2 ARM64 JIT and official ARM64 <code>SDL3.dll</code> bundled.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Windows ARM64)</a>
           </article>
 
           <article class="dl-card" data-os="macos" data-platform="macos-universal">
@@ -121,33 +128,47 @@
         </article>
 
         <div class="device-heading">
-          <h3>TV, Living Room &amp; Libretro</h3>
+          <h3>TV, Handhelds, FPGA &amp; Libretro</h3>
         </div>
 
-        <div class="device-grid">
+        <div class="device-grid device-grid-3">
           <article class="device-card" data-platform="android-arm64-v8a">
-            <span class="badge badge-muted">ARM64 · APK</span>
-            <h3>Android TV / Shield Pro</h3>
-            <p>SH-2 ARM64 JIT with 4K 60 Hz and 1080p 120 Hz frame tweening, TV remote menu, and USB stick plug-and-play.</p>
+            <span class="badge badge-green">SH-2 ARM64 JIT · APK</span>
+            <h3>Android TV, Shield &amp; Handhelds</h3>
+            <p>3.23 MiB clean-room SH-2 APK with 4K 60 Hz and 1080p 120 Hz frame tweening, TV remote menu, USB plug-and-play, and online rollback.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Android APK)</a>
           </article>
 
+          <article class="device-card" data-platform="portmaster-arm">
+            <span class="badge badge-green">SH-2 ARM64/ARM32 · ZIP</span>
+            <h3>PortMaster (Linux Handhelds)</h3>
+            <p>Self-contained dual-arch SH-2 package with bundled SDL3 (glibc 2.28) for ArkOS, muOS, KNULLI, ROCKNIX, and AmberELEC. Full SH-2 cross-play.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PortMaster ZIP)</a>
+          </article>
+
           <article class="device-card" data-platform="batocera-arm64">
-            <span class="badge badge-muted">ARM64 · ZIP</span>
+            <span class="badge badge-green">SH-2 ARM64 JIT · ZIP</span>
             <h3>Batocera / Pi 4</h3>
-            <p>SH-2 ARM64 JIT verified on Raspberry Pi 4 at 1080p 60 Hz and native 240p SCART/CRT.</p>
+            <p>SH-2 ARM64 JIT verified on Raspberry Pi 4 at 1080p 60 Hz, native 240p SCART/CRT, and online rollback.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Batocera)</a>
           </article>
 
           <article class="device-card" data-platform="webos-arm">
-            <span class="badge badge-muted">ARM32 · IPK</span>
+            <span class="badge badge-green">SH-2 ARM32 JIT · IPK</span>
             <h3>LG webOS Smart TV</h3>
             <p>SH-2 ARM32 JIT package for rooted LG webOS 6+ OLED TVs with LAN and online rollback.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (webOS IPK)</a>
           </article>
 
+          <article class="device-card" data-platform="mister-arm">
+            <span class="badge badge-green">SH-2 ARM32/ARM64 · FPGA</span>
+            <h3>MiSTer FPGA (DE10 &amp; DE25)</h3>
+            <p>Static SH-2 hosts for DE10-Nano (3.6 MB ARM32, 240p RGB/Y-C CRT) and DE25-Nano MiSTerX (4.6 MB ARM64, ALSA, 3×/4× fbdev) with Hard-NAT UDP rollback.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (MiSTer FPGA)</a>
+          </article>
+
           <article class="device-card" data-platform="libretro">
-            <span class="badge badge-muted">Core · Multi-OS</span>
+            <span class="badge badge-cyan">SH-2 Core · Multi-OS</span>
             <h3>RetroArch (Libretro)</h3>
             <p>Drop-in <code>cps3_sh2_libretro</code> core with classic stages, palettes, and 8-slot run-ahead.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Libretro)</a>
@@ -211,14 +232,14 @@
           <article class="device-card" data-platform="ps2-mips">
             <span class="badge badge-green">SH-2 MIPS R5900 JIT · ISO</span>
             <h3>PlayStation 2</h3>
-            <p>Clean-room SH-2 MIPS R5900 JIT ISO with hardware GS tile renderer (10.78 ms p50 fight in PCSX2), SPU2 16-voice audio offload, 4x DVD streaming, and 2P pads.</p>
+            <p>Clean-room SH-2 MIPS R5900 JIT ISO holding 58.8 to 60.1 fps in PCSX2 (9.41 ms avg, 0 misses) with 24-slot GS CLUTs, async SPU2 16-voice audio, 4x DVD streaming, and 2P pads.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PS2 ISO)</a>
           </article>
 
           <article class="device-card" data-platform="xbox-x86">
             <span class="badge badge-green">SH-2 x86 JIT · XBE</span>
             <h3>Original Xbox</h3>
-            <p>Clean-room SH-2 nxdk build with 32-bit x86 JIT, 640×480 pbkit NV2A scanout, 16 MB GFX cache, 48 kHz audio, one-time E:\ HDD staging, and 2P controllers.</p>
+            <p>Clean-room SH-2 nxdk build locked at 59.599491 Hz in xemu (5.27 ms avg fight) with x86-32 JIT, SSE1 RGB565 NV2A double-buffering, 16 MB cache, E:\ HDD staging, and 2P controllers.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Xbox XBE)</a>
           </article>
 
@@ -240,11 +261,6 @@
             <h3>Xbox Series X|S</h3>
             <p>64-bit Xbox Dev Mode target with AOT C17 core and plug-and-play arcade stick support.</p>
           </article>
-        </div>
-
-        <div class="roadmap-bar">
-          <div><strong>MiSTer FPGA (DE10-Nano):</strong> Clean-room SH-2 ARM32 JIT (3.6 MB static ELF, 240p RGB / Y-C CRT, Hard-NAT UDP rollback).</div>
-          <span class="badge badge-green">SH-2 FPGA</span>
         </div>
 
         <div class="rom-notice">
