@@ -162,7 +162,7 @@
           <article class="device-card" data-platform="switch-arm64">
             <span class="badge badge-green">SH-2 ARM64 JIT · NRO</span>
             <h3>Nintendo Switch</h3>
-            <p>Clean-room SH-2 NRO with ARM64 JIT verified at 60 fps in Ryujinx, native 59.599491 Hz pacing toggle, SD-card ROM loading, and 2P controllers.</p>
+            <p>Clean-room SH-2 NRO with ARM64 JIT, Classic NG/2I stages, dynamic 720p/1080p 4:3 scaling, 59.599491 Hz pacing, and 2P controllers.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Switch NRO)</a>
           </article>
 
@@ -180,31 +180,52 @@
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Vita VPK)</a>
           </article>
 
-          <article class="device-card" data-platform="xbox-x86">
-            <span class="badge badge-green">SH-2 x86 JIT · XBE</span>
-            <h3>Original Xbox</h3>
-            <p>Clean-room SH-2 nxdk build with 32-bit x86 JIT, 640×480 pbkit NV2A double-buffered output, 48 kHz audio, one-time E:\ HDD cache staging, and 2P controllers.</p>
-            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Xbox XBE)</a>
+          <article class="device-card" data-platform="wiiu-ppc32">
+            <span class="badge badge-green">SH-2 PPC32 JIT · WUHB</span>
+            <h3>Nintendo Wii U</h3>
+            <p>Clean-room SH-2 Aroma .wuhb/.rpx running 59.599491 Hz in Cemu (3.64 ms avg) with 720p TV + GamePad touch move-list, Off-TV play, and Classic NG/2I stages.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Wii U WUHB)</a>
           </article>
 
-          <article class="device-card" data-platform="psp-mips">
-            <span class="badge badge-cyan">MIPS GE · EBOOT</span>
+          <article class="device-card" data-platform="wii-ppc32">
+            <span class="badge badge-green">SH-2 PPC32 JIT · DOL</span>
+            <h3>Nintendo Wii / GameCube</h3>
+            <p>Clean-room SH-2 libogc .dol with PPC32 big-endian JIT, hardware GX CI8 tile rendering, 59.599491 Hz pacing, and 2P controllers.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Wii / GC DOL)</a>
+          </article>
+
+          <article class="device-card" data-platform="3ds-armv6">
+            <span class="badge badge-green">SH-2 ARMv6K JIT · 3DSX/CIA</span>
+            <h3>Nintendo 3DS</h3>
+            <p>Clean-room SH-2 .3dsx/.cia with ARMv6K JIT and PICA200 hardware rendering (4.47 ms p50 fight in Azahar), bottom-screen move-list, and 59.599491 Hz pacing.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (3DS 3DSX/CIA)</a>
+          </article>
+
+          <article class="device-card" data-platform="psp-mips32">
+            <span class="badge badge-green">SH-2 MIPS32 JIT · EBOOT</span>
             <h3>PlayStation Portable</h3>
-            <p>ROM-free PSP-2000/3000 64 MB homebrew EBOOT with custom GE hardware tile rendering (5.65 ms/f avg in PPSSPP), 59.599491 Hz pacing, and 44.1 kHz threaded audio.</p>
+            <p>Clean-room SH-2 Allegrex MIPS32 JIT EBOOT with custom GE hardware tile rendering, 59.599491 Hz pacing, and 44.1 kHz threaded audio.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PSP EBOOT)</a>
           </article>
 
           <article class="device-card" data-platform="ps2-mips">
-            <span class="badge badge-cyan">MIPS GS · ISO</span>
+            <span class="badge badge-green">SH-2 MIPS R5900 JIT · ISO</span>
             <h3>PlayStation 2</h3>
-            <p>ROM-free ELF/ISO with hardware Graphics Synthesizer tile renderer (12.86 ms p50 fight in PCSX2), 4x DVD libcdvd streaming, Scratchpad 24 kHz audio, 59.599491 Hz pacing, and 2P pads.</p>
+            <p>Clean-room SH-2 MIPS R5900 JIT ISO with hardware GS tile renderer (10.78 ms p50 fight in PCSX2), SPU2 16-voice audio offload, 4x DVD streaming, and 2P pads.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (PS2 ISO)</a>
           </article>
 
+          <article class="device-card" data-platform="xbox-x86">
+            <span class="badge badge-green">SH-2 x86 JIT · XBE</span>
+            <h3>Original Xbox</h3>
+            <p>Clean-room SH-2 nxdk build with 32-bit x86 JIT, 640×480 pbkit NV2A scanout, 16 MB GFX cache, 48 kHz audio, one-time E:\ HDD staging, and 2P controllers.</p>
+            <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Xbox XBE)</a>
+          </article>
+
           <article class="device-card" data-platform="dreamcast-sh4">
-            <span class="badge badge-cyan">SH-4 PVR2 · CDI</span>
+            <span class="badge badge-green">SH-2 SH-4 JIT · CDI</span>
             <h3>Sega Dreamcast</h3>
-            <p>Open-source KallistiOS SH-4 and PowerVR2 build with 640×480 RGB565 output, paged tile streaming, and Puru-Puru rumble support (experimental).</p>
+            <p>Clean-room SH-2 KallistiOS build with native SH-4 JIT, sparse 8 MB Character RAM, and Puru-Puru rumble support (hardware PVR2 renderer in progress).</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">Download (Dreamcast CDI)</a>
           </article>
 
@@ -222,8 +243,8 @@
         </div>
 
         <div class="roadmap-bar">
-          <div><strong>Also in development:</strong> <strong>MiSTer FPGA</strong> (DE10-Nano 240p RGB / Y-C CRT).</div>
-          <span class="badge badge-muted">FPGA</span>
+          <div><strong>MiSTer FPGA (DE10-Nano):</strong> Clean-room SH-2 ARM32 JIT (3.6 MB static ELF, 240p RGB / Y-C CRT, Hard-NAT UDP rollback).</div>
+          <span class="badge badge-green">SH-2 FPGA</span>
         </div>
 
         <div class="rom-notice">

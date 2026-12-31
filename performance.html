@@ -166,7 +166,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="perf-note">Cabinet speed is 59.599491 Hz (16.779 ms/frame). Every verified device stays above full speed even under worst-case continuous 8-frame rollback. Console targets: Nintendo Switch SH-2 ARM64 JIT holds 1.80 ms/f warm fight work in Ryujinx; PS Vita ships clean-room SH-2 with a VM-domain ARM32 JIT (exact 4:3 726×544 sharp-bilinear); PS3 ships clean-room SH-2 on Cell PPE with 1080p RSX sharp-bilinear scaling; Original Xbox runs clean-room SH-2 via a 32-bit x86 JIT with pbkit NV2A scanout; PSP GE hardware rendering holds 5.65 ms/f avg fight work (2.34 ms GE render) in PPSSPP; PS2 hardware GS rendering holds 59.1 to 59.8 fps attract and 12.86 ms p50 fight work (4.58 ms GS render) in PCSX2.</p>
+              <p class="perf-note">Cabinet speed is 59.599491 Hz (16.779 ms/frame). Every verified device stays above full speed even under worst-case continuous 8-frame rollback. Console SH-2 targets: Nintendo Switch ARM64 JIT holds 1.71 to 2.31 ms emu (plus Classic NG/2I stages) in Ryujinx; Wii U PPC32 BE JIT holds 3.64 ms avg work (720p TV + GamePad touch move-list) in Cemu; Nintendo 3DS ARMv6K JIT + PICA200 holds 4.47 ms p50 fight work in Azahar; PS2 MIPS R5900 JIT + HW GS + SPU2 holds 10.78 ms p50 fight work in PCSX2; PSP Allegrex MIPS32 JIT + GE, PS Vita VM-domain ARM32 JIT, PS3 Cell PPE, Wii/GC GX, Original Xbox x86-32 JIT, Dreamcast SH-4 JIT, and MiSTer static ARM32 JIT (3.6 MB ELF) all run clean-room SH-2.</p>
             </div>
           </div>
 
@@ -262,7 +262,7 @@
         <div class="perf-latency-grid">
           <article class="feature-card">
             <h3>Register-Pinned Multi-Block JITs</h3>
-            <p>All 16 SH-2 registers stay resident in hardware CPU registers on ARM64 and across hot CFG loops on x86-64, x86-32, and ARM32, paired with SIGSEGV hardware fastmem and direct branch chaining.</p>
+            <p>Eight clean-room SH-2 JIT backends (x86-64, x86-32, ARM64, ARM32/ARMv6K, MIPS R5900, Allegrex MIPS32, PPC32 BE, and SH-4) pin hot registers, chain branches directly, and use SIGSEGV fastmem where supported.</p>
           </article>
           <article class="feature-card">
             <h3>Per-Tile Dirty Tracking &amp; DMA Undo</h3>

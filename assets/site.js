@@ -343,9 +343,12 @@
       'switch-arm64': 'Switch NRO',
       'ps3-ppc64': 'PS3 PKG',
       'vita-arm32': 'Vita VPK',
-      'xbox-x86': 'Xbox XBE',
-      'psp-mips': 'PSP EBOOT',
+      'wiiu-ppc32': 'Wii U WUHB',
+      'wii-ppc32': 'Wii / GC DOL',
+      '3ds-armv6': '3DS 3DSX/CIA',
+      'psp-mips32': 'PSP EBOOT',
       'ps2-mips': 'PS2 ISO',
+      'xbox-x86': 'Xbox XBE',
       'dreamcast-sh4': 'Dreamcast CDI'
     };
 
