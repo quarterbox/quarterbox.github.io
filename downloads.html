@@ -77,6 +77,9 @@
         </div>
         <a href="#crossplay" class="btn btn-secondary btn-sm">Online Cross-Play Matrix</a>
       </div>
+      <div class="container">
+        <p class="run-intro">Quarterbox is a young pre-release. Each download below says where it has really been played. If you try one on a device we haven't, or something goes wrong, please <a href="https://github.com/quarterbox/quarterbox.github.io/issues">report it here</a>: your device, what you did, and what happened.</p>
+      </div>
     </section>
 
     <section class="section">
@@ -90,7 +93,7 @@
           <article class="dl-card" data-os="windows" data-platform="windows-x86_64">
             <span class="badge badge-muted" data-badge>x86_64 · ZIP</span>
             <h3>Windows</h3>
-            <p class="dl-card-meta">Windows 10/11 x64 with <code>SDL3.dll</code> bundled. Steam auto-detect, VRR fullscreen, and Spout2.</p>
+            <p class="dl-card-meta"><span class="run-level run-real">Played on real PCs. The full game test suite runs here.</span> Windows 10/11 x64 with <code>SDL3.dll</code> bundled. Steam auto-detect, VRR fullscreen, and Spout2.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -102,7 +105,7 @@
           <article class="dl-card" data-os="windows-arm64" data-platform="windows-arm64">
             <span class="badge badge-muted" data-badge>ARM64 · ZIP</span>
             <h3>Windows ARM64</h3>
-            <p class="dl-card-meta">Native Snapdragon / Windows 11 ARM64 build with SH-2 ARM64 JIT and official ARM64 <code>SDL3.dll</code> bundled.</p>
+            <p class="dl-card-meta"><span class="run-level run-never">Not run on a real ARM64 PC yet.</span> Native Snapdragon / Windows 11 ARM64 build with SH-2 ARM64 JIT and official ARM64 <code>SDL3.dll</code> bundled.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -114,7 +117,7 @@
           <article class="dl-card" data-os="macos" data-platform="macos-universal">
             <span class="badge badge-muted" data-badge>Universal · ZIP</span>
             <h3>macOS</h3>
-            <p class="dl-card-meta">Apple Silicon and Intel universal build with bundled <code>libSDL3.dylib</code>, Syphon feed, and companion <code>.dmg</code>.</p>
+            <p class="dl-card-meta"><span class="run-level run-never">Not played on a Mac yet. It passes automatic tests that run without the game.</span> Apple Silicon and Intel universal build with bundled <code>libSDL3.dylib</code>, Syphon feed, and companion <code>.dmg</code>.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -126,7 +129,7 @@
           <article class="dl-card" data-os="linux-x64" data-platform="linux-x86_64">
             <span class="badge badge-muted" data-badge>x86_64 · ZIP</span>
             <h3>Linux / Steam Deck</h3>
-            <p class="dl-card-meta">Desktop and Steam Deck build with bundled <code>libSDL3.so.0</code>, KMSDRM, and PipeWire feed.</p>
+            <p class="dl-card-meta"><span class="run-level run-real">Played on Linux PCs. Steam Deck not tried yet.</span> Desktop and Steam Deck build with bundled <code>libSDL3.so.0</code>, KMSDRM, and PipeWire feed.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -138,7 +141,7 @@
           <article class="dl-card" data-os="linux-arm64" data-platform="linux-arm64">
             <span class="badge badge-muted" data-badge>ARM64 · ZIP</span>
             <h3>Linux ARM64</h3>
-            <p class="dl-card-meta">ARM64 JIT build with bundled <code>libSDL3.so.0</code> for Raspberry Pi and single-board Linux devices.</p>
+            <p class="dl-card-meta"><span class="run-level run-emu">Tested in an emulator. Not tried on a real board yet; on a Raspberry Pi, use the Batocera build.</span> ARM64 JIT build with bundled <code>libSDL3.so.0</code> for Raspberry Pi and single-board Linux devices.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -150,7 +153,7 @@
           <article class="dl-card dl-card-web" aria-label="Live Browser WebAssembly Player">
             <span class="badge badge-green">Live Now · 318 KiB Gzip</span>
             <h3>Play in Browser (WebAssembly)</h3>
-            <p class="dl-card-meta">Clean-room SH-2 <code>cps3.wasm</code> (<code>sim_version 8</code>) with WebGL2, 48 kHz WebAudio, local OPFS ROM storage, all 15 regions, and WebRTC P2P cross-play. Drop <code>sfiii3nr1.zip</code> or Steam <code>.mbundle</code>.</p>
+            <p class="dl-card-meta"><span class="run-level run-real">Played in Edge on a PC. Phones and Safari not tried yet.</span> SH-2 <code>cps3.wasm</code> (<code>sim_version 8</code>) with WebGL2, 48 kHz WebAudio, local OPFS ROM storage, all 15 regions, and WebRTC P2P cross-play. Drop <code>sfiii3nr1.zip</code> or Steam <code>.mbundle</code>.</p>
             <a class="btn btn-cyan" href="https://quarterbox.duckdns.org/play/" target="_blank" rel="noopener">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -169,7 +172,7 @@
           <article class="device-card" data-platform="android-arm64-v8a">
             <span class="badge badge-green">SH-2 ARM64 JIT · APK</span>
             <h3>Android TV, Shield &amp; Phones</h3>
-            <p>Clean-room SH-2 APK with 4K 60 Hz and 1080p 120 Hz tweening, auto-hiding multi-touch arcade overlay, TV remote menu, and online rollback. Place <code>sfiii3nr1.zip</code> in <code>/sdcard/Android/data/org.cps3.sfiii3/files/assets/</code> (or <code>/sdcard/cps3/</code> or <code>/sdcard/ROMs/mame/</code>).</p>
+            <p><span class="run-level run-real">Played on an Nvidia Shield TV Pro. Phones not tried yet.</span> SH-2 APK with 4K 60 Hz and 1080p 120 Hz tweening, auto-hiding multi-touch arcade overlay, TV remote menu, and online rollback. Place <code>sfiii3nr1.zip</code> in <code>/sdcard/Android/data/org.cps3.sfiii3/files/assets/</code> (or <code>/sdcard/cps3/</code> or <code>/sdcard/ROMs/mame/</code>).</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -181,7 +184,7 @@
           <article class="device-card" data-platform="portmaster-arm">
             <span class="badge badge-green">SH-2 ARM64/ARM32 · ZIP</span>
             <h3>PortMaster (Linux Handhelds)</h3>
-            <p>Self-contained dual-arch SH-2 package with bundled SDL3 (glibc 2.28) for ArkOS, muOS, KNULLI, ROCKNIX, and AmberELEC. Full SH-2 cross-play.</p>
+            <p><span class="run-level run-emu">Tested in an emulator. Not tried on a real handheld yet.</span> Self-contained dual-arch SH-2 package with bundled SDL3 (glibc 2.28) for ArkOS, muOS, KNULLI, ROCKNIX, and AmberELEC. Full SH-2 cross-play.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -193,7 +196,7 @@
           <article class="device-card" data-platform="batocera-arm64">
             <span class="badge badge-green">SH-2 ARM64 JIT · ZIP</span>
             <h3>Batocera / Pi 4</h3>
-            <p>SH-2 ARM64 JIT verified on Raspberry Pi 4 at 1080p 60 Hz, native 240p SCART/CRT, and online rollback.</p>
+            <p><span class="run-level run-real">Played on a Raspberry Pi 4.</span> SH-2 ARM64 JIT verified on Raspberry Pi 4 at 1080p 60 Hz, native 240p SCART/CRT, and online rollback.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -205,7 +208,7 @@
           <article class="device-card" data-platform="webos-arm">
             <span class="badge badge-green">SH-2 ARM32 JIT · IPK</span>
             <h3>LG webOS Smart TV</h3>
-            <p>SH-2 ARM32 JIT package for rooted LG webOS 6+ OLED TVs with LAN and online rollback. Place <code>sfiii3nr1.zip</code> in <code>/media/developer/cps3/assets/</code> (or a USB drive's <code>cps3/assets/</code> folder).</p>
+            <p><span class="run-level run-real">Played on an LG OLED TV (webOS 6.5).</span> SH-2 ARM32 JIT package for rooted LG webOS 6+ OLED TVs with LAN and online rollback. Place <code>sfiii3nr1.zip</code> in <code>/media/developer/cps3/assets/</code> (or a USB drive's <code>cps3/assets/</code> folder).</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -217,7 +220,7 @@
           <article class="device-card" data-platform="mister-arm">
             <span class="badge badge-green">SH-2 ARM32/ARM64 · FPGA</span>
             <h3>MiSTer FPGA (DE10 &amp; DE25)</h3>
-            <p>Static SH-2 hosts for DE10-Nano (3.6 MB ARM32, 240p RGB/Y-C CRT) and DE25-Nano MiSTerX (4.6 MB ARM64, ALSA, 3×/4× fbdev) with Hard-NAT UDP rollback.</p>
+            <p><span class="run-level run-real">Played on a real DE10-Nano. The DE25-Nano build has only run in an emulator.</span> Static SH-2 hosts for DE10-Nano (3.6 MB ARM32, 240p RGB/Y-C CRT) and DE25-Nano MiSTerX (4.6 MB ARM64, ALSA, 3×/4× fbdev) with Hard-NAT UDP rollback.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -229,7 +232,7 @@
           <article class="device-card" data-platform="libretro">
             <span class="badge badge-cyan">SH-2 Core · Multi-OS</span>
             <h3>RetroArch (Libretro)</h3>
-            <p>Drop-in <code>cps3_sh2_libretro</code> core with classic stages, palettes, and 8-slot run-ahead.</p>
+            <p><span class="run-level run-real">Played in RetroArch on Windows. Other systems not tried yet.</span> Drop-in <code>cps3_sh2_libretro</code> core with classic stages, palettes, and 8-slot run-ahead.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -248,7 +251,7 @@
           <article class="device-card" data-platform="switch-arm64">
             <span class="badge badge-green">Online · SH-2 ARM64 JIT · NRO</span>
             <h3>Nintendo Switch</h3>
-            <p>Clean-room SH-2 NRO with ARM64 JIT (1.71–2.31 ms emu in Ryujinx), Classic NG/2I stages, dynamic 720p/1080p 4:3 scaling, 59.599491 Hz pacing, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <p><span class="run-level run-emu">Played in an emulator (Ryujinx). Not tried on a real Switch yet.</span> SH-2 NRO with ARM64 JIT (1.71–2.31 ms emu in Ryujinx), Classic NG/2I stages, dynamic 720p/1080p 4:3 scaling, 59.599491 Hz pacing, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -260,7 +263,7 @@
           <article class="device-card" data-platform="ps4-x64">
             <span class="badge badge-green">Online · SH-2 x64 JIT · PKG</span>
             <h3>PlayStation 4 / PS5</h3>
-            <p>Clean-room SH-2 OpenOrbis .pkg with split RW/RX x64 JIT (0.36–0.42 ms work in shadPS4), 1080p/720p sharp-bilinear scaling, DualShock 4 / DualSense 2P, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <p><span class="run-level run-emu">Played in an emulator (shadPS4). Not tried on a real console yet.</span> SH-2 OpenOrbis .pkg with split RW/RX x64 JIT (0.36–0.42 ms work in shadPS4), 1080p/720p sharp-bilinear scaling, DualShock 4 / DualSense 2P, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -272,7 +275,7 @@
           <article class="device-card" data-platform="xbox-series-x64">
             <span class="badge badge-green">Online · SH-2 x64 JIT · MSIX</span>
             <h3>Xbox Series X|S</h3>
-            <p>Clean-room SH-2 Dev Mode UWP .msix with x86-64 JIT, Direct3D 11 4K/1080p sharp-bilinear shaders, XAudio2 48 kHz, XInput 2P, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <p><span class="run-level run-never">Never run yet: the package builds and passes file checks, nothing more.</span> SH-2 Dev Mode UWP .msix with x86-64 JIT, Direct3D 11 4K/1080p sharp-bilinear shaders, XAudio2 48 kHz, XInput 2P, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -284,7 +287,7 @@
           <article class="device-card" data-platform="wiiu-ppc32">
             <span class="badge badge-green">Online · SH-2 PPC32 JIT · WUHB</span>
             <h3>Nintendo Wii U</h3>
-            <p>Clean-room SH-2 Aroma .wuhb/.rpx running 59.599491 Hz (3.64 ms avg in Cemu) with 720p TV + GamePad move-list, Classic NG/2I stages, and unified LE+BE P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <p><span class="run-level run-emu">Played in an emulator (Cemu). Not tried on a real Wii U yet.</span> SH-2 Aroma .wuhb/.rpx running 59.599491 Hz (3.64 ms avg in Cemu) with 720p TV + GamePad move-list, Classic NG/2I stages, and unified LE+BE P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -296,7 +299,7 @@
           <article class="device-card" data-platform="vita-arm32">
             <span class="badge badge-green">Online · SH-2 ARM32 JIT · VPK</span>
             <h3>PlayStation Vita</h3>
-            <p>Clean-room SH-2 VitaSDK .vpk with VM-domain ARM32 JIT (3.23 ms fight work in Vita3K), 4:3 726×544 sharp-bilinear scaling, 59.599491 Hz pacing, PSTV 2P, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <p><span class="run-level run-emu">Played in an emulator (Vita3K). Not tried on a real Vita yet.</span> SH-2 VitaSDK .vpk with VM-domain ARM32 JIT (3.23 ms fight work in Vita3K), 4:3 726×544 sharp-bilinear scaling, 59.599491 Hz pacing, PSTV 2P, and unified P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -308,7 +311,7 @@
           <article class="device-card" data-platform="ps3-ppc64">
             <span class="badge badge-green">Online · SH-2 Cell PPE · PKG</span>
             <h3>PlayStation 3</h3>
-            <p>Clean-room SH-2 PSL1GHT .pkg (5.60 ms fight / 0.60 ms RSX in RPCS3) with 1080p/720p sharp-bilinear scaling, 59.599491 Hz pacing, DualShock 3 rumble, 48 kHz audio, and unified LE+BE P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <p><span class="run-level run-emu">Played in an emulator (RPCS3). Not tried on a real PS3 yet.</span> SH-2 PSL1GHT .pkg (5.60 ms fight / 0.60 ms RSX in RPCS3) with 1080p/720p sharp-bilinear scaling, 59.599491 Hz pacing, DualShock 3 rumble, 48 kHz audio, and unified LE+BE P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -320,7 +323,7 @@
           <article class="device-card" data-platform="xbox360-ppc32">
             <span class="badge badge-green">Online · SH-2 PPC32 JIT · ELF</span>
             <h3>Xbox 360 (RGH / JTAG)</h3>
-            <p>Clean-room SH-2 bare-metal <code>xenon.elf</code> for XeLL-Reloaded with PPC32 BE JIT, 720p output, 2P USB pads, and unified LE+BE lwIP P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
+            <p><span class="run-level run-never">Never run yet: the file builds, nothing more.</span> SH-2 bare-metal <code>xenon.elf</code> for XeLL-Reloaded with PPC32 BE JIT, 720p output, 2P USB pads, and unified LE+BE lwIP P2P UDP + TLS 1.3 Lobby + WebRTC cross-play.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -339,7 +342,7 @@
           <article class="device-card" data-platform="wii-ppc32">
             <span class="badge badge-cyan">Offline · SH-2 PPC32 JIT · DOL</span>
             <h3>Nintendo Wii / GameCube</h3>
-            <p>Clean-room SH-2 libogc .dol with PPC32 big-endian JIT, hardware GX CI8 tile rendering, 59.599491 Hz pacing, and 2P controllers.</p>
+            <p><span class="run-level run-never">Never run yet: the files build, nothing more.</span> SH-2 libogc .dol with PPC32 big-endian JIT, hardware GX CI8 tile rendering, 59.599491 Hz pacing, and 2P controllers.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -351,7 +354,7 @@
           <article class="device-card" data-platform="3ds-armv6">
             <span class="badge badge-cyan">Offline · SH-2 ARMv6K JIT · 3DSX/CIA</span>
             <h3>Nintendo 3DS</h3>
-            <p>Clean-room SH-2 .3dsx/.cia with ARMv6K JIT and PICA200 hardware rendering (4.47 ms p50 fight in Azahar), bottom-screen move-list, and 59.599491 Hz pacing.</p>
+            <p><span class="run-level run-emu">Played in an emulator (Azahar). Not tried on a real 3DS yet.</span> SH-2 .3dsx/.cia with ARMv6K JIT and PICA200 hardware rendering (4.47 ms p50 fight in Azahar), bottom-screen move-list, and 59.599491 Hz pacing.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -363,7 +366,7 @@
           <article class="device-card" data-platform="psp-mips32">
             <span class="badge badge-cyan">Offline · SH-2 MIPS32 JIT · EBOOT</span>
             <h3>PlayStation Portable</h3>
-            <p>Clean-room SH-2 Allegrex MIPS32 JIT EBOOT with custom GE hardware tile rendering (5.65 ms native GE avg in PPSSPP), 59.599491 Hz pacing, and 44.1 kHz threaded audio.</p>
+            <p><span class="run-level run-emu">Played in an emulator (PPSSPP). Not tried on a real PSP yet.</span> SH-2 Allegrex MIPS32 JIT EBOOT with custom GE hardware tile rendering (5.65 ms native GE avg in PPSSPP), 59.599491 Hz pacing, and 44.1 kHz threaded audio.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -375,7 +378,7 @@
           <article class="device-card" data-platform="ps2-mips">
             <span class="badge badge-cyan">Offline · SH-2 MIPS R5900 JIT · ISO</span>
             <h3>PlayStation 2</h3>
-            <p>Clean-room SH-2 MIPS R5900 JIT ISO holding 58.8 to 60.1 fps in PCSX2 (9.41 ms avg, 0 misses) with 24-slot GS CLUTs, async SPU2 16-voice audio, 4x DVD streaming, and 2P pads.</p>
+            <p><span class="run-level run-emu">Played in an emulator (PCSX2). Not tried on a real PS2 yet.</span> SH-2 MIPS R5900 JIT ISO holding 58.8 to 60.1 fps in PCSX2 (9.41 ms avg, 0 misses) with 24-slot GS CLUTs, async SPU2 16-voice audio, 4x DVD streaming, and 2P pads.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -387,7 +390,7 @@
           <article class="device-card" data-platform="xbox-x86">
             <span class="badge badge-cyan">Offline · SH-2 x86 JIT · XBE</span>
             <h3>Original Xbox</h3>
-            <p>Clean-room SH-2 nxdk build locked at 59.599491 Hz in xemu (5.27 ms avg fight) with x86-32 JIT, SSE1 RGB565 NV2A double-buffering, 16 MB cache, E:\ HDD staging, and 2P controllers.</p>
+            <p><span class="run-level run-emu">Played in an emulator (xemu). Not tried on a real Xbox yet.</span> SH-2 nxdk build locked at 59.599491 Hz in xemu (5.27 ms avg fight) with x86-32 JIT, SSE1 RGB565 NV2A double-buffering, 16 MB cache, E:\ HDD staging, and 2P controllers.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -399,7 +402,7 @@
           <article class="device-card" data-platform="dreamcast-sh4">
             <span class="badge badge-cyan">Offline · SH-2 SH-4 JIT · CDI</span>
             <h3>Sega Dreamcast</h3>
-            <p>Clean-room SH-2 KallistiOS CDI holding 59.8 to 59.9 fps in Flycast (13.36 ms avg fight) with zero-SMC SH-4 JIT, PowerVR2 hardware rendering, planar 48 kHz AICA audio, and Puru-Puru rumble.</p>
+            <p><span class="run-level run-emu">Played in an emulator (Flycast). Not tried on a real Dreamcast yet.</span> SH-2 KallistiOS CDI holding 59.8 to 59.9 fps in Flycast (13.36 ms avg fight) with zero-SMC SH-4 JIT, PowerVR2 hardware rendering, planar 48 kHz AICA audio, and Puru-Puru rumble.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -586,7 +589,7 @@
         </div>
 
         <div class="offline-strip">
-          <strong>Offline Local 1P/2P Only (No Online):</strong> Nintendo Wii / GameCube, Nintendo 3DS, PlayStation Portable, PlayStation 2, Original Xbox, and Sega Dreamcast run clean-room SH-2 at 60 Hz locally, but 16 to 88 MB total RAM cannot hold the ~23 MiB 16-slot online rollback ring.
+          <strong>Offline Local 1P/2P Only (No Online):</strong> Nintendo Wii / GameCube, Nintendo 3DS, PlayStation Portable, PlayStation 2, Original Xbox, and Sega Dreamcast play locally, but 16 to 88 MB total RAM cannot hold the ~23 MiB 16-slot online rollback ring.
         </div>
 
         <div class="connect-modes">
@@ -827,10 +830,11 @@
           <li><a href="https://github.com/quarterbox/quarterbox.github.io/releases">Releases</a></li>
           <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/LICENSE">License</a></li>
           <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/THIRD_PARTY_NOTICES.md">Notices</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/issues">Report a problem</a></li>
         </ul>
       </div>
       <p class="footer-legal">
-        Quarterbox clean-room SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
+        Quarterbox SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
       </p>
     </div>
   </footer>

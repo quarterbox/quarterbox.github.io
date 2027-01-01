@@ -1,4 +1,4 @@
-Quarterbox — CPS3 SH-2 Clean-Room Binary Release License
+Quarterbox — CPS3 SH-2 Binary Release License
 
 Copyright (c) 2026 Quarterbox. All rights reserved.
 
@@ -17,7 +17,7 @@ not:
      unmodified copies of this package.
 
 3. Source Code
-This binary is built from the clean-room SH-2 CPU and CPS3 hardware emulation
+This binary is built from the SH-2 CPU and CPS3 hardware emulation
 backend (-DCPS3_SH2=ON). No source code is provided or required to be provided
 for the proprietary portions of this binary.
 

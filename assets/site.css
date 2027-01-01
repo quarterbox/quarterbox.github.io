@@ -1102,6 +1102,19 @@ h3 {
   min-inline-size: 0;
 }
 
+/* Where a build has really been run: on a device, in an emulator only, or nowhere yet. */
+.run-level {
+  display: block;
+  margin-block-end: 0.4rem;
+  padding-inline-start: 0.55rem;
+  border-inline-start: 3px solid var(--border-strong);
+  color: var(--text);
+}
+.run-level.run-real { border-color: var(--green); }
+.run-level.run-emu { border-color: var(--cyan); }
+.run-level.run-never { border-color: var(--red); }
+.run-intro { max-inline-size: 68ch; margin-block-start: 0.9rem; color: var(--text-muted); }
+
 .dl-card .btn,
 .device-card .btn {
   inline-size: 100%;

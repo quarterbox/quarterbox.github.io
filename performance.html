@@ -73,7 +73,7 @@
         <div>
           <p class="eyebrow">Measured On Hardware</p>
           <h1>SH-2 JIT Performance</h1>
-          <p class="lead">Clean-room x86-64, x86-32, ARM64, ARM32/ARMv6K, PPC32 BE, MIPS R5900, Allegrex MIPS32, SH-4, and WebAssembly engines verified bit-exact across desktop, browser, TV, handhelds, FPGA, and 13 consoles.</p>
+          <p class="lead">Custom x86-64, x86-32, ARM64, ARM32/ARMv6K, PPC32 BE, MIPS R5900, Allegrex MIPS32, SH-4, and WebAssembly engines verified bit-exact across desktop, browser, TV, handhelds, FPGA, and 13 consoles.</p>
         </div>
         <span class="badge badge-green">0 Desyncs · Verified</span>
       </div>
@@ -177,7 +177,7 @@
             <div class="perf-panel-inner">
               <div tabindex="0" role="region" aria-labelledby="perf-consoles-caption" class="table-wrapper">
                 <table class="data-table">
-                  <caption id="perf-consoles-caption">Clean-room SH-2 console, handheld, and FPGA measurements (16.779 ms cabinet frame budget at 59.599491 Hz)</caption>
+                  <caption id="perf-consoles-caption">SH-2 console, handheld, and FPGA measurements (16.779 ms cabinet frame budget at 59.599491 Hz)</caption>
                   <thead>
                     <tr>
                       <th scope="col">Platform</th>
@@ -296,7 +296,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="perf-note">Console frame times are measured in desktop emulators (shadPS4, Ryujinx, Vita3K, Cemu, RPCS3, Azahar, xemu, PPSSPP, PCSX2, Flycast); physical retail console testing remains pending. *PSP's 5.65 ms figure (2.34 ms GE render with <code>cg.lz4p</code>) is measured on the native GE build; the clean-room Allegrex MIPS32 SH-2 EBOOT shares the same GE pipeline with SH-2 timing pending.</p>
+              <p class="perf-note">Console frame times are measured in desktop emulators (shadPS4, Ryujinx, Vita3K, Cemu, RPCS3, Azahar, xemu, PPSSPP, PCSX2, Flycast); none of these builds has run on a real console yet, and the Xbox Series, Xbox 360, and Wii / GameCube builds have not been run at all. *PSP's 5.65 ms figure (2.34 ms GE render with <code>cg.lz4p</code>) is measured on the native GE build; the Allegrex MIPS32 SH-2 EBOOT shares the same GE pipeline with SH-2 timing pending.</p>
             </div>
           </div>
 
@@ -406,7 +406,7 @@
         <div class="perf-latency-grid">
           <article class="feature-card">
             <h3>Register-Pinned Multi-Block JITs</h3>
-            <p>Eight clean-room SH-2 JIT backends (x86-64, x86-32, ARM64, ARM32/ARMv6K, MIPS R5900, Allegrex MIPS32, PPC32 BE, and SH-4) pin hot registers, chain branches directly, and use SIGSEGV fastmem where supported.</p>
+            <p>Eight SH-2 JIT backends (x86-64, x86-32, ARM64, ARM32/ARMv6K, MIPS R5900, Allegrex MIPS32, PPC32 BE, and SH-4) pin hot registers, chain branches directly, and use SIGSEGV fastmem where supported.</p>
           </article>
           <article class="feature-card">
             <h3>Per-Tile Dirty Tracking &amp; DMA Undo</h3>
@@ -437,10 +437,11 @@
           <li><a href="https://github.com/quarterbox/quarterbox.github.io/releases">Releases</a></li>
           <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/LICENSE">License</a></li>
           <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/THIRD_PARTY_NOTICES.md">Notices</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/issues">Report a problem</a></li>
         </ul>
       </div>
       <p class="footer-legal">
-        Quarterbox clean-room SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
+        Quarterbox SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
       </p>
     </div>
   </footer>

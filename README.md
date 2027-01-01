@@ -1,6 +1,6 @@
 # Quarterbox
 
-Clean-room SH-2 desktop arcade player for *Street Fighter III: 3rd Strike* — 59.6 Hz cabinet timing, built-in training lab, dynamic stage lighting and bloom, CRT shaders, portable replays, and peer-to-peer rollback netplay.
+SH-2 desktop arcade player for *Street Fighter III: 3rd Strike* — 59.6 Hz cabinet timing, built-in training lab, dynamic stage lighting and bloom, CRT shaders, portable replays, and peer-to-peer rollback netplay.
 
 - **Website & Quick Start:** <https://quarterbox.github.io/>
 - **Downloads:** [GitHub Releases](https://github.com/quarterbox/quarterbox.github.io/releases)

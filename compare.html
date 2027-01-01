@@ -17,7 +17,7 @@
       document.documentElement.dataset.theme = 'dark';
     }
   </script>
-  <meta name="description" content="Compare Quarterbox clean-room SH-2 against Fightcade 2, RetroArch and MAME, static recompilations, 32-bit/PS2 ports, and official Street Fighter III: 3rd Strike releases across 25 platforms, Wire v10 rollback netcode, C17 training lab, and quality-of-life features.">
+  <meta name="description" content="Compare Quarterbox SH-2 against Fightcade 2, RetroArch and MAME, static recompilations, 32-bit/PS2 ports, and official Street Fighter III: 3rd Strike releases across 25 platforms, Wire v10 rollback netcode, C17 training lab, and quality-of-life features.">
   <title>Compare Quarterbox | CPS3 Arcade Player</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +73,7 @@
         <div>
           <p class="eyebrow">Comparison</p>
           <h1>Quarterbox vs. other ways to play</h1>
-          <p class="lead">Clean-room SH-2 execution across 25 platforms, custom Wire v10 rollback netcode, a built-in C17 Training Lab, and modern rendering. Each figure below comes from shipped builds and measured runs.</p>
+          <p class="lead">SH-2 execution across 25 platforms, custom Wire v10 rollback netcode, a built-in C17 Training Lab, and modern rendering. Each figure below comes from shipped builds and measured runs.</p>
         </div>
         <div class="cta-row">
           <a href="downloads.html" class="btn btn-primary btn-sm">Download Quarterbox</a>
@@ -88,7 +88,7 @@
         <div class="perf-kpis">
           <div class="perf-kpi">
             <span class="perf-kpi-val">25 Targets</span>
-            <span class="perf-kpi-label">18+ unified online cross-play · 6 offline 60 Hz consoles</span>
+            <span class="perf-kpi-label">18+ unified online cross-play · 6 offline consoles</span>
           </div>
           <div class="perf-kpi">
             <span class="perf-kpi-val">8 SH-2 JITs</span>
@@ -179,8 +179,8 @@
                         <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No web build</span></td>
                       </tr>
                       <tr>
-                        <th scope="row">60 Hz Console Coverage</th>
-                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> 13 consoles</span><span class="cmp-sub">7 online + 6 offline (3DS, PS2, DC, PSP, Xbox, Wii)</span></td>
+                        <th scope="row">Console Coverage</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> 13 console ports</span><span class="cmp-sub">10 played in emulators, none on a real console yet</span></td>
                         <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No console ports</span></td>
                         <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Select hosts</span><span class="cmp-sub">No 3DS/DC/PS2 60 Hz 3S core</span></td>
                         <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No console ports</span></td>
@@ -267,7 +267,7 @@
                       </tr>
                       <tr>
                         <th scope="row">Integrity, Replays &amp; Broadcast</th>
-                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> End-to-end</span><span class="cmp-sub">Per-pkt FNV-1a · [V] server re-sim · Pace telemetry · Spout2/Syphon/PipeWire</span></td>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> End-to-end</span><span class="cmp-sub">Per-pkt FNV-1a · Cloud replays · Pace telemetry · Spout2/Syphon/PipeWire</span></td>
                         <td data-label="Fightcade 2"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Web archive</span><span class="cmp-sub">Public replays; no clean feed API</span></td>
                         <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Raw files</span><span class="cmp-sub">.bsv / .inp; no clean feed</span></td>
                         <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Local</span><span class="cmp-sub">Rewind; no server verify or clean feed</span></td>
@@ -541,8 +541,8 @@
 
           <article class="feature-card netcode-card">
             <span class="badge badge-cyan">Integrity &amp; Spectators</span>
-            <h3>Verified Replays &amp; Late-Join Spectators</h3>
-            <p>Per-packet FNV-1a checksums catch desyncs on the frame they occur. Server re-simulation marks verified replays <code>[V]</code>, pace telemetry logs stalls, and zero-rollback UDP spectators join up to 73 minutes late with 40-pair redundancy and withheld session nonces.</p>
+            <h3>Replays &amp; Late-Join Spectators</h3>
+            <p>Per-packet FNV-1a checksums catch desyncs on the frame they occur. Cloud replays play in place, pace telemetry logs stalls, and zero-rollback UDP spectators join up to 73 minutes late with 40-pair redundancy and withheld session nonces.</p>
           </article>
         </div>
       </div>
@@ -614,7 +614,7 @@
                 <span class="badge badge-gold">What Quarterbox Adds</span>
                 <h3>Quarterbox (SH-2) vs. Fightcade 2</h3>
                 <ul class="h2h-list">
-                  <li><strong>25 platforms vs. desktop-only:</strong> Cross-play across Desktop (including Windows ARM64), 318 KiB Browser <code>/play/</code>, Android, PortMaster, Pi 4, webOS OLED TV, MiSTer FPGA, and 7 online consoles in one pool, plus 6 offline 60 Hz retro console ports.</li>
+                  <li><strong>25 platforms vs. desktop-only:</strong> Cross-play across Desktop (including Windows ARM64), 318 KiB Browser <code>/play/</code>, Android, PortMaster, Pi 4, webOS OLED TV, MiSTer FPGA, and 7 online consoles in one pool, plus 6 offline retro console ports.</li>
                   <li><strong>Custom Wire v10 rollback stack:</strong> ChaCha20-Poly1305 encrypted UDP keyed by a 256-bit match secret, 64-sample click-free rollback audio, ~1 ms sleep-polling with Early-Edge TX and 120f RLE redundancy, 0 to 3 frames of online run-ahead with automatic target-lag tuning, 128-socket Hard-NAT/CGNAT traversal, Co-op Online Training, Tournaments, and 73-minute late-join spectators.</li>
                   <li><strong>Built-in C17 Training Lab &amp; 136 Trials:</strong> 60-frame meter, 18-verdict input grader, link diagnostics, 11 OS macros, and Replay Lab run across devices with no desktop Lua scripts.</li>
                   <li><strong>Rendering, audio &amp; broadcast:</strong> Built-in Sobel dynamic lighting and bloom, <code>librashader</code> <code>.slangp</code> shaders, 120–240 Hz tweening, 37 NG/2I stages online, Console Mode + 57 modifiers, zero-SDK OBS clean feeds, live SSE telemetry, and C17 Mamba-2 AI.</li>
@@ -639,13 +639,13 @@
                 <h3>Quarterbox (SH-2) vs. Static Recompilations</h3>
                 <ul class="h2h-list">
                   <li><strong>25 platforms &amp; locked ARM pacing:</strong> Static recomps cover 2 to 4 desktop and Android targets with reported Shield dips (55–57 fps). Quarterbox ships 25 targets (including Browser WASM, Win ARM64, PortMaster, Pi 4, webOS, MiSTer, and 13 consoles) and holds 4K60 (<code>9.10 ms/f</code>) and 1080p120 (<code>5.39 ms/f</code>) HD on Shield TV Pro.</li>
-                  <li><strong>Full online stack vs. basic room codes:</strong> Unified LE+BE cross-play across 18+ devices, Wire v10 encrypted UDP, TLS 1.3 Lobby, Quick Match, Tournaments, Fight Request, 0 to 3 frames of online run-ahead, Co-op Online Training, and server-verified cloud replays.</li>
+                  <li><strong>Full online stack vs. basic room codes:</strong> Unified LE+BE cross-play across 18+ devices, Wire v10 encrypted UDP, TLS 1.3 Lobby, Quick Match, Tournaments, Fight Request, 0 to 3 frames of online run-ahead, Co-op Online Training, and cloud replays.</li>
                   <li><strong>Deeper lab, visuals &amp; broadcast:</strong> Adds built-in dynamic lighting and bloom, 120–240 Hz tweening, open 4K Dual-Pen HD and QOA audio pack engines, 136 trials + 18-verdict grader + 11 OS macros, Replay Lab + FC2 playback, Steam <code>.mbundle</code> auto-detect, OBS clean feeds, and C17 Mamba-2 AI.</li>
                 </ul>
               </article>
               <article class="h2h-card">
                 <span class="badge badge-muted">Notes &amp; Architecture</span>
-                <h3>Clean-Room SH-2 JIT vs. AOT C++</h3>
+                <h3>SH-2 JIT vs. AOT C++</h3>
                 <ul class="h2h-list">
                   <li><strong>Lower runtime overhead:</strong> Ahead-of-time C++ recompilers carry virtual-register or console-GPU wrapper layers (such as Xenia Xenos backends for XBLA dumps).</li>
                   <li><strong>Standard ROM inputs:</strong> Quarterbox compiles raw SH-2 machine code across 8 host architectures, booting standard MAME zips, Steam <code>.mbundle</code> archives, <code>990608</code>, and <code>sfiii4n.zip</code> without rare console dumps.</li>
@@ -669,8 +669,8 @@
                 <span class="badge badge-muted">Notes &amp; Architecture</span>
                 <h3>Cross-Architecture Portability</h3>
                 <ul class="h2h-list">
-                  <li><strong>No fixed-address or 32-bit limits:</strong> Quarterbox's clean-room SH-2 core and ABI-invariant state serialization match bit-for-bit across 32-bit, 64-bit, Little-Endian, and Big-Endian CPUs.</li>
-                  <li><strong>3DS &amp; retro consoles included:</strong> Quarterbox's ARMv6K JIT + PICA200 3DS build hits 58.8–60.0 Hz (<code>4.47 ms</code> p50 in Azahar) beside 60 Hz PS2, Dreamcast, Original Xbox, and PSP builds (physical retail hardware sign-off ongoing).</li>
+                  <li><strong>No fixed-address or 32-bit limits:</strong> Quarterbox's SH-2 core and ABI-invariant state serialization match bit-for-bit across 32-bit, 64-bit, Little-Endian, and Big-Endian CPUs.</li>
+                  <li><strong>3DS &amp; retro consoles included:</strong> Quarterbox's ARMv6K JIT + PICA200 3DS build hits 58.8–60.0 Hz (<code>4.47 ms</code> p50 in Azahar) beside 60 Hz PS2, Dreamcast, Original Xbox, and PSP builds, all measured in emulators.</li>
                 </ul>
               </article>
             </div>
@@ -738,7 +738,7 @@
         <div class="arch-grid">
           <article class="arch-card arch-card-lead">
             <span class="badge badge-gold">Quarterbox Architecture</span>
-            <h3>Clean-Room Multi-Arch SH-2 JIT + Typed Host Adapters</h3>
+            <h3>Multi-Arch SH-2 JIT + Typed Host Adapters</h3>
             <p>Compiles raw SH-2 machine code across <strong>8 custom JITs</strong> (x86-64, x86-32, ARM64, ARM32/ARMv6K, PPC32 BE, MIPS R5900, Allegrex MIPS32, SH-4) plus 318 KiB zero-Asyncify WASM. Typed <code>WORK_RAM</code> readers and zero-overhead PC hooks drive Training Lab, dynamic lighting, HD tagging, neural AI, and live telemetry.</p>
             <p class="arch-takeaway"><strong>Result:</strong> Raw ROM support (<code>990512</code>, <code>990608</code>, <em>4rd Strike</em>, Dual-ROM NG/2I), 49,649 FPS PC speed, 60 Hz on 16 MB Dreamcast and 32 MB PS2, and one unified LE+BE cross-play pool.</p>
           </article>
@@ -762,7 +762,7 @@
           </article>
         </div>
 
-        <p class="compare-footnote">Verification note: Desktop (Windows x64, Linux), Nvidia Shield TV Pro, LG webOS OLED TV, Raspberry Pi 4, and MiSTer DE10-Nano have real-hardware runs. Console builds (7 online, 6 offline 60 Hz), Windows ARM64, PortMaster, and MiSTer DE25-Nano pass emulator, QEMU, or PE audits while physical retail hardware sign-off continues. Quarterbox uses zero-relay P2P and distributes no ROMs or copyrighted assets.</p>
+        <p class="compare-footnote">Verification note: Desktop (Windows x64, Linux), Nvidia Shield TV Pro, LG webOS OLED TV, Raspberry Pi 4, and MiSTer DE10-Nano have real-hardware runs. Ten of the 13 console builds, PortMaster, and MiSTer DE25-Nano have run only in emulators. Xbox Series, Xbox 360, Wii / GameCube, and Windows ARM64 builds have not been run yet, and the game has not been played on a Mac yet. Quarterbox uses zero-relay P2P and distributes no ROMs or copyrighted assets.</p>
       </div>
     </section>
   </main>
@@ -783,10 +783,11 @@
           <li><a href="https://github.com/quarterbox/quarterbox.github.io/releases">Releases</a></li>
           <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/LICENSE">License</a></li>
           <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/THIRD_PARTY_NOTICES.md">Notices</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/issues">Report a problem</a></li>
         </ul>
       </div>
       <p class="footer-legal">
-        Quarterbox clean-room SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
+        Quarterbox SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
       </p>
     </div>
   </footer>
