@@ -219,51 +219,93 @@
     });
   }
 
-  // 6. Performance Accessible Tabs (selection follows focus, arrow/Home/End, beforematch)
-  const perfTabs = Array.from(document.querySelectorAll('.perf-tab'));
-  const perfPanels = Array.from(document.querySelectorAll('[data-perf-panel]'));
-  function selectPerfTab(targetTab, shouldFocus) {
-    if (!targetTab) return;
-    perfTabs.forEach((tab) => {
-      const active = tab === targetTab;
-      tab.setAttribute('aria-selected', active ? 'true' : 'false');
-      tab.tabIndex = active ? 0 : -1;
-    });
-    perfPanels.forEach((panel) => {
-      const active = panel.getAttribute('data-perf-panel') === targetTab.id;
-      if (active) {
-        panel.removeAttribute('hidden');
-      } else {
-        panel.hidden = 'until-found';
+  // 6. Accessible Tabs (selection follows focus, arrow/Home/End, beforematch)
+  function bindTabGroup(tabs, panels, panelAttr) {
+    if (!tabs.length || !panels.length) return;
+    function selectTab(targetTab, shouldFocus) {
+      if (!targetTab) return;
+      tabs.forEach((tab) => {
+        const active = tab === targetTab;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        const active = panel.getAttribute(panelAttr) === targetTab.id;
+        if (active) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.hidden = 'until-found';
+        }
+      });
+      if (shouldFocus) targetTab.focus();
+      if (typeof targetTab.scrollIntoView === 'function') {
+        targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
       }
-    });
-    if (shouldFocus) targetTab.focus();
-    if (typeof targetTab.scrollIntoView === 'function') {
-      targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
     }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectTab(tab, false));
+      tab.addEventListener('keydown', (ev) => {
+        let nextIdx = -1;
+        if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (ev.key === 'Home') nextIdx = 0;
+        else if (ev.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx >= 0) {
+          ev.preventDefault();
+          selectTab(tabs[nextIdx], true);
+        }
+      });
+    });
+
+    panels.forEach((panel) => {
+      panel.addEventListener('beforematch', () => {
+        const owner = document.getElementById(panel.getAttribute(panelAttr));
+        if (owner) selectTab(owner, false);
+      });
+    });
   }
 
-  perfTabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => selectPerfTab(tab, false));
-    tab.addEventListener('keydown', (ev) => {
-      let nextIdx = -1;
-      if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % perfTabs.length;
-      else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + perfTabs.length) % perfTabs.length;
-      else if (ev.key === 'Home') nextIdx = 0;
-      else if (ev.key === 'End') nextIdx = perfTabs.length - 1;
-      if (nextIdx >= 0) {
-        ev.preventDefault();
-        selectPerfTab(perfTabs[nextIdx], true);
-      }
-    });
+  bindTabGroup(
+    Array.from(document.querySelectorAll('.perf-tab:not([data-tabs] *)')),
+    Array.from(document.querySelectorAll('[data-perf-panel]')),
+    'data-perf-panel'
+  );
+
+  document.querySelectorAll('[data-tabs]').forEach((group) => {
+    bindTabGroup(
+      Array.from(group.querySelectorAll('[role="tab"]')),
+      Array.from(group.querySelectorAll('[data-tab-panel]')),
+      'data-tab-panel'
+    );
   });
 
-  perfPanels.forEach((panel) => {
-    panel.addEventListener('beforematch', () => {
-      const owner = document.getElementById(panel.getAttribute('data-perf-panel'));
-      if (owner) selectPerfTab(owner, false);
-    });
+  document.querySelectorAll('[data-h2h-tabs]').forEach((tablist) => {
+    const scope = tablist.parentElement || document;
+    bindTabGroup(
+      Array.from(tablist.querySelectorAll('[role="tab"]')),
+      Array.from(scope.querySelectorAll('[data-h2h-panel]')),
+      'data-h2h-panel'
+    );
   });
+
+  // Scroll-fade fallback for horizontal tab scrollers without scroll-driven animations
+  if (typeof IntersectionObserver !== 'undefined' &&
+      !(typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline', 'scroll()'))) {
+    document.querySelectorAll('.tab-scroller').forEach((scroller) => {
+      const first = scroller.firstElementChild;
+      const last = scroller.lastElementChild;
+      if (!first || !last) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === first) scroller.classList.toggle('more-start', entry.intersectionRatio < 1);
+          if (entry.target === last) scroller.classList.toggle('more-end', entry.intersectionRatio < 1);
+        });
+      }, { root: scroller, threshold: 1, rootMargin: '1px' });
+      obs.observe(first);
+      obs.observe(last);
+    });
+  }
 
   // 7. Technology & Research Category Filter
   const filterBtns = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
@@ -413,7 +455,24 @@
           const shortName = PLATFORM_LABELS[plat] || plat;
           const sz = formatMB(hit.bytes);
           link.setAttribute('href', hit.url);
-          link.textContent = sz ? 'Download (' + shortName + ', ' + sz + ')' : 'Download (' + shortName + ')';
+
+          const labelSpan = link.querySelector('.dl-btn-main > span');
+          if (labelSpan) {
+            labelSpan.textContent = 'Download ' + shortName;
+            let sizeEl = link.querySelector('.dl-btn-size');
+            if (sz) {
+              if (!sizeEl) {
+                sizeEl = document.createElement('span');
+                sizeEl.className = 'dl-btn-size';
+                link.appendChild(sizeEl);
+              }
+              sizeEl.textContent = sz;
+            } else if (sizeEl) {
+              sizeEl.remove();
+            }
+          } else {
+            link.textContent = sz ? 'Download ' + shortName + ' (' + sz + ')' : 'Download ' + shortName;
+          }
         });
 
         if (detectedOs && primaryBtn && OS_INFO[detectedOs]) {

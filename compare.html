@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      var s = localStorage.getItem('qb-theme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+        document.documentElement.dataset.theme = s;
+      } else {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <meta name="description" content="Compare Quarterbox clean-room SH-2 against Fightcade 2, RetroArch and MAME, static recompilations, 32-bit/PS2 ports, and official Street Fighter III: 3rd Strike releases across 25 platforms, Wire v9 rollback netcode, C17 training lab, and quality-of-life features.">
+  <title>Compare Quarterbox | CPS3 Arcade Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Saira:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">QB</span>
+        <span>QUARTERBOX</span>
+        <span class="brand-sub">CPS3 SH-2</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="compare.html" aria-current="page">Compare</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="guide.html">Guide &amp; FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme" title="Switch light or dark theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <a href="downloads.html" class="btn btn-primary btn-sm">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-row">
+        <div>
+          <p class="eyebrow">Comparison</p>
+          <h1>Quarterbox vs. other ways to play</h1>
+          <p class="lead">Clean-room SH-2 execution across 25 platforms, custom Wire v9 rollback netcode, a built-in C17 Training Lab, and modern rendering. Each figure below comes from shipped builds and measured runs.</p>
+        </div>
+        <div class="cta-row">
+          <a href="downloads.html" class="btn btn-primary btn-sm">Download Quarterbox</a>
+          <a href="https://quarterbox.duckdns.org/play/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Play in Browser</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY NUMBERS & EXISTING FILES -->
+    <section class="section">
+      <div class="container">
+        <div class="perf-kpis">
+          <div class="perf-kpi">
+            <span class="perf-kpi-val">25 Targets</span>
+            <span class="perf-kpi-label">18+ unified online cross-play · 6 offline 60 Hz consoles</span>
+          </div>
+          <div class="perf-kpi">
+            <span class="perf-kpi-val">8 SH-2 JITs</span>
+            <span class="perf-kpi-label">49,649 FPS PC sim · 2,247 FPS depth-8 rollback</span>
+          </div>
+          <div class="perf-kpi">
+            <span class="perf-kpi-val">318 KiB WASM</span>
+            <span class="perf-kpi-label">4,103 FPS in Edge V8 · WebRTC vs. PC &amp; 7 consoles</span>
+          </div>
+          <div class="perf-kpi">
+            <span class="perf-kpi-val">136 Trials</span>
+            <span class="perf-kpi-label">Built-in C17 Training Lab &amp; Replay Lab, no Lua needed</span>
+          </div>
+        </div>
+
+        <div class="onramp-banner">
+          <div class="onramp-copy">
+            <span class="badge badge-cyan">Existing Files</span>
+            <h2>Use your Steam ROMs and Fightcade replays</h2>
+            <p>Quarterbox detects installed Steam <em>Street Fighter 30th Anniversary Collection</em> <code>.mbundle</code> files on launch and accepts them by drag-and-drop in Browser <code>/play/</code>. Open Fightcade 2 <code>sfiii3nr1</code> replays with <code>--fightcade-replay</code> to step single frames, toggle hitboxes, export <code>.scn</code> drills, or save MP4 video.</p>
+          </div>
+          <a href="guide.html#roms" class="btn btn-secondary btn-sm">ROM &amp; Setup Guide</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABBED CAPABILITY MATRIX -->
+    <section id="matrix" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Feature Matrix</p>
+            <h2>Side-by-side comparison</h2>
+            <p class="section-sub">Shipped Quarterbox SH-2 builds compared against Fightcade 2, RetroArch / MAME, static recompilations, and 32-bit, PS2, or official ports.</p>
+          </div>
+          <a href="performance.html" class="btn btn-secondary btn-sm">Raw Benchmarks</a>
+        </div>
+
+        <div data-tabs="compare-matrix">
+          <div class="perf-tablist tab-scroller" role="tablist" aria-label="Comparison categories">
+            <button type="button" class="perf-tab" role="tab" id="cmp-tab-engine" aria-selected="true" tabindex="0">Engine &amp; Platforms</button>
+            <button type="button" class="perf-tab" role="tab" id="cmp-tab-netplay" aria-selected="false" tabindex="-1">Netplay &amp; Broadcast</button>
+            <button type="button" class="perf-tab" role="tab" id="cmp-tab-lab" aria-selected="false" tabindex="-1">Training Lab &amp; AI</button>
+            <button type="button" class="perf-tab" role="tab" id="cmp-tab-visuals" aria-selected="false" tabindex="-1">Visuals, Audio &amp; Extras</button>
+            <button type="button" class="perf-tab" role="tab" id="cmp-tab-qol" aria-selected="false" tabindex="-1">Quality of Life</button>
+          </div>
+
+          <div class="perf-panels">
+            <!-- TAB 1: ENGINE & PLATFORMS -->
+            <div role="tabpanel" aria-labelledby="cmp-tab-engine" data-tab-panel="cmp-tab-engine">
+              <div class="perf-panel-inner">
+                <div tabindex="0" role="region" aria-labelledby="cmp-engine-caption" class="table-wrapper">
+                  <table class="data-table cmp-table">
+                    <caption id="cmp-engine-caption">Engine Architecture, Speed &amp; Platform Reach</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Capability</th>
+                        <th scope="col" class="cmp-qb-col">Quarterbox (SH-2)</th>
+                        <th scope="col">Fightcade 2</th>
+                        <th scope="col">RetroArch / MAME</th>
+                        <th scope="col">Static Recomps</th>
+                        <th scope="col">32-bit / PS2 &amp; Official</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Platform Reach</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> 25 targets</span><span class="cmp-sub">Win x64/ARM64 · macOS · Linux · Web · TV · FPGA · 13 consoles</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Desktop only</span><span class="cmp-sub">Win · macOS · Linux</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Multi-OS</span><span class="cmp-sub">No 3S training suite or unified pool</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> 2–4 targets</span><span class="cmp-sub">Desktop + Android beta</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Narrow</span><span class="cmp-sub">Win32, desktop, or legacy consoles</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">CPU Engine &amp; Headroom</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> 8 Custom JITs</span><span class="cmp-sub">49,649 FPS sim · 2,247 FPS depth-8 rollback</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> FBNeo emu</span><span class="cmp-sub">General emulator overhead</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Emulation</span><span class="cmp-sub">Heavy CPU demand in MAME</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> AOT C++</span><span class="cmp-sub">Virtual-reg / Xenia overhead</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Mixed</span><span class="cmp-sub">3–5f wrapper lag on retail ports</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Browser WebAssembly</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Live /play/</span><span class="cmp-sub">318 KiB gzip · 4,103 FPS · WebRTC cross-play</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">Desktop install required</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Offline WASM</span><span class="cmp-sub">Heavy generic web wrappers</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No web build</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No web build</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">60 Hz Console Coverage</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> 13 consoles</span><span class="cmp-sub">7 online + 6 offline (3DS, PS2, DC, PSP, Xbox, Wii)</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No console ports</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Select hosts</span><span class="cmp-sub">No 3DS/DC/PS2 60 Hz 3S core</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No console ports</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Legacy</span><span class="cmp-sub">Out-of-print discs / closed stores</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Revisions &amp; Arcade Timing</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Full + SH7604</span><span class="cmp-sub">990512 · 990608 · 4rd Strike · 15 regions · --arcade-timing</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Multi-set</span><span class="cmp-sub">All CPS-3 sets &amp; ROM hacks</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Reference</span><span class="cmp-sub">All CPS-3 revisions &amp; HBMAME</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Fixed ROM</span><span class="cmp-sub">990512 trilogy or XBLA 3SOE</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Fixed rev</span><span class="cmp-sub">990512, 990608, or PS2 diffs</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Steam .mbundle Auto-Detect</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Auto-detect</span><span class="cmp-sub">Desktop auto-detect + Browser drag-and-drop</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">MAME/FBNeo zips only</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">MAME/FBNeo zips only</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">Zips or Xbox 360 dumps</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Retail only</span><span class="cmp-sub">30th Anniversary on Steam</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: NETPLAY & BROADCAST -->
+            <div role="tabpanel" aria-labelledby="cmp-tab-netplay" data-tab-panel="cmp-tab-netplay" hidden="until-found">
+              <div class="perf-panel-inner">
+                <div tabindex="0" role="region" aria-labelledby="cmp-netplay-caption" class="table-wrapper">
+                  <table class="data-table cmp-table">
+                    <caption id="cmp-netplay-caption">Rollback Netcode, Transport Security, Replays &amp; Broadcast</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Capability</th>
+                        <th scope="col" class="cmp-qb-col">Quarterbox (SH-2)</th>
+                        <th scope="col">Fightcade 2</th>
+                        <th scope="col">RetroArch / MAME</th>
+                        <th scope="col">Static Recomps</th>
+                        <th scope="col">32-bit / PS2 &amp; Official</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Packet Auth &amp; Transport</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> SipHash + TLS 1.3</span><span class="cmp-sub">Wire v9 256-bit match secret · SipHash-2-4 UDP · anti-amp cookies · DTLS WebRTC</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Unauth UDP</span><span class="cmp-sub">Standard GGPO datagrams</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Unauth TCP/UDP</span><span class="cmp-sub">No per-packet MAC</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Unauth UDP</span><span class="cmp-sub">Plain room P2P</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Legacy</span><span class="cmp-sub">No per-packet SipHash MAC</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Rollback Engine &amp; Audio</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Click-Free 14f</span><span class="cmp-sub">64-smp de-click · 256-smp transient · ~1 ms poll · Early-Edge TX · 120f RLE</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Classic GGPO</span><span class="cmp-sub">Standard rollback audio</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Core rollback</span><span class="cmp-sub">None in MAME</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Basic P2P</span><span class="cmp-sub">No audio transient replay</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Legacy</span><span class="cmp-sub">2011 GGPO or wrapper rollback</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Cross-Play &amp; Hard-NAT Punch</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> 18+ LE+BE</span><span class="cmp-sub">Web + 7 consoles · 128-sock Birthday · CGNAT PBA · IPv6 · UPnP/PCP</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Desktop + relay</span><span class="cmp-sub">Desktop-only pool</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> RetroArch</span><span class="cmp-sub">Separate core pool</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Room codes</span><span class="cmp-sub">4 targets; no Hard-NAT sweeps</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Isolated</span><span class="cmp-sub">Win32, CLI IP, or dead</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Online Run-Ahead &amp; Target Lag</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> 0–3f online</span><span class="cmp-sub">Auto --netplay-target-lag · adaptive delay · fixed-clock support</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Offline only</span><span class="cmp-sub">Fixed 0–10f delay online</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Offline only</span><span class="cmp-sub">No online run-ahead</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Offline only</span><span class="cmp-sub">Standard rollback delay</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No online run-ahead</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Spectators, Co-op &amp; Cab Tools</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Full social</span><span class="cmp-sub">73-min late-join · Co-op Lab · Tournaments · Phone QR invites &amp; portal</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Spectators</span><span class="cmp-sub">No Co-op Lab or QR cab tools</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Basic</span><span class="cmp-sub">Spectators only</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Basic</span><span class="cmp-sub">Spectators only</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">None</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Integrity, Replays &amp; Broadcast</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> End-to-end</span><span class="cmp-sub">Per-pkt FNV-1a · [V] server re-sim · Pace telemetry · Spout2/Syphon/PipeWire</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Web archive</span><span class="cmp-sub">Public replays; no clean feed API</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Raw files</span><span class="cmp-sub">.bsv / .inp; no clean feed</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Local</span><span class="cmp-sub">Rewind; no server verify or clean feed</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Minimal</span><span class="cmp-sub">Local only / None</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: TRAINING LAB & AI -->
+            <div role="tabpanel" aria-labelledby="cmp-tab-lab" data-tab-panel="cmp-tab-lab" hidden="until-found">
+              <div class="perf-panel-inner">
+                <div tabindex="0" role="region" aria-labelledby="cmp-lab-caption" class="table-wrapper">
+                  <table class="data-table cmp-table">
+                    <caption id="cmp-lab-caption">Training Lab, Curated Trials, Diagnostics &amp; Neural AI</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Capability</th>
+                        <th scope="col" class="cmp-qb-col">Quarterbox (SH-2)</th>
+                        <th scope="col">Fightcade 2</th>
+                        <th scope="col">RetroArch / MAME</th>
+                        <th scope="col">Static Recomps</th>
+                        <th scope="col">32-bit / PS2 &amp; Official</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Zero-Lua Built-In Training Lab</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Built-in C17</span><span class="cmp-sub">Desktop, Web, Handhelds, FPGA &amp; Consoles</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> External Lua</span><span class="cmp-sub">Desktop community forks only</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">fbneo_libretro drops Lua</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Built-in</span><span class="cmp-sub">Core hitboxes &amp; frame log</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Basic</span><span class="cmp-sub">Console dummy or Win32</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Curated Trials &amp; Drills</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> 136 trials</span><span class="cmp-sub">95 Combo · 13 Parry · 13 Special · 10 Defense + Watch Demo</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Lua drills</span><span class="cmp-sub">Basic parry/hit-confirm modes</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">None built-in</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Basic</span><span class="cmp-sub">Evo #37 &amp; red parry</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> 3SOE / 3SR</span><span class="cmp-sub">No custom .scn pack format</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Frame Meter &amp; Input Grader</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Deep C17</span><span class="cmp-sub">60f SF6 meter · 18-verdict grader · Link Diag · 7 micro-trainers</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Lua HUD</span><span class="cmp-sub">Hitboxes &amp; basic frame data</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">External scripts only</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Standard</span><span class="cmp-sub">Frame meter; no input grader</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No meter or input grader</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Dummy OS &amp; Look-Ahead</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> 11 OS + Pred</span><span class="cmp-sub">8 slots · 11 OS macros · 21-fighter kara · Look-Ahead</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> 8 Lua slots</span><span class="cmp-sub">No snapshot look-ahead</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">None built-in</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Standard</span><span class="cmp-sub">Record/reversal; no OS macros</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Basic</span><span class="cmp-sub">Simple stance/record</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">1-Tap Combo / Replay to Drill</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> 1-tap .scn</span><span class="cmp-sub">Export live combo or match moment to a drill</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">Replay Takeover only</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">None</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">None</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">None</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Local Neural Sparring AI</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> C17 Mamba-2</span><span class="cmp-sub">Zero-dep AVX2/FMA neural AI + CPU+ defense tuner</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Arcade CPU</span><span class="cmp-sub">Standard 1999 CPU</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Arcade CPU</span><span class="cmp-sub">Standard 1999 CPU</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Arcade CPU</span><span class="cmp-sub">Standard 1999 CPU</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Arcade CPU</span><span class="cmp-sub">Standard 1999 CPU</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: VISUALS, AUDIO & EXTRAS -->
+            <div role="tabpanel" aria-labelledby="cmp-tab-visuals" data-tab-panel="cmp-tab-visuals" hidden="until-found">
+              <div class="perf-panel-inner">
+                <div tabindex="0" role="region" aria-labelledby="cmp-visuals-caption" class="table-wrapper">
+                  <table class="data-table cmp-table">
+                    <caption id="cmp-visuals-caption">Visuals, High-Hz Motion, Audio DSP &amp; Console Mode Extras</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Capability</th>
+                        <th scope="col" class="cmp-qb-col">Quarterbox (SH-2)</th>
+                        <th scope="col">Fightcade 2</th>
+                        <th scope="col">RetroArch / MAME</th>
+                        <th scope="col">Static Recomps</th>
+                        <th scope="col">32-bit / PS2 &amp; Official</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Zero-Pack Dynamic Lighting</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Built-in</span><span class="cmp-sub">Sobel normals · fireball lights · bloom · wet floor</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">Flat 1× output</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">Post-process shaders only</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">Widescreen only</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">Flat output</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Shaders &amp; 240p CRT Stack</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Full stack</span><span class="cmp-sub">Arcade CRT · librashader .slangp · 6 CRT patterns · native res</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Blitters</span><span class="cmp-sub">No .slangp or CRT patterns</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Mature</span><span class="cmp-sub">.slangp chains &amp; SwitchRes CRT</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Shaders</span><span class="cmp-sub">RetroArch shaders; no 240p suite</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Basic</span><span class="cmp-sub">Simple scanlines / TV filters</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">120–240 Hz Motion Tweening</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> 1× &amp; HD</span><span class="cmp-sub">119.2–238.4 Hz --tween + optional HDPZ poses</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> 59.6 Hz</span><span class="cmp-sub">No motion interpolation</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> 59.6 Hz</span><span class="cmp-sub">No motion interpolation</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> 59.6 Hz</span><span class="cmp-sub">No motion interpolation</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> 59.6 Hz</span><span class="cmp-sub">No motion interpolation</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Palettes &amp; Optional HD Packs</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> 19 colors + HD</span><span class="cmp-sub">Arcade/PS2/PS3/PalMod + user-supplied 4K Dual-Pen packs</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> ROM hacks</span><span class="cmp-sub">1× sprites only</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> 1× only</span><span class="cmp-sub">No live palette or HD pack engine</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Palette UI</span><span class="cmp-sub">1× sprites only</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Console sets</span><span class="cmp-sub">Extra colors or 720p FBA filter</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Audio DSP &amp; Optional HD Audio</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Pro mix</span><span class="cmp-sub">Split-bus DSP · Fighter-X pan · 24-slot Jukebox + QOA packs</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Raw PCM</span><span class="cmp-sub">Arcade PCM only</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Raw PCM</span><span class="cmp-sub">Arcade PCM only</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Custom OST</span><span class="cmp-sub">No split-bus DSP or HD voice pack</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> OST options</span><span class="cmp-sub">Arranged/OE OST (30th muffled)</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Classic NG/2I Stages &amp; Console Mode</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Full suite</span><span class="cmp-sub">37 NG/2I stages online · Visual Stage Select · 57 modifiers</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Vanilla</span><span class="cmp-sub">Separate games only</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Vanilla</span><span class="cmp-sub">Separate games only</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> NG/2I stages</span><span class="cmp-sub">No 57 PS2 System Direction mods</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> PS2 / 3SOE</span><span class="cmp-sub">System Direction; no NG/2I stages</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 5: QUALITY OF LIFE -->
+            <div role="tabpanel" aria-labelledby="cmp-tab-qol" data-tab-panel="cmp-tab-qol" hidden="until-found">
+              <div class="perf-panel-inner">
+                <div tabindex="0" role="region" aria-labelledby="cmp-qol-caption" class="table-wrapper">
+                  <table class="data-table cmp-table">
+                    <caption id="cmp-qol-caption">Quality-of-Life &amp; Comfort Features</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Capability</th>
+                        <th scope="col" class="cmp-qb-col">Quarterbox (SH-2)</th>
+                        <th scope="col">Fightcade 2</th>
+                        <th scope="col">RetroArch / MAME</th>
+                        <th scope="col">Static Recomps</th>
+                        <th scope="col">32-bit / PS2 &amp; Official</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Combat-Synced Rumble</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Built-in</span><span class="cmp-sub">Original rumble curves · PS3 DualShock 3 · DC Puru-Puru</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No force feedback</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">Arcade CPS-3 has no rumble</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No combat rumble</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Legacy</span><span class="cmp-sub">Select console discs only</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Fightcade 2 Replay Playback</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Built-in</span><span class="cmp-sub">--fightcade-replay · Replay Lab · .scn export · 119.2 Hz MP4</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Own client</span><span class="cmp-sub">FBNeo playback + Takeover</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">Incompatible formats</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">Own format only</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">None</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Fast Boot, Free Play &amp; Updates</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Instant</span><span class="cmp-sub">--fast-boot · Free Play · bundled SDL3 · Ed25519 updater</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Updater</span><span class="cmp-sub">Standard ROM boot; coin credit</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Manual</span><span class="cmp-sub">Core/BIOS/credit setup</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Portable</span><span class="cmp-sub">Manual beta updates</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Mixed</span><span class="cmp-sub">Shell intros / signed Win32</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Gamepad-First Online Menus</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Full pad UX</span><span class="cmp-sub">8-way Quick-Chat Wheel · Pad keypad · Phone QR · 2P Button Check</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Keyboard</span><span class="cmp-sub">Desktop window &amp; text chat</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Menu only</span><span class="cmp-sub">No quick-chat or QR join</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Basic</span><span class="cmp-sub">Room code entry</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Minimal</span><span class="cmp-sub">No QR or quick-chat wheel</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Ambilight, Bezels &amp; Accessibility</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Built-in</span><span class="cmp-sub">Ambilight 2.0 · 4K move-list bezels · Colourblind hitboxes · 2nd-screen moves</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">4:3 window only</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Static</span><span class="cmp-sub">Static overlay bezels only</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> None</span><span class="cmp-sub">No Ambilight or move bezels</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Static</span><span class="cmp-sub">Fixed 16:9 sidebars</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">15 Regions &amp; Bonus Modes</th>
+                        <td data-label="Quarterbox (SH-2)" class="cmp-qb-col"><span class="cmp-status cmp-yes"><span aria-hidden="true">✓</span> Live menu</span><span class="cmp-sub">All 15 regions · Unlimited Basketball Mod · --bonus/--ending · Alt+S PNGs</span></td>
+                        <td data-label="Fightcade 2"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Fixed ROM</span><span class="cmp-sub">Separate zip per region</span></td>
+                        <td data-label="RetroArch / MAME"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Fixed ROM</span><span class="cmp-sub">Separate zip per region</span></td>
+                        <td data-label="Static Recomps"><span class="cmp-status cmp-part"><span aria-hidden="true">◐</span> Extra modes</span><span class="cmp-sub">Survival/Tag; no live 15 regions</span></td>
+                        <td data-label="32-bit / PS2 &amp; Official"><span class="cmp-status cmp-no"><span aria-hidden="true">✕</span> Locked</span><span class="cmp-sub">Single regional build</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NETCODE ARCHITECTURE -->
+    <section id="netcode" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Wire v9 · Custom Rollback</p>
+            <h2>Custom Wire v9 rollback netcode</h2>
+            <p class="section-sub">Written in C17 from the socket layer up: SipHash-authenticated UDP packets, sub-frame socket polling, click-free rollback audio, Hard-NAT punching, and single-socket WebRTC.</p>
+          </div>
+          <a href="downloads.html#crossplay" class="btn btn-secondary btn-sm">Cross-Play Matrix</a>
+        </div>
+
+        <div class="qol-grid">
+          <article class="feature-card netcode-card">
+            <span class="badge badge-cyan">SipHash-2-4 · TLS 1.3</span>
+            <h3>Authenticated UDP &amp; Pinned Lobby</h3>
+            <p>Wire v9 signs every lobby UDP packet with a per-match 256-bit secret and SipHash-2-4 tag, pairs pinned Mbed TLS 1.3 lobby transport with DTLS 1.2 WebRTC, and guards handshakes with anti-amplification cookies and session nonces.</p>
+          </article>
+
+          <article class="feature-card netcode-card">
+            <span class="badge badge-gold">~1 ms Intake · 120f RLE</span>
+            <h3>Sub-Frame Polling &amp; Online Run-Ahead</h3>
+            <p>The frame loop polls UDP inside the inter-frame sleep window, sends Early-Edge input hints plus up to 120 frames of RLE redundancy, and supports 0 to 3 frames of online run-ahead with automatic target-lag balancing.</p>
+          </article>
+
+          <article class="feature-card netcode-card">
+            <span class="badge badge-gold">2,247 FPS Depth-8</span>
+            <h3>Click-Free Rollback Audio</h3>
+            <p>A 64-sample crossfade across rollback boundaries and 256-sample attack transient replay keep hits and parries clean during corrections. Incremental 256-byte dirty-block hashing holds 2,247 FPS depth-8 rollback on PC.</p>
+          </article>
+
+          <article class="feature-card netcode-card">
+            <span class="badge badge-green">Zero Match Relays</span>
+            <h3>128-Socket Hard-NAT Traversal</h3>
+            <p>Dual-port RFC 5780 STUN, second-IP ADM checks, RFC 7422 CGNAT port-block inference, UPnP/NAT-PMP/PCP, signed IPv6 proofs, 128-socket Birthday Attack sweeps, Double-PBA punching, and HMAC LAN hairpin bypass connect peers with zero match relays.</p>
+          </article>
+
+          <article class="feature-card netcode-card">
+            <span class="badge badge-green">Single-Socket WebRTC</span>
+            <h3>Unified LE+BE &amp; Browser Transport</h3>
+            <p>Custom ICE, DTLS 1.2, and unordered zero-retransmit SCTP DataChannels share the match's own UDP socket. Desktop, Browser <code>/play/</code>, mobile, TV, FPGA, and 7 Big-Endian and Little-Endian consoles join one <code>0x07827944</code> pool.</p>
+          </article>
+
+          <article class="feature-card netcode-card">
+            <span class="badge badge-cyan">Integrity &amp; Spectators</span>
+            <h3>Verified Replays &amp; Late-Join Spectators</h3>
+            <p>Per-packet FNV-1a checksums catch desyncs on the frame they occur. Server re-simulation marks verified replays <code>[V]</code>, pace telemetry logs stalls, and zero-rollback UDP spectators join up to 73 minutes late with 40-pair redundancy and withheld session nonces.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUALITY OF LIFE -->
+    <section id="qol" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Quality of Life</p>
+            <h2>Built-in quality of life</h2>
+            <p class="section-sub">Features that save time offline, on the couch, and during long online sets.</p>
+          </div>
+        </div>
+
+        <div class="qol-grid">
+          <article class="feature-card">
+            <h3>Combat-Synced Rumble</h3>
+            <p>Custom rumble curves react to heavy hits, parries, and supers on desktop pads, alongside DualShock 3 rumble on PS3 and Puru-Puru rumble on Dreamcast.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Fightcade 2 Replay Playback</h3>
+            <p>Open Fightcade 2 <code>sfiii3nr1</code> replays with <code>--fightcade-replay</code>. Pause, step single frames, inspect hitboxes, export <code>.scn</code> drills, or capture 119.2 Hz MP4 clips.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Fast Boot &amp; Zero Setup</h3>
+            <p>Desktop zips bundle SDL3 3.4.20. Free Play defaults on, <code>--fast-boot</code> and <code>--fast-transitions</code> trim wait time, Steam <code>.mbundle</code> files auto-detect, saves stay portable, and updates verify with Ed25519.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Controller-First Online Menus</h3>
+            <p>Use the 8-way Gamepad Quick-Chat Wheel (<kbd>R3</kbd> / <kbd>Y</kbd>), pad keypad entry, Phone QR room invites and guest cab login, 2P Character Select Button Check, and Fight Request standby without a keyboard.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Ambilight, Bezels &amp; Accessibility</h3>
+            <p>Includes stage-reactive Ambilight 2.0 pillarboxes, 4K per-fighter move-list bezels, a Colourblind hitbox palette, Wii U GamePad and 3DS bottom-screen move lists, and lossless <kbd>Alt</kbd>+<kbd>S</kbd> PNG screenshots.</p>
+          </article>
+          <article class="feature-card">
+            <h3>15 Regions &amp; Bonus Modes</h3>
+            <p>Switch all 15 arcade board regions from the menu, jump to Character Select, <code>--bonus</code>, or <code>--ending</code>, or practice on the endless Unlimited Basketball Parry Mod.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE HEAD-TO-HEAD EXPLORER -->
+    <section id="head-to-head" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Head-To-Head</p>
+            <h2>Compare against a specific setup</h2>
+            <p class="section-sub">Pick a baseline to inspect differences in platform support, netcode, training tools, and file compatibility.</p>
+          </div>
+        </div>
+
+        <div class="h2h-pills" role="tablist" aria-label="Head-to-head baselines" data-h2h-tabs>
+          <button type="button" class="filter-btn" role="tab" id="h2h-tab-fc2" aria-selected="true" tabindex="0">vs. Fightcade 2</button>
+          <button type="button" class="filter-btn" role="tab" id="h2h-tab-recomp" aria-selected="false" tabindex="-1">vs. Static Recomps</button>
+          <button type="button" class="filter-btn" role="tab" id="h2h-tab-ports" aria-selected="false" tabindex="-1">vs. 32-bit &amp; PS2 Ports</button>
+          <button type="button" class="filter-btn" role="tab" id="h2h-tab-emu" aria-selected="false" tabindex="-1">vs. RetroArch &amp; MAME</button>
+          <button type="button" class="filter-btn" role="tab" id="h2h-tab-official" aria-selected="false" tabindex="-1">vs. Official Ports</button>
+        </div>
+
+        <div class="h2h-panels">
+          <div role="tabpanel" aria-labelledby="h2h-tab-fc2" data-h2h-panel="h2h-tab-fc2">
+            <div class="h2h-grid">
+              <article class="h2h-card h2h-card-qb">
+                <span class="badge badge-gold">What Quarterbox Adds</span>
+                <h3>Quarterbox (SH-2) vs. Fightcade 2</h3>
+                <ul class="h2h-list">
+                  <li><strong>25 platforms vs. desktop-only:</strong> Cross-play across Desktop (including Windows ARM64), 318 KiB Browser <code>/play/</code>, Android, PortMaster, Pi 4, webOS OLED TV, MiSTer FPGA, and 7 online consoles in one pool, plus 6 offline 60 Hz retro console ports.</li>
+                  <li><strong>Custom Wire v9 rollback stack:</strong> 256-bit match-secret SipHash-2-4 authenticated UDP, 64-sample click-free rollback audio, ~1 ms sleep-polling with Early-Edge TX and 120f RLE redundancy, 0 to 3 frames of online run-ahead with automatic target-lag tuning, 128-socket Hard-NAT/CGNAT traversal, Co-op Online Training, Tournaments, and 73-minute late-join spectators.</li>
+                  <li><strong>Built-in C17 Training Lab &amp; 136 Trials:</strong> 60-frame meter, 18-verdict input grader, link diagnostics, 11 OS macros, and Replay Lab run across devices with no desktop Lua scripts.</li>
+                  <li><strong>Rendering, audio &amp; broadcast:</strong> Built-in Sobel dynamic lighting and bloom, <code>librashader</code> <code>.slangp</code> shaders, 120–240 Hz tweening, 37 NG/2I stages online, Console Mode + 57 modifiers, zero-SDK OBS clean feeds, live SSE telemetry, and C17 Mamba-2 AI.</li>
+                </ul>
+              </article>
+              <article class="h2h-card">
+                <span class="badge badge-muted">Notes &amp; Compatibility</span>
+                <h3>Fightcade Replay Bridge</h3>
+                <ul class="h2h-list">
+                  <li><strong>Open Fightcade replays in Replay Lab:</strong> Pass any Fightcade 2 <code>sfiii3nr1</code> replay via <code>--fightcade-replay</code> to step single frames, inspect hitboxes, export any moment to a <code>.scn</code> drill, or render 4K / 119.2 Hz MP4 clips.</li>
+                  <li><strong>Zero-relay P2P design:</strong> Fightcade 2 pairs an established global Elo pool with server relay fallback and user Lua scripts. Quarterbox keeps all matches peer-to-peer (IPv6, UPnP/PCP, Birthday-Attack, CGNAT PBA, WebRTC) with zero match relays.</li>
+                  <li><strong>Multi-revision SH-2 support:</strong> Quarterbox runs <code>990512</code>, <code>990608</code>, and <em>4rd Strike</em> (<code>sfiii4n.zip</code>) with opt-in SH7604 <code>--arcade-timing</code> within 2% of CPS-3 silicon.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="h2h-tab-recomp" data-h2h-panel="h2h-tab-recomp" hidden="until-found">
+            <div class="h2h-grid">
+              <article class="h2h-card h2h-card-qb">
+                <span class="badge badge-gold">What Quarterbox Adds</span>
+                <h3>Quarterbox (SH-2) vs. Static Recompilations</h3>
+                <ul class="h2h-list">
+                  <li><strong>25 platforms &amp; locked ARM pacing:</strong> Static recomps cover 2 to 4 desktop and Android targets with reported Shield dips (55–57 fps). Quarterbox ships 25 targets (including Browser WASM, Win ARM64, PortMaster, Pi 4, webOS, MiSTer, and 13 consoles) and holds 4K60 (<code>9.10 ms/f</code>) and 1080p120 (<code>5.39 ms/f</code>) HD on Shield TV Pro.</li>
+                  <li><strong>Full online stack vs. basic room codes:</strong> Unified LE+BE cross-play across 18+ devices, Wire v9 SipHash-authenticated UDP, TLS 1.3 Lobby, Quick Match, Tournaments, Fight Request, 0 to 3 frames of online run-ahead, Co-op Online Training, and server-verified cloud replays.</li>
+                  <li><strong>Deeper lab, visuals &amp; broadcast:</strong> Adds built-in dynamic lighting and bloom, 120–240 Hz tweening, open 4K Dual-Pen HD and QOA audio pack engines, 136 trials + 18-verdict grader + 11 OS macros, Replay Lab + FC2 playback, Steam <code>.mbundle</code> auto-detect, OBS clean feeds, and C17 Mamba-2 AI.</li>
+                </ul>
+              </article>
+              <article class="h2h-card">
+                <span class="badge badge-muted">Notes &amp; Architecture</span>
+                <h3>Clean-Room SH-2 JIT vs. AOT C++</h3>
+                <ul class="h2h-list">
+                  <li><strong>Lower runtime overhead:</strong> Ahead-of-time C++ recompilers carry virtual-register or console-GPU wrapper layers (such as Xenia Xenos backends for XBLA dumps).</li>
+                  <li><strong>Standard ROM inputs:</strong> Quarterbox compiles raw SH-2 machine code across 8 host architectures, booting standard MAME zips, Steam <code>.mbundle</code> archives, <code>990608</code>, and <code>sfiii4n.zip</code> without rare console dumps.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="h2h-tab-ports" data-h2h-panel="h2h-tab-ports" hidden="until-found">
+            <div class="h2h-grid">
+              <article class="h2h-card h2h-card-qb">
+                <span class="badge badge-gold">What Quarterbox Adds</span>
+                <h3>Quarterbox (SH-2) vs. 32-bit &amp; PS2 Decomp Ports</h3>
+                <ul class="h2h-list">
+                  <li><strong>64-bit, ARM, Web &amp; Console reach:</strong> 32-bit fixed-memory-map clients stay tied to x86 Windows (Wine on Linux, no macOS). Quarterbox runs across 64-bit desktop, Windows ARM64, Apple Silicon, 318 KiB Browser WASM, handhelds, TVs, FPGA, and 13 consoles.</li>
+                  <li><strong>Pure arcade CPS-3 execution:</strong> PS2 decomp ports inherit 2004 PS2-vs-arcade timing and struct quirks and require PS2 disc archives. Quarterbox runs original arcade CPS-3 ROMs while adding Console Mode, 57 modifiers, and optional PS2/PS3 palette and audio import.</li>
+                  <li><strong>Full modern toolset:</strong> Wire v9 SipHash P2P + TLS 1.3 Lobby, Replay Lab + FC2 replay playback, 136 trials + 60f meter + 18-verdict grader, built-in dynamic lighting, <code>.slangp</code> shaders, 120–240 Hz tweening, 37 NG/2I stages, OBS clean feeds, and Mamba-2 AI.</li>
+                </ul>
+              </article>
+              <article class="h2h-card">
+                <span class="badge badge-muted">Notes &amp; Architecture</span>
+                <h3>Cross-Architecture Portability</h3>
+                <ul class="h2h-list">
+                  <li><strong>No fixed-address or 32-bit limits:</strong> Quarterbox's clean-room SH-2 core and ABI-invariant state serialization match bit-for-bit across 32-bit, 64-bit, Little-Endian, and Big-Endian CPUs.</li>
+                  <li><strong>3DS &amp; retro consoles included:</strong> Quarterbox's ARMv6K JIT + PICA200 3DS build hits 58.8–60.0 Hz (<code>4.47 ms</code> p50 in Azahar) beside 60 Hz PS2, Dreamcast, Original Xbox, and PSP builds (physical retail hardware sign-off ongoing).</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="h2h-tab-emu" data-h2h-panel="h2h-tab-emu" hidden="until-found">
+            <div class="h2h-grid">
+              <article class="h2h-card h2h-card-qb">
+                <span class="badge badge-gold">What Quarterbox Adds</span>
+                <h3>Quarterbox (SH-2) vs. RetroArch &amp; MAME</h3>
+                <ul class="h2h-list">
+                  <li><strong>Dedicated 3rd Strike engine:</strong> 49,649 FPS pure sim headroom, built-in C17 Training Lab + 136 trials, Replay Lab, dynamic normal lighting, 120–240 Hz tweening, 37 NG/2I stages, Console Mode, OBS clean feeds, and local Mamba-2 neural AI.</li>
+                  <li><strong>Built-in <code>.slangp</code> + CRT stack and Libretro core:</strong> Standalone Quarterbox runs RetroArch <code>.slangp</code> shader chains via <code>librashader</code> beside <code>384x224@59.60Hz</code> CRT modes, 6 built-in 240p calibration patterns, and opt-in SH7604 <code>--arcade-timing</code>, plus ships <code>cps3_sh2_libretro</code> for RetroArch users.</li>
+                  <li><strong>Unified online rollback across 18+ devices:</strong> Includes Wire v9 SipHash-authenticated UDP, 0 to 3 frames of online run-ahead, TLS 1.3 Lobby, Tournaments, and Browser/Console WebRTC cross-play.</li>
+                </ul>
+              </article>
+              <article class="h2h-card">
+                <span class="badge badge-muted">Notes &amp; Architecture</span>
+                <h3>Dedicated Engine vs. Multi-System Archivist</h3>
+                <ul class="h2h-list">
+                  <li><strong>Single-game depth:</strong> MAME and RetroArch span hundreds of arcade systems and HBMAME hacks. Quarterbox focuses its C17 engine, typed memory hooks, and 8 JITs on <em>3rd Strike</em> speed, tools, and portability.</li>
+                  <li><strong>MiSTer FPGA included:</strong> Quarterbox packages static SH-2 hosts for DE10-Nano (240p RGB/Y-C CRT) and DE25-Nano MiSTerX with Hard-NAT UDP and Lobby cross-play.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="h2h-tab-official" data-h2h-panel="h2h-tab-official" hidden="until-found">
+            <div class="h2h-grid">
+              <article class="h2h-card h2h-card-qb">
+                <span class="badge badge-gold">What Quarterbox Adds</span>
+                <h3>Quarterbox (SH-2) vs. Official Commercial Ports</h3>
+                <ul class="h2h-list">
+                  <li><strong>Cabinet latency &amp; 59.599491 Hz pacing:</strong> Cuts the 3 to 5 frames of wrapper lag and muffled audio mix in commercial bundles, adding VRR exclusive fullscreen, <code>--frame-delay</code>, and offline or online run-ahead.</li>
+                  <li><strong>Expanded 3SOE &amp; PS2 Console Mode:</strong> Combines 136 built-in trials (95 Combo + 13 Parry + Watch Demo), 60-frame meter, hitboxes, 19-color Console palettes, 57 System Direction modifiers, 37 classic NG/2I stages, and optional PS2/PS3 Arranged and OE Remix audio import.</li>
+                  <li><strong>Active zero-relay cross-play:</strong> Runs across PC, Browser, mobile, TV, handhelds, and consoles where 3SOE's 7th-gen servers have shut down and 30th Anniversary lobbies sit sparse.</li>
+                </ul>
+              </article>
+              <article class="h2h-card">
+                <span class="badge badge-muted">Notes &amp; Compatibility</span>
+                <h3>Loads Your Steam Copy on Launch</h3>
+                <ul class="h2h-list">
+                  <li><strong>Zero-copy Steam ROM support:</strong> If you own <em>Street Fighter 30th Anniversary Collection</em> on Steam, Quarterbox finds and loads its official <code>.mbundle</code> files on launch, unlocking 3rd Strike and all 37 classic NG and 2I stages.</li>
+                  <li><strong>Use your own PS2 / PS3 disc assets:</strong> Optional offline tools let owners import their own PS2 <code>SF33RD.AFS</code> or PS3 <code>USRDIR</code> audio and color sets into Quarterbox's 48 kHz QOA jukebox and palette switcher.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXECUTION MODELS -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Execution Models</p>
+            <h2>How the SH-2 JIT compares to other engines</h2>
+            <p class="section-sub">Each 3rd Strike release rests on a different execution model. That choice determines platform reach, frame-time budget, and tool depth.</p>
+          </div>
+          <a href="technology.html" class="btn btn-secondary btn-sm">Papers &amp; Algorithms</a>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card arch-card-lead">
+            <span class="badge badge-gold">Quarterbox Architecture</span>
+            <h3>Clean-Room Multi-Arch SH-2 JIT + Typed Host Adapters</h3>
+            <p>Compiles raw SH-2 machine code across <strong>8 custom JITs</strong> (x86-64, x86-32, ARM64, ARM32/ARMv6K, PPC32 BE, MIPS R5900, Allegrex MIPS32, SH-4) plus 318 KiB zero-Asyncify WASM. Typed <code>WORK_RAM</code> readers and zero-overhead PC hooks drive Training Lab, dynamic lighting, HD tagging, neural AI, and live telemetry.</p>
+            <p class="arch-takeaway"><strong>Result:</strong> Raw ROM support (<code>990512</code>, <code>990608</code>, <em>4rd Strike</em>, Dual-ROM NG/2I), 49,649 FPS PC speed, 60 Hz on 16 MB Dreamcast and 32 MB PS2, and one unified LE+BE cross-play pool.</p>
+          </article>
+
+          <article class="arch-card">
+            <span class="badge badge-muted">General-Purpose Emulators</span>
+            <h3>Multi-System Wrappers</h3>
+            <p>General emulators run broad arcade libraries, but keep game internals behind opaque virtual machines. That forces desktop-only Lua scripts for training, raises per-frame CPU cost, and blocks unified browser/console cross-play and built-in normal lighting.</p>
+          </article>
+
+          <article class="arch-card">
+            <span class="badge badge-muted">Static Recompilations</span>
+            <h3>Ahead-Of-Time C++ Translation</h3>
+            <p>Static recompilation translates fixed ROMs into C++ with virtual-register or console-GPU wrapper layers. That adds runtime cost on constrained ARM and console hardware and complicates multi-arch LE+BE cross-play and compact browser WASM builds.</p>
+          </article>
+
+          <article class="arch-card">
+            <span class="badge badge-muted">Fixed-Map 32-bit &amp; PS2 Ports</span>
+            <h3>Single-Target Decompilations</h3>
+            <p>32-bit fixed-memory-map ports stay confined to x86 Windows without 64-bit macOS, ARM, web, or console builds. PS2-based ports carry 2004 console-vs-arcade logic, struct, and character-ID differences instead of executing original CPS-3 arcade ROMs.</p>
+          </article>
+        </div>
+
+        <p class="compare-footnote">Verification note: Desktop (Windows x64, Linux), Nvidia Shield TV Pro, LG webOS OLED TV, Raspberry Pi 4, and MiSTer DE10-Nano have real-hardware runs. Console builds (7 online, 6 offline 60 Hz), Windows ARM64, PortMaster, and MiSTer DE25-Nano pass emulator, QEMU, or PE audits while physical retail hardware sign-off continues. Quarterbox uses zero-relay P2P and distributes no ROMs or copyrighted assets.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">QB</span>
+          <span>QUARTERBOX</span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="guide.html">Guide &amp; FAQ</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/releases">Releases</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/LICENSE">License</a></li>
+          <li><a href="https://github.com/quarterbox/quarterbox.github.io/blob/main/THIRD_PARTY_NOTICES.md">Notices</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">
+        Quarterbox clean-room SH-2 binary release. Independent, non-commercial preservation project not affiliated with, authorized, or endorsed by Capcom Co., Ltd. or Sega. <em>Street Fighter</em>, <em>Street Fighter III</em>, and <em>CPS3</em> are trademarks of their respective owners. No ROM images or copyrighted game assets are distributed or hosted here.
+      </p>
+    </div>
+  </footer>
+
+  <script defer src="assets/site.js"></script>
+</body>
+</html>
