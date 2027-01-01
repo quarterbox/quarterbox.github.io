@@ -92,7 +92,7 @@
             <span class="step-num">2</span>
             <div>
               <h3>Add ROM</h3>
-              <p>Use installed Steam SF30AC or place <code>sfiii3nr1.zip</code> into <code>assets/</code>.</p>
+              <p>Use installed Steam SF30AC, place <code>sfiii3nr1.zip</code> into <code>assets/</code>, or check <a href="#roms">all-platform ROM paths</a> below.</p>
             </div>
           </li>
           <li class="step-item">
@@ -193,7 +193,139 @@
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section id="roms" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Bring Your Own ROM</p>
+            <h2>Where to Put Your ROM (All Platforms)</h2>
+            <p class="section-sub">Supply MAME <code>sfiii3nr1.zip</code> (non-merged, split alongside <code>sfiii3.zip</code>, or merged), Steam's <em>Street Fighter 30th Anniversary Collection</em> on desktop/browser, or extracted <code>sf3.bin</code> + <code>cg.bin</code> on consoles. Optional <code>sfiiin.zip</code> and <code>sfiii2n.zip</code> in the same folder unlock the 37 classic NG/2I stages.</p>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="rom-paths-caption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="rom-paths-caption">ROM folder locations across every Quarterbox platform</caption>
+            <thead>
+              <tr>
+                <th scope="col">Platform</th>
+                <th scope="col">Where to place <code>sfiii3nr1.zip</code></th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Windows / macOS / Linux</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>assets/</code> beside <code>cps3_sdl</code>, or drag &amp; drop onto the window</td>
+                <td data-label="Notes">Also auto-detects Steam SF30AC, Fightcade, RetroArch, <code>~/ROMs</code>, and <code>~/Downloads</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Browser (<code>/play/</code>)</th>
+                <td data-label="Where to place sfiii3nr1.zip">Drop <code>sfiii3nr1.zip</code> or Steam <code>.mbundle</code> onto the page</td>
+                <td data-label="Notes">Stored locally in browser OPFS; nothing is uploaded</td>
+              </tr>
+              <tr>
+                <th scope="row">Android (TV / Shield / Phone)</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>/sdcard/Android/data/org.cps3.sfiii3/files/assets/</code></td>
+                <td data-label="Notes">Also probes <code>/sdcard/cps3/</code>, <code>/sdcard/ROMs/mame/</code>, <code>/sdcard/ROMs/fbneo/</code>, and <code>/sdcard/Download/</code></td>
+              </tr>
+              <tr>
+                <th scope="row">LG webOS Smart TV</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>/media/developer/cps3/assets/</code> or <code>/media/developer/cps3/roms/</code></td>
+                <td data-label="Notes">Also probes USB drives at <code>/tmp/usb/sda/sda1/cps3/assets/</code> (or USB root)</td>
+              </tr>
+              <tr>
+                <th scope="row">PortMaster Handhelds</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>ports/quarterbox_3s/assets/</code></td>
+                <td data-label="Notes">Also reuses your device's existing <code>fbneo</code>, <code>mame</code>, <code>arcade</code>, or <code>cps3</code> ROM folder</td>
+              </tr>
+              <tr>
+                <th scope="row">Batocera / Raspberry Pi 4</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>/userdata/roms/mame/</code> or <code>/userdata/roms/ports/sf3-cps3/assets/</code></td>
+                <td data-label="Notes">Extract <code>sf3-cps3/</code> and <code>sf3-cps3.sh</code> into <code>/userdata/roms/ports/</code></td>
+              </tr>
+              <tr>
+                <th scope="row">MiSTer FPGA (DE10 &amp; DE25)</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>/media/fat/games/CPS3/</code> or <code>/media/fat/games/mame/</code></td>
+                <td data-label="Notes">Launch from MiSTer Scripts menu</td>
+              </tr>
+              <tr>
+                <th scope="row">RetroArch (Libretro)</th>
+                <td data-label="Where to place sfiii3nr1.zip">Any ROM folder via <strong>Load Content</strong></td>
+                <td data-label="Notes">Put optional <code>sfiiin.zip</code> / <code>sfiii2n.zip</code> beside it or in <code>system/cps3/</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Nintendo Switch</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>sdmc:/switch/cps3/</code> or <code>sdmc:/roms/mame/</code></td>
+                <td data-label="Notes">Launch via Title Override (hold R) for ARM64 JIT</td>
+              </tr>
+              <tr>
+                <th scope="row">PlayStation 4 / PS5</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>/data/cps3/</code> or <code>/mnt/usb0/cps3/</code></td>
+                <td data-label="Notes">Install <code>cps3_sh2_ps4.pkg</code> (or unpack for shadPS4)</td>
+              </tr>
+              <tr>
+                <th scope="row">Xbox Series X|S (Dev Mode)</th>
+                <td data-label="Where to place sfiii3nr1.zip">App <code>LocalState</code> folder or USB drive <code>cps3/</code></td>
+                <td data-label="Notes">Sideload <code>cps3_sh2_xbox_uwp.msix</code> via Xbox Device Portal</td>
+              </tr>
+              <tr>
+                <th scope="row">Nintendo Wii U</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>sd:/wiiu/apps/cps3/</code></td>
+                <td data-label="Notes">Copy <code>wiiu/apps/cps3/cps3_sh2_wiiu.wuhb</code> for Aroma (or launch in Cemu)</td>
+              </tr>
+              <tr>
+                <th scope="row">PlayStation Vita / PSTV</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>ux0:data/cps3/</code></td>
+                <td data-label="Notes">Install <code>cps3_sh2_vita.vpk</code> via VitaShell</td>
+              </tr>
+              <tr>
+                <th scope="row">PlayStation 3</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>/dev_hdd0/cps3/</code> or <code>/dev_usb000/cps3/</code></td>
+                <td data-label="Notes">Also checks <code>/dev_hdd0/game/CPS300001/USRDIR/assets/</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Xbox 360 (RGH / JTAG)</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>usb:/cps3/</code></td>
+                <td data-label="Notes">Copy <code>xenon.elf</code> to FAT32 USB root and boot XeLL-Reloaded</td>
+              </tr>
+              <tr>
+                <th scope="row">Nintendo Wii / GameCube</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>sd:/apps/cps3/</code></td>
+                <td data-label="Notes">Accepts <code>sfiii3nr1.zip</code> or extracted <code>sf3.bin</code> + <code>cg.lz4p</code> / <code>cg.bin</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Nintendo 3DS</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>sdmc:/3ds/cps3/</code></td>
+                <td data-label="Notes">Copy <code>3ds/cps3/cps3_sh2_3ds.3dsx</code> or install optional <code>.cia</code> via FBI</td>
+              </tr>
+              <tr>
+                <th scope="row">PlayStation Portable</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>ms0:/PSP/GAME/CPS3/</code></td>
+                <td data-label="Notes">Requires 64 MB PSP-2000/3000 (MEMSIZE=1) or PPSSPP</td>
+              </tr>
+              <tr>
+                <th scope="row">PlayStation 2</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>mass:/CPS3/</code> (USB), <code>host:CPS3/</code>, or <code>cdrom0:\CPS3\</code></td>
+                <td data-label="Notes">Launch <code>cps3_sh2_ps2.elf</code> via uLaunchELF / OPL / ps2link or PCSX2</td>
+              </tr>
+              <tr>
+                <th scope="row">Original Xbox</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>E:\Games\CPS3\</code> (or <code>E:\Games\CPS3\assets\</code>, <code>D:\assets\</code>)</td>
+                <td data-label="Notes">Copy <code>default.xbe</code> to <code>E:\Games\CPS3\</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Sega Dreamcast</th>
+                <td data-label="Where to place sfiii3nr1.zip"><code>/sd/</code> or <code>/sd/roms/mame/</code> (SD adapter), or <code>/cd/</code></td>
+                <td data-label="Notes">Place beside <code>1ST_READ.BIN</code> on personal disc / GDEMU image</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
