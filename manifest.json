@@ -2,153 +2,153 @@
   "schema_version": 2,
   "tag": "rolling-sh2-pre-release",
   "channel": "sh2-public",
-  "commit": "3357a1e32780e6d42e3d6f9af7252d01ee49479f",
-  "version": 2,
+  "commit": "ebc12e51ec43bd666d420ebe1277226a443ad4fe",
+  "version": 3,
   "sim_version": 8,
   "files": [
     {
-      "name": "quarterbox-3ds-armv6-v2-3357a1e3.zip",
+      "name": "quarterbox-3ds-armv6-v3-ebc12e51.zip",
       "sha256": "10218d34d4438d5947401da35759b4e7b503c4d981c09966f42ed9fd8ea2b297",
       "bytes": 1720917,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-3ds-armv6-v2-3357a1e3.zip"
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-3ds-armv6-v3-ebc12e51.zip"
     },
     {
-      "name": "quarterbox-android-arm64-v8a-v2-3357a1e.apk",
-      "sha256": "b08689f281f1dfdecab40698e61d49d020cb0ccdc0386dfc3f5f79ddd630d94e",
+      "name": "quarterbox-android-arm64-v8a-v3-ebc12e5.apk",
+      "sha256": "4c9fc44dfc7f51ea3fa273a96e581a73ff5fb378f1791507ade7352e2ad9df11",
       "bytes": 3781368,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-android-arm64-v8a-v2-3357a1e.apk"
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-android-arm64-v8a-v3-ebc12e5.apk"
     },
     {
-      "name": "quarterbox-batocera-arm64-v2-3357a1e.zip",
-      "sha256": "e45e582b257effe665e293d4762ae4daab95248cad50017ff43a332e4b73c3e7",
-      "bytes": 4120829,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-batocera-arm64-v2-3357a1e.zip"
+      "name": "quarterbox-batocera-arm64-v3-ebc12e5.zip",
+      "sha256": "97ee837c7c91984ff6fe94218ec20c6d22c55de49d11b0a79101cdb65b1f76ec",
+      "bytes": 4120704,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-batocera-arm64-v3-ebc12e5.zip"
     },
     {
-      "name": "quarterbox-dreamcast-sh4-v2-3357a1e.zip",
-      "sha256": "a99916ceb52b02edf94fd8d17d755896dabf05da00e7e54e5fec63f3f6e9ad03",
+      "name": "quarterbox-dreamcast-sh4-v3-ebc12e5.zip",
+      "sha256": "9a7d25f3427b951cc24b6b2e5e83d22635112e6d8c83f59ecf1d622859070425",
       "bytes": 864231,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-dreamcast-sh4-v2-3357a1e.zip"
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-dreamcast-sh4-v3-ebc12e5.zip"
     },
     {
-      "name": "quarterbox-libretro-v2-3357a1e.zip",
-      "sha256": "70ef602fe33926b8b9effb10e4eb56aa3a78e8b5ade437f0dd598bfe4fcfdf66",
+      "name": "quarterbox-libretro-v3-ebc12e5.zip",
+      "sha256": "c9f2406c51b0fb6deffac325b9c543dec4ecee2e16d44c7e4ae989e0c4b5f143",
       "bytes": 7631300,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-libretro-v2-3357a1e.zip"
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-libretro-v3-ebc12e5.zip"
     },
     {
-      "name": "cps3-sdl-sh2-linux-arm64-v2-3357a1e.zip",
-      "sha256": "d1632193769b468f2852d5ca81e3112846ef99389820f1fb4a55cbfaa1b5f5aa",
-      "bytes": 4396591,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-linux-arm64-v2-3357a1e.zip"
+      "name": "cps3-sdl-sh2-linux-arm64-v3-ebc12e5.zip",
+      "sha256": "ed9b4640e825f54c0f9c207167e55599312b8cc39979848b3767d46b5ad8a2b0",
+      "bytes": 4396229,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-linux-arm64-v3-ebc12e5.zip"
     },
     {
-      "name": "cps3-sdl-sh2-linux-x86_64-v2-3357a1e.zip",
-      "sha256": "02ec6793da1c5c522a16cf5e6f84a9f2fe9f411e5181e0a85090a7ac1516d391",
-      "bytes": 4853794,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-linux-x86_64-v2-3357a1e.zip"
+      "name": "cps3-sdl-sh2-linux-x86_64-v3-ebc12e5.zip",
+      "sha256": "d819fafea09cf52047d82f6dfe085f46e5008c9b10c85878d211380ee0ac3a85",
+      "bytes": 4853934,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-linux-x86_64-v3-ebc12e5.zip"
     },
     {
-      "name": "cps3-sdl-sh2-macos-universal-v2-3357a1e.zip",
-      "sha256": "4ff0085e37ffdc8b5a3d0e47bc1a355983b1a9b9b595847ae5deb5e8d4340137",
-      "bytes": 7790040,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-macos-universal-v2-3357a1e.zip"
+      "name": "cps3-sdl-sh2-macos-universal-v3-ebc12e5.zip",
+      "sha256": "6ded9a0c8ff7505db55dec92b37bf45ea774ce12e634686ad0199c5fa2e604b4",
+      "bytes": 7790558,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-macos-universal-v3-ebc12e5.zip"
     },
     {
-      "name": "quarterbox-mister-arm-v2-3357a1e.zip",
-      "sha256": "e60c78235beda7f7a24a0b0dabb834b2cb2bd27718fc9ae41f5c56b444be885c",
-      "bytes": 5658803,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-mister-arm-v2-3357a1e.zip"
+      "name": "quarterbox-mister-arm-v3-ebc12e5.zip",
+      "sha256": "9af37a3730704cbc41e6e201bbcd7b224646c6c693ccdfc420d5df3bb5ad62e8",
+      "bytes": 5658941,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-mister-arm-v3-ebc12e5.zip"
     },
     {
-      "name": "quarterbox-portmaster-arm-v2-3357a1e.zip",
-      "sha256": "679dad6dc726dbef2b05b76f089f1860c64e09af85429f404c17672ce0a10500",
-      "bytes": 8610859,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-portmaster-arm-v2-3357a1e.zip"
+      "name": "quarterbox-portmaster-arm-v3-ebc12e5.zip",
+      "sha256": "1165c08f02803a7a0e47b13023961d8bce745593fd5977691b82e2167a23ada5",
+      "bytes": 8612047,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-portmaster-arm-v3-ebc12e5.zip"
     },
     {
-      "name": "quarterbox-ps2-mips-v2-3357a1e.zip",
-      "sha256": "3e61369676466746a7b97f699332d173e6a58d80ceba1cdbf33ddd7e8f777577",
+      "name": "quarterbox-ps2-mips-v3-ebc12e5.zip",
+      "sha256": "7c019c38d754ee5389824b86ec4ed9594c443470c84376de7da386ee016620fb",
       "bytes": 903768,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-ps2-mips-v2-3357a1e.zip"
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-ps2-mips-v3-ebc12e5.zip"
     },
     {
-      "name": "quarterbox-ps3-ppc64-v2-3357a1e.zip",
-      "sha256": "a8d4ba9c9d4610d99681db0168d3a876eb3629945dba20742372b0cd280cc11f",
-      "bytes": 1790244,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-ps3-ppc64-v2-3357a1e.zip"
+      "name": "quarterbox-ps3-ppc64-v3-ebc12e5.zip",
+      "sha256": "d2773a271ead42757b38f86d238f4cfbbb948897cd24b8fc1e2b051731c5c5aa",
+      "bytes": 1790372,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-ps3-ppc64-v3-ebc12e5.zip"
     },
     {
-      "name": "quarterbox-ps4-x64-v2-3357a1e3.zip",
-      "sha256": "99c86d8765d722e4ef9d32dd66340c820dc8e04829c46c46d1cc8a72b7cf77cd",
-      "bytes": 5981000,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-ps4-x64-v2-3357a1e3.zip"
+      "name": "quarterbox-ps4-x64-v3-ebc12e51.zip",
+      "sha256": "522f3dfbc652d650f63eb5f92802f7d7058fc4fb078e6ae064c67ebe4ed7fc19",
+      "bytes": 5981005,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-ps4-x64-v3-ebc12e51.zip"
     },
     {
-      "name": "quarterbox-psp-mips32-v2-3357a1e3.zip",
+      "name": "quarterbox-psp-mips32-v3-ebc12e51.zip",
       "sha256": "302403d1b951792d1eafd996506b2ae742e8303eaab69210671b286a9c1d650d",
       "bytes": 322645,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-psp-mips32-v2-3357a1e3.zip"
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-psp-mips32-v3-ebc12e51.zip"
     },
     {
-      "name": "quarterbox-switch-arm64-v2-3357a1e.zip",
-      "sha256": "52db1d40dc679cb34c7f1515472c4c3b0053ac59f4c6d9b8d1b2d7840a6a4bba",
-      "bytes": 1661443,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-switch-arm64-v2-3357a1e.zip"
+      "name": "quarterbox-switch-arm64-v3-ebc12e5.zip",
+      "sha256": "3d701d4437f21de0ec8cd66befac636344b5217bba45d77937e8dcc64d53fc16",
+      "bytes": 1661586,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-switch-arm64-v3-ebc12e5.zip"
     },
     {
-      "name": "quarterbox-vita-arm32-v2-3357a1e.zip",
-      "sha256": "09c125d1ae3f4952b667f5fcbad9192d10d21d04550f5e21e81c4f4807ff7c7c",
-      "bytes": 2324794,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-vita-arm32-v2-3357a1e.zip"
+      "name": "quarterbox-vita-arm32-v3-ebc12e5.zip",
+      "sha256": "a78bed36ef2bbb39edb461d1fbd1c03de3f678a1b36b3347fd5962f9853a91cb",
+      "bytes": 2325019,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-vita-arm32-v3-ebc12e5.zip"
     },
     {
-      "name": "quarterbox-webos-arm-v2-3357a1e.ipk",
-      "sha256": "2b2df48e9481abc25e209a92e7de13aba5db552e64b37067daa9945f8cd801a7",
-      "bytes": 4369680,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-webos-arm-v2-3357a1e.ipk"
+      "name": "quarterbox-webos-arm-v3-ebc12e5.ipk",
+      "sha256": "19d285d4a10f2e33a482f98510d9ba582c63191f9de63c193d3ca1f9cbf5448b",
+      "bytes": 4370028,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-webos-arm-v3-ebc12e5.ipk"
     },
     {
-      "name": "quarterbox-wii-ppc32-v2-3357a1e3.zip",
+      "name": "quarterbox-wii-ppc32-v3-ebc12e51.zip",
       "sha256": "f9e6cbc532ca05ea53de594924d7bad9970db6668b672764e98b39c99a351ace",
       "bytes": 967415,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-wii-ppc32-v2-3357a1e3.zip"
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-wii-ppc32-v3-ebc12e51.zip"
     },
     {
-      "name": "quarterbox-wiiu-ppc32-v2-3357a1e3.zip",
-      "sha256": "24d460830ba97afbca9ff20eab7f8e01e6cddb67c6921ccd944261998f61afb4",
-      "bytes": 3884323,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-wiiu-ppc32-v2-3357a1e3.zip"
+      "name": "quarterbox-wiiu-ppc32-v3-ebc12e51.zip",
+      "sha256": "8b42fa612de39a325cd36cbac368a251fe568dff11ab935685f50bddf3819125",
+      "bytes": 3883903,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-wiiu-ppc32-v3-ebc12e51.zip"
     },
     {
-      "name": "cps3-sdl-sh2-windows-arm64-v2-3357a1e.zip",
-      "sha256": "ca00fc8d7fd14049c8258695e4c38bed51dd392b02e410e73b675cf7e2f251ea",
-      "bytes": 3810425,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-windows-arm64-v2-3357a1e.zip"
+      "name": "cps3-sdl-sh2-windows-arm64-v3-ebc12e5.zip",
+      "sha256": "4c71fd7f12729f66eee468408defabd8c2e099fff79e22f07735139fc7aef700",
+      "bytes": 3810559,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-windows-arm64-v3-ebc12e5.zip"
     },
     {
-      "name": "cps3-sdl-sh2-windows-x86_64-v2-3357a1e.zip",
-      "sha256": "dcf29f6e1c83969a06335d3ec0e9407dfc79b6f8d000fa0a3f1113472e7727fb",
-      "bytes": 5325979,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-windows-x86_64-v2-3357a1e.zip"
+      "name": "cps3-sdl-sh2-windows-x86_64-v3-ebc12e5.zip",
+      "sha256": "18b0ef59fb66dfae99c61b89e26b52f02a3fd65a3cfa4abf12039d4468de76ba",
+      "bytes": 5326307,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-windows-x86_64-v3-ebc12e5.zip"
     },
     {
-      "name": "quarterbox-xbox-series-x64-v2-3357a1e3.zip",
-      "sha256": "cf5cbb3e48176024a8670e208d7718a0a826e2e607ff1bf6b94a6b956a70e92c",
-      "bytes": 1353898,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-xbox-series-x64-v2-3357a1e3.zip"
+      "name": "quarterbox-xbox-series-x64-v3-ebc12e51.zip",
+      "sha256": "c8ba5c14201927cb45432d7f02b73954bea6b4a872b7a1cf19af4827a7331460",
+      "bytes": 1354082,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-xbox-series-x64-v3-ebc12e51.zip"
     },
     {
-      "name": "quarterbox-xbox-x86-v2-3357a1e.zip",
-      "sha256": "a0ace08c983516d28c12adac934f7e1ae88c9eef0ca3c2fa7e582e566478f3d6",
+      "name": "quarterbox-xbox-x86-v3-ebc12e5.zip",
+      "sha256": "4e1602790d3bb5e7a861b5858c560b9da7c3b00548d845a56396ba467433fc69",
       "bytes": 765283,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-xbox-x86-v2-3357a1e.zip"
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-xbox-x86-v3-ebc12e5.zip"
     },
     {
-      "name": "quarterbox-xbox360-ppc32-v2-3357a1e3.zip",
-      "sha256": "c999d2a89b2d9cc491e7dfada06ab116049747ae2999c22399574ca0151324bb",
-      "bytes": 2325140,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-xbox360-ppc32-v2-3357a1e3.zip"
+      "name": "quarterbox-xbox360-ppc32-v3-ebc12e51.zip",
+      "sha256": "97aaa433416d0594070c023ac946e75bfbe46a9733fbe3f7c2d995d252f4308b",
+      "bytes": 2325162,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/quarterbox-xbox360-ppc32-v3-ebc12e51.zip"
     }
   ]
 }
