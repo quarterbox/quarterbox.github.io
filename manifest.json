@@ -2,27 +2,27 @@
   "schema_version": 2,
   "tag": "rolling-sh2-pre-release",
   "channel": "sh2-public",
-  "commit": "7a4945ba49c4c77578c194120b5edbb062cc2b14",
-  "version": 4,
+  "commit": "5b0b600d065b835fa9694a6b91b2041b1d269796",
+  "version": 5,
   "sim_version": 8,
   "files": [
     {
-      "name": "cps3-sdl-sh2-linux-x86_64-v4-7a4945b.zip",
-      "sha256": "4c9bf0cea9b3587706a3e892fb0395f5a5c2c1c9c868c83752fdb12c371dc59b",
-      "bytes": 4855726,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-linux-x86_64-v4-7a4945b.zip"
+      "name": "cps3-sdl-sh2-linux-x86_64-v5-5b0b600.zip",
+      "sha256": "d3d158cb18d76c336b37db2085e324b631b09e7a87e177e94d73a05a1c09df3c",
+      "bytes": 4867237,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-linux-x86_64-v5-5b0b600.zip"
     },
     {
-      "name": "cps3-sdl-sh2-windows-arm64-v4-7a4945b.zip",
-      "sha256": "f88d810c5d2b301764fea82070487cbabfcdeea860b8ea14a7b978a1beff34a4",
-      "bytes": 3811111,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-windows-arm64-v4-7a4945b.zip"
+      "name": "cps3-sdl-sh2-windows-arm64-v5-5b0b600.zip",
+      "sha256": "7c35370d4d53cd43bd3f405dea56d0d0ba38f35cd6be8375594971ae045e3543",
+      "bytes": 3820367,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-windows-arm64-v5-5b0b600.zip"
     },
     {
-      "name": "cps3-sdl-sh2-windows-x86_64-v4-7a4945b.zip",
-      "sha256": "9340bf2e9f255ce5abf7d2348882dac9bbdb63ae0ad8f347eb77d929cc090d41",
-      "bytes": 5423519,
-      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-windows-x86_64-v4-7a4945b.zip"
+      "name": "cps3-sdl-sh2-windows-x86_64-v5-5b0b600.zip",
+      "sha256": "b57fde1d9e88c7232b48e40d4eb6002fa89002cec2491941429d6ea704a2f3f3",
+      "bytes": 5436244,
+      "url": "https://github.com/quarterbox/quarterbox.github.io/releases/download/rolling-sh2-pre-release/cps3-sdl-sh2-windows-x86_64-v5-5b0b600.zip"
     }
   ]
 }
