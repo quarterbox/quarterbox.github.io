@@ -169,8 +169,8 @@
         </div>
 
         <div class="device-grid device-grid-3">
-          <article class="device-card" data-platform="android-arm64-v8a">
-            <span class="badge badge-green">SH-2 ARM64 JIT · APK</span>
+          <article class="device-card" data-os="android" data-platform="android-arm64-v8a">
+            <span class="badge badge-green" data-badge>SH-2 ARM64 JIT · APK</span>
             <h3>Android TV, Shield &amp; Phones</h3>
             <p><span class="run-level run-real">Played on an Nvidia Shield TV Pro. Phones not tried yet.</span> SH-2 APK with 4K 60 Hz and 1080p 120 Hz tweening, auto-hiding multi-touch arcade overlay, TV remote menu, and online rollback. Place <code>sfiii3nr1.zip</code> in <code>/sdcard/Android/data/org.cps3.sfiii3/files/assets/</code> (or <code>/sdcard/cps3/</code> or <code>/sdcard/ROMs/mame/</code>).</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
@@ -376,13 +376,13 @@
           </article>
 
           <article class="device-card" data-platform="ps2-mips">
-            <span class="badge badge-cyan">Offline · SH-2 MIPS R5900 JIT · ISO</span>
+            <span class="badge badge-cyan">Offline · SH-2 MIPS R5900 JIT · ELF</span>
             <h3>PlayStation 2</h3>
-            <p><span class="run-level run-emu">Played in an emulator (PCSX2). Not tried on a real PS2 yet.</span> SH-2 MIPS R5900 JIT ISO holding 58.8 to 60.1 fps in PCSX2 (9.41 ms avg, 0 misses) with 24-slot GS CLUTs, async SPU2 16-voice audio, 4x DVD streaming, and 2P pads.</p>
+            <p><span class="run-level run-emu">Played in an emulator (PCSX2). Not tried on a real PS2 yet.</span> SH-2 MIPS R5900 JIT build holding 58.8 to 60.1 fps in PCSX2 (9.41 ms avg, 0 misses) with 24-slot GS CLUTs, async SPU2 16-voice audio, 4x DVD streaming, and 2P pads. The download is the program alone (an <code>.elf</code>), not a disc image.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Download PS2 ISO</span>
+                <span>Download PS2 ELF</span>
               </span>
             </a>
           </article>
@@ -400,13 +400,13 @@
           </article>
 
           <article class="device-card" data-platform="dreamcast-sh4">
-            <span class="badge badge-cyan">Offline · SH-2 SH-4 JIT · CDI</span>
+            <span class="badge badge-cyan">Offline · SH-2 SH-4 JIT · BIN</span>
             <h3>Sega Dreamcast</h3>
-            <p><span class="run-level run-emu">Played in an emulator (Flycast). Not tried on a real Dreamcast yet.</span> SH-2 KallistiOS CDI holding 59.8 to 59.9 fps in Flycast (13.36 ms avg fight) with zero-SMC SH-4 JIT, PowerVR2 hardware rendering, planar 48 kHz AICA audio, and Puru-Puru rumble.</p>
+            <p><span class="run-level run-emu">Played in an emulator (Flycast). Not tried on a real Dreamcast yet.</span> SH-2 KallistiOS build holding 59.8 to 59.9 fps in Flycast (13.36 ms avg fight) with zero-SMC SH-4 JIT, PowerVR2 hardware rendering, planar 48 kHz AICA audio, and Puru-Puru rumble. The download is the program alone (<code>1ST_READ.BIN</code>), not a disc image: you make the disc or GDEMU image yourself.</p>
             <a class="btn btn-secondary download-link" href="https://github.com/quarterbox/quarterbox.github.io/releases">
               <span class="dl-btn-main">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Download Dreamcast CDI</span>
+                <span>Download Dreamcast 1ST_READ.BIN</span>
               </span>
             </a>
           </article>
@@ -629,7 +629,7 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="How To Connect">Hold <kbd>Select</kbd>+<kbd>Start</kbd> (or <kbd>5</kbd>+<kbd>1</kbd>) &gt; <strong>Online</strong>, or <code>--netplay-host</code> / <code>--netplay-join</code></td>
+                <td data-label="How To Connect">Hold <kbd>Select</kbd> (or <kbd>5</kbd>) for 1 second &gt; <strong>Online</strong>, or <code>--netplay-host</code> / <code>--netplay-join</code></td>
                 <td data-label="Notes">Win x64/ARM64, macOS, Linux/Steam Deck; depth-8, UPnP/PCP, spectators, co-op lab</td>
               </tr>
               <tr>
@@ -653,7 +653,7 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="How To Connect">TV Remote <kbd>Back</kbd>/<kbd>Menu</kbd> or hold <kbd>Select</kbd>+<kbd>Start</kbd> &gt; <strong>Online</strong></td>
+                <td data-label="How To Connect">TV Remote <kbd>Back</kbd>/<kbd>Menu</kbd>, or hold <kbd>Select</kbd> for 1 second &gt; <strong>Online</strong></td>
                 <td data-label="Notes">Depth-8 ARM64 JIT (184.1 FPS on Shield), touch overlay on phones/tablets</td>
               </tr>
               <tr>
@@ -666,7 +666,7 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="How To Connect">Hold <kbd>Select</kbd>+<kbd>Start</kbd> &gt; <strong>Online</strong> (Lobby, LAN, or Direct <code>C3-</code>)</td>
+                <td data-label="How To Connect">Hold <kbd>Select</kbd> for 1 second &gt; <strong>Online</strong> (Lobby, LAN, or Direct <code>C3-</code>)</td>
                 <td data-label="Notes">ArkOS / muOS / KNULLI / ROCKNIX; dual-arch ARM64/ARM32 with bundled SDL3</td>
               </tr>
               <tr>
@@ -679,7 +679,7 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="How To Connect">Hold <kbd>Select</kbd>+<kbd>Start</kbd> &gt; <strong>Online</strong> (Lobby, LAN, or Direct <code>C3-</code>)</td>
+                <td data-label="How To Connect">Hold <kbd>Select</kbd> for 1 second &gt; <strong>Online</strong> (Lobby, LAN, or Direct <code>C3-</code>)</td>
                 <td data-label="Notes">Depth-8 ARM64 JIT (165.0 FPS on Pi 4), 1080p HD or 240p CRT</td>
               </tr>
               <tr>
@@ -692,7 +692,7 @@
                     <span class="net-pill net-pill-muted">LAN</span>
                   </span>
                 </td>
-                <td data-label="How To Connect">Hold <kbd>Select</kbd>+<kbd>Start</kbd> &gt; <strong>Online</strong> (Lobby, LAN, or Direct <code>C3-</code>)</td>
+                <td data-label="How To Connect">Hold <kbd>Select</kbd> for 1 second &gt; <strong>Online</strong> (Lobby, LAN, or Direct <code>C3-</code>)</td>
                 <td data-label="Notes">Depth-8 ARM32 JIT (84.8 FPS), 7,286f LAN lobby match verified on real TV</td>
               </tr>
               <tr>

@@ -335,13 +335,19 @@
       'windows-arm64': { platform: 'windows-arm64', cta: 'Download for Windows ARM64', origBadge: 'ARM64 · ZIP' },
       macos: { platform: 'macos-universal', cta: 'Download for macOS', origBadge: 'Universal · ZIP' },
       'linux-x64': { platform: 'linux-x86_64', cta: 'Download for Linux', origBadge: 'x86_64 · ZIP' },
-      'linux-arm64': { platform: 'linux-arm64', cta: 'Download for ARM64', origBadge: 'ARM64 · ZIP' }
+      'linux-arm64': { platform: 'linux-arm64', cta: 'Download for ARM64', origBadge: 'ARM64 · ZIP' },
+      android: { platform: 'android-arm64-v8a', cta: 'Download for Android', origBadge: 'SH-2 ARM64 JIT · APK', badgeClass: 'badge-green' }
     };
 
     const ua = (navigator.userAgent || '').toLowerCase();
     const navPlat = (navigator.platform || '').toLowerCase();
     let detectedOs = null;
-    if (ua.includes('win') || navPlat.includes('win')) {
+    // Phones first: Android also says "Linux", an iPhone says "like Mac OS X", and an iPad says it is a Mac with a touch screen.
+    if (ua.includes('android')) {
+      detectedOs = 'android';
+    } else if (/iphone|ipad|ipod/.test(ua) || (ua.includes('macintosh') && navigator.maxTouchPoints > 1)) {
+      detectedOs = 'ios';   // no build for it: nothing is recommended, and the button keeps leading to the list
+    } else if (ua.includes('win') || navPlat.includes('win')) {
       detectedOs = (ua.includes('arm64') || ua.includes('aarch64') || ua.includes('woa')) ? 'windows-arm64' : 'windows';
     } else if (ua.includes('mac') || navPlat.includes('mac')) {
       detectedOs = 'macos';
@@ -352,13 +358,13 @@
     let manifestByPlatform = null;
 
     function applyRecommendedOs(osKey) {
-      document.querySelectorAll('.dl-card[data-os]').forEach((card) => {
+      document.querySelectorAll('[data-os]').forEach((card) => {
         const key = card.getAttribute('data-os');
         const active = key === osKey;
         card.classList.toggle('recommended', active);
         const badge = card.querySelector('[data-badge]');
         if (badge && OS_INFO[key]) {
-          badge.className = active ? 'badge badge-gold' : 'badge badge-muted';
+          badge.className = 'badge ' + (active ? 'badge-gold' : OS_INFO[key].badgeClass || 'badge-muted');
           badge.textContent = active ? 'Recommended' : OS_INFO[key].origBadge;
         }
         const btn = card.querySelector('.download-link');
@@ -376,7 +382,7 @@
       }
     }
 
-    if (detectedOs && OS_INFO[detectedOs]) {
+    if (detectedOs) {
       applyRecommendedOs(detectedOs);
     }
     if (detectedOs === 'windows' && navigator.userAgentData &&
@@ -416,9 +422,9 @@
       'wii-ppc32': 'Wii / GC DOL',
       '3ds-armv6': '3DS 3DSX/CIA',
       'psp-mips32': 'PSP EBOOT',
-      'ps2-mips': 'PS2 ISO',
+      'ps2-mips': 'PS2 ELF',
       'xbox-x86': 'Xbox XBE',
-      'dreamcast-sh4': 'Dreamcast CDI',
+      'dreamcast-sh4': 'Dreamcast 1ST_READ.BIN',
       'ps4-x64': 'PS4 PKG',
       'xbox-series-x64': 'Xbox MSIX',
       'xbox360-ppc32': 'Xbox 360 ELF'
@@ -495,18 +501,18 @@
   const cpVerdict = document.getElementById('crossplay-verdict');
   if (cpP1 && cpP2 && cpVerdict) {
     const CP_DEVICES = {
-      win: { name: 'Windows (x64 / ARM64)', group: 'sdl', be: false, how: 'Hold Select+Start (or 5+1) > Online, or --netplay-host / --netplay-join' },
-      macos: { name: 'macOS (Universal)', group: 'sdl', be: false, how: 'Hold Select+Start (or 5+1) > Online, or --netplay-host / --netplay-join' },
-      linux: { name: 'Linux / Steam Deck', group: 'sdl', be: false, how: 'Hold Select+Start (or 5+1) > Online, or --netplay-host / --netplay-join' },
+      win: { name: 'Windows (x64 / ARM64)', group: 'sdl', be: false, how: 'Hold Select (or 5) for 1 second > Online, or --netplay-host / --netplay-join' },
+      macos: { name: 'macOS (Universal)', group: 'sdl', be: false, how: 'Hold Select (or 5) for 1 second > Online, or --netplay-host / --netplay-join' },
+      linux: { name: 'Linux / Steam Deck', group: 'sdl', be: false, how: 'Hold Select (or 5) for 1 second > Online, or --netplay-host / --netplay-join' },
       browser: { name: 'Browser WebAssembly (/play/)', group: 'browser', be: false, how: 'Open quarterbox.duckdns.org/play/, drop your ROM, and click Go Online' },
-      android: { name: 'Android (Shield / TV / Phone)', group: 'sdl', be: false, how: 'TV Remote Back/Menu or hold Select+Start > Online' },
-      portmaster: { name: 'PortMaster Handhelds', group: 'sdl', be: false, how: 'Hold Select+Start > Online (Lobby, LAN, or Direct C3-)' },
-      batocera: { name: 'Batocera / Raspberry Pi 4', group: 'sdl', be: false, how: 'Hold Select+Start > Online (Lobby, LAN, or Direct C3-)' },
-      webos: { name: 'LG webOS OLED TV', group: 'sdl', be: false, how: 'Hold Select+Start > Online (Lobby, LAN, or Direct C3-)' },
+      android: { name: 'Android (Shield / TV / Phone)', group: 'sdl', be: false, how: 'TV Remote Back/Menu, or hold Select for 1 second > Online' },
+      portmaster: { name: 'PortMaster Handhelds', group: 'sdl', be: false, how: 'Hold Select for 1 second > Online (Lobby, LAN, or Direct C3-)' },
+      batocera: { name: 'Batocera / Raspberry Pi 4', group: 'sdl', be: false, how: 'Hold Select for 1 second > Online (Lobby, LAN, or Direct C3-)' },
+      webos: { name: 'LG webOS OLED TV', group: 'sdl', be: false, how: 'Hold Select for 1 second > Online (Lobby, LAN, or Direct C3-)' },
       mister: { name: 'MiSTer FPGA (DE10 / DE25)', group: 'mister', be: false, how: 'Pause menu > Online (lobby build), or --netplay-host / --netplay-join IP:PORT' },
       switch: { name: 'Nintendo Switch (NRO)', group: 'console', be: false, how: 'Pause menu > Lobby or Netplay (swkbd keypad), or netplay.ini' },
       ps4: { name: 'PlayStation 4 / PS5 (PKG)', group: 'console', be: false, how: 'Pause menu > Lobby or Netplay, or netplay.ini (mode=lobby / lan / stun_join)' },
-      'xbox-series': { name: 'Xbox Series X|S (Dev Mode)', group: 'console', be: false, how: 'Pause menu (View+Menu) > Lobby or Netplay, or netplay.ini' },
+      'xbox-series': { name: 'Xbox Series X|S (Dev Mode)', group: 'console', be: false, how: 'Pause menu (hold View) > Lobby or Netplay, or netplay.ini' },
       wiiu: { name: 'Nintendo Wii U (BE)', group: 'console', be: true, how: 'Pause menu > Lobby or Netplay, or netplay.ini (mode=lobby)' },
       vita: { name: 'PlayStation Vita (VPK)', group: 'console', be: false, depthNote: 'PS Vita defaults to depth-4 rollback (configurable up to 14 in netplay.ini).', how: 'Pause menu > Lobby or Netplay, or ux0:data/cps3/netplay.ini' },
       ps3: { name: 'PlayStation 3 (BE)', group: 'console', be: true, depthNote: 'PS3 defaults to depth-4 rollback (configurable up to 14 in netplay.ini).', how: 'Pause menu > Lobby or Netplay, or USRDIR/data/netplay.ini' },
