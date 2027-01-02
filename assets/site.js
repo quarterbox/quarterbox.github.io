@@ -429,7 +429,7 @@
       fetchOpts.signal = AbortSignal.timeout(5000);
     }
 
-    fetch('./manifest.json', fetchOpts)
+    fetch('./downloads.json', fetchOpts)
       .then((res) => (res.ok ? res.json() : null))
       .then((manifest) => {
         if (!manifest || !Array.isArray(manifest.files)) return;
@@ -483,7 +483,7 @@
         const statusEl = document.getElementById('release-status');
         if (statusEl && manifest.version) {
           const sha = typeof manifest.commit === 'string' ? manifest.commit.slice(0, 7) : '';
-          statusEl.textContent = 'Latest SH-2 build: v' + String(manifest.version) + (sha ? ' (' + sha + ')' : '') + '. SHA-256 and Ed25519 verified via manifest.json.';
+          statusEl.textContent = 'Latest SH-2 build: v' + String(manifest.version) + (sha ? ' (' + sha + ')' : '') + '. SHA-256 and Ed25519 verified via downloads.json.';
         }
       })
       .catch(() => {});
